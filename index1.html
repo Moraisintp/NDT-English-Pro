@@ -382,6 +382,87 @@
       font-weight: 600;
     }
 
+    /* Interactive Audio Tracklist */
+    .tracklist-wrap {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tracklist-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .audio-track-item {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-input);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      color: var(--text-main);
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+    }
+
+    .audio-track-item:active {
+      transform: scale(0.99);
+    }
+
+    .audio-track-item.playing {
+      border-color: var(--sky);
+      background: rgba(56, 189, 248, 0.12);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
+    }
+
+    .track-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border-light);
+      color: var(--amber);
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .audio-track-item.playing .track-num {
+      background: var(--sky);
+      color: #090d16;
+      border-color: var(--sky);
+    }
+
+    .track-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .track-en {
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.35;
+    }
+
+    .track-pt {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
     /* Lesson Blocks */
     .example-box {
       background: var(--bg-input);
@@ -1077,27 +1158,36 @@
 
           <div class="action-grid-2">
             <button id="btn-bus-audio" class="btn btn-sky" onclick="toggleBusAudioLoop()">
-              ▶️ Áudio Ônibus (Auto)
+              ▶️ Tocar Playlist (Auto)
             </button>
             <button class="btn btn-emerald" onclick="exportDailySummaryToWhatsApp()">
               📲 Resumo WhatsApp
             </button>
           </div>
 
+          <!-- Interactive Audio Tracks Selector -->
+          <div class="tracklist-wrap">
+            <div class="tracklist-toolbar">
+              <span style="font-size:12px; font-weight:800; color:var(--sky);">🎧 Faixas de Áudio (Toque para ouvir):</span>
+              <select id="bus-pace-select" onchange="restartBusPace()" style="width:auto; padding:5px 8px; font-size:11px;">
+                <option value="slow" selected>🐢 Calmo (0.62x • 4.5s pausa)</option>
+                <option value="normal">🚶 Padrão (0.75x • 3.5s pausa)</option>
+                <option value="fast">🏃 Normal (0.95x • 2.0s pausa)</option>
+              </select>
+            </div>
+            <div id="audio-tracklist" style="display:flex; flex-direction:column; gap:6px;"></div>
+          </div>
+
           <!-- Hands-Free Audio Loop Status -->
           <div id="bus-status-box" class="bus-status">
             <div class="bus-status-top">
-              <span>🎧 MODO ÔNIBUS (Lento → Pausa → PT → Normal)</span>
+              <span>🎧 REPRODUZINDO (Lento → Pausa → PT → Normal)</span>
               <button class="btn btn-rose btn-sm" onclick="stopBusAudioLoop()">⏹ Parar</button>
             </div>
             <div id="bus-now-playing" class="bus-now-playing">Preparando sequência de áudio...</div>
             <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-top:4px;">
-              <select id="bus-pace-select" onchange="restartBusPace()" style="width:auto; flex:1; padding:6px 8px; font-size:12px;">
-                <option value="slow" selected>🐢 Ritmo Calmo (Assimilação • 4.5s pausa)</option>
-                <option value="normal">🚶 Ritmo Padrão (3.5s pausa)</option>
-                <option value="fast">🏃 Ritmo Revisão (2.0s pausa)</option>
-              </select>
-              <button class="btn btn-dark btn-sm" onclick="busRepeatCurrent()">🔁 Repetir</button>
+              <button id="btn-track-repeat-one" class="btn btn-dark btn-sm" style="flex:1;" onclick="toggleRepeatSingleTrack()">🔁 Repetir Só Esta: OFF</button>
+              <button class="btn btn-dark btn-sm" onclick="busRepeatCurrent()">↺ Reiniciar Faixa</button>
               <button class="btn btn-dark btn-sm" onclick="busSkipNext()">⏭️ Próxima</button>
             </div>
           </div>
@@ -1818,6 +1908,7 @@
     let busLoopTimeout = null;
     let busCurrentIdx = 0;
     let busStepToken = 0;
+    let busRepeatSingle = false;
     let currentExamQuestions = [];
     let currentExamAnswers = {};
     let activeCertPayload = null;
@@ -2015,9 +2106,74 @@
       // Interactive Flashcards (New-Day Morning Review + End-of-Day Night Consolidation)
       syncDailyFlashcardDecks(currentPill);
 
+      // Audio Tracklist
+      renderAudioTracklist();
+
       // SRS & Routine
       renderSrsCard();
       renderDailyRoutine();
+    }
+
+    function renderAudioTracklist() {
+      const listEl = document.getElementById("audio-tracklist");
+      if (!listEl) return;
+      const items = getBusItemsList();
+      listEl.innerHTML = items.map((item, idx) => {
+        const isPlaying = busLoopRunning && (((busCurrentIdx % items.length) + items.length) % items.length) === idx;
+        return `
+          <div class="audio-track-item ${isPlaying ? "playing" : ""}" onclick="playSpecificTrack(${idx})">
+            <span class="track-num">${isPlaying ? "🔊" : idx + 1}</span>
+            <div class="track-body">
+              <div style="display:flex; align-items:center; gap:6px; margin-bottom:2px;">
+                <span class="badge ${idx === 0 ? "badge-sky" : "badge-amber"}" style="font-size:10px; padding:1px 6px;">${item.tag}</span>
+              </div>
+              <div class="track-en">${item.en}</div>
+              <div class="track-pt">${item.pt}</div>
+            </div>
+            <div class="audio-btns" onclick="event.stopPropagation()">
+              <button class="btn btn-dark btn-sm" onclick="playSingleShotTrack(${idx}, 0.65)" title="Ouvir devagar">🐢</button>
+              <button class="btn btn-dark btn-sm" onclick="playSingleShotTrack(${idx}, 0.95)" title="Ouvir normal">▶️</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function playSingleShotTrack(idx, rate) {
+      stopBusAudioLoop();
+      const items = getBusItemsList();
+      if (!items[idx]) return;
+      busCurrentIdx = idx;
+      const listEl = document.getElementById("audio-tracklist");
+      if (listEl) {
+        Array.from(listEl.children).forEach((el, i) => el.classList.toggle("playing", i === idx));
+      }
+      speakText(items[idx].en, rate, "en-US", () => {
+        if (listEl && !busLoopRunning) {
+          Array.from(listEl.children).forEach(el => el.classList.remove("playing"));
+        }
+      });
+    }
+
+    function playSpecificTrack(idx) {
+      clearTimeout(busLoopTimeout);
+      try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) {}
+      busLoopRunning = true;
+      busCurrentIdx = idx;
+      document.getElementById("btn-bus-audio").textContent = "⏸️ Pausar Playlist";
+      document.getElementById("bus-status-box").classList.add("active");
+      runBusSequence();
+    }
+
+    function toggleRepeatSingleTrack() {
+      busRepeatSingle = !busRepeatSingle;
+      const btn = document.getElementById("btn-track-repeat-one");
+      if (btn) {
+        btn.textContent = busRepeatSingle ? "🔂 Repetir Só Esta: ON" : "🔁 Repetir Só Esta: OFF";
+        btn.classList.toggle("btn-amber", busRepeatSingle);
+        btn.classList.toggle("btn-dark", !busRepeatSingle);
+      }
+      showToast(busRepeatSingle ? "Modo Loop na faixa selecionada ativado!" : "Avanço automático entre faixas ativado.");
     }
 
     /* =====================================================================
@@ -2423,8 +2579,17 @@
     function getBusItemsList() {
       if (!currentPill) return [];
       return [
-        { en: currentPill.baseSentence.en, pt: currentPill.baseSentence.pt },
-        ...currentPill.vocab.map(v => ({ en: `${v.term}. ${v.example}`, pt: `${v.term} significa ${v.pt}.` }))
+        { tag: "Faixa 1 • 70% Base", en: currentPill.baseSentence.en, pt: currentPill.baseSentence.pt },
+        ...currentPill.vocab.map((v, i) => ({
+          tag: `Faixa ${i + 2} • 30% Técnico (${v.term})`,
+          en: `${v.term}. ${v.example}`,
+          pt: `${v.term} = ${v.pt}.`
+        })),
+        {
+          tag: `Faixa ${currentPill.vocab.length + 2} • Pronúncia Alvo`,
+          en: currentPill.techSentence.en,
+          pt: currentPill.techSentence.pt
+        }
       ];
     }
 
@@ -2438,7 +2603,8 @@
       const itemIndex = ((busCurrentIdx % items.length) + items.length) % items.length;
       const item = items[itemIndex];
       const statusLabel = document.getElementById("bus-now-playing");
-      const prefix = `[${itemIndex + 1}/${items.length}]`;
+      const prefix = `[Faixa ${itemIndex + 1}/${items.length}]`;
+      renderAudioTracklist();
 
       statusLabel.textContent = `${prefix} 1/4 [Lento EN]: "${item.en}"`;
       speakText(item.en, pace.slowRate, "en-US", () => {
@@ -2454,10 +2620,10 @@
               statusLabel.textContent = `${prefix} 4/4 [Normal EN]: "${item.en}"`;
               speakText(item.en, pace.normalRate, "en-US", () => {
                 if (!busLoopRunning || token !== busStepToken) return;
-                statusLabel.textContent = `${prefix} ✔️ Assimilando antes da próxima frase...`;
+                statusLabel.textContent = `${prefix} ✔️ Assimilando antes da próxima repetição...`;
                 busLoopTimeout = setTimeout(() => {
                   if (!busLoopRunning || token !== busStepToken) return;
-                  busCurrentIdx++;
+                  if (!busRepeatSingle) busCurrentIdx++;
                   runBusSequence();
                 }, pace.nextItemPauseMs);
               });
@@ -2476,7 +2642,7 @@
 
       busLoopRunning = true;
       busCurrentIdx = 0;
-      document.getElementById("btn-bus-audio").textContent = "⏸️ Pausar Ônibus";
+      document.getElementById("btn-bus-audio").textContent = "⏸️ Pausar Playlist";
       document.getElementById("bus-status-box").classList.add("active");
       runBusSequence();
     }
@@ -2511,9 +2677,10 @@
         if ("speechSynthesis" in window) window.speechSynthesis.cancel();
       } catch (e) {}
       const btn = document.getElementById("btn-bus-audio");
-      if (btn) btn.textContent = "▶️ Áudio Ônibus (Auto)";
+      if (btn) btn.textContent = "▶️ Tocar Playlist (Auto)";
       const box = document.getElementById("bus-status-box");
       if (box) box.classList.remove("active");
+      renderAudioTracklist();
     }
 
     /* =====================================================================
