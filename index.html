@@ -886,7 +886,7 @@
     .fc-card-3d {
       position: relative;
       width: 100%;
-      min-height: 176px;
+      display: grid;
       transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
       transform-style: preserve-3d;
     }
@@ -896,10 +896,9 @@
     }
 
     .fc-face {
-      position: absolute;
-      inset: 0;
+      grid-area: 1 / 1;
       width: 100%;
-      min-height: 176px;
+      min-height: 184px;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
       border-radius: var(--radius-md);
@@ -907,6 +906,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 10px;
       border: 1px solid var(--border-light);
     }
 
@@ -976,6 +976,7 @@
         <div class="stat-chip streak" title="Ofensiva de dias seguidos">🔥 <span id="hdr-streak">0</span>d</div>
         <div class="stat-chip xp" title="Experiência acumulada">⚡ <span id="hdr-xp">0</span></div>
         <div class="stat-chip readiness" title="Prontidão Industrial">🎯 <span id="hdr-readiness">0</span>%</div>
+        <button id="btn-install-header" class="icon-btn" onclick="triggerInstallApp()" title="Baixar / Instalar no Smartphone" aria-label="Instalar App">📲</button>
         <button class="icon-btn" onclick="openSettingsModal()" aria-label="Configurações">⚙️</button>
       </div>
     </header>
@@ -1397,6 +1398,40 @@
         <button class="btn btn-dark btn-sm" onclick="exportBackupJSON()">📤 Exportar JSON</button>
         <button class="btn btn-dark btn-sm" onclick="triggerImportBackup()">📥 Importar JSON</button>
         <input id="import-json-file" type="file" accept=".json,application/json" style="display:none;" onchange="handleImportBackupFile(event)" />
+      </div>
+
+      <div style="background:var(--bg-input); border:1px solid rgba(56,189,248,0.35); border-radius:12px; padding:12px; display:flex; flex-direction:column; gap:8px;">
+        <div style="font-size:12px; font-weight:800; color:var(--sky);">
+          📲 Baixar &amp; Instalar no Smartphone (Android / iPhone)
+        </div>
+        <p id="install-status-text" class="muted-note" style="font-size:11px; line-height:1.45;">
+          Instale como aplicativo nativo na tela inicial do celular (funciona 100% offline).
+        </p>
+        <button id="btn-install-modal" class="btn btn-sky btn-sm btn-full" onclick="triggerInstallApp()">
+          📲 Instalar App no Celular Agora
+        </button>
+        <div class="action-grid-2">
+          <button class="btn btn-dark btn-sm" onclick="downloadStandaloneHtml()">⬇️ Baixar index.html</button>
+          <button class="btn btn-dark btn-sm" onclick="downloadPwaSupportFiles()">📦 Baixar manifest + sw.js</button>
+        </div>
+      </div>
+
+      <div style="background:var(--bg-input); border:1px solid rgba(16,185,129,0.35); border-radius:12px; padding:12px;">
+        <div style="font-size:12px; font-weight:800; color:var(--emerald); margin-bottom:4px;">
+          ⏰ Como abrir automaticamente no horário do ônibus:
+        </div>
+        <p id="install-guide-text" class="muted-note" style="font-size:11px; line-height:1.45;">
+          • <strong>Android (Chrome):</strong> Toque em <em>Instalar no Celular</em> abaixo (ou menu <strong>⋮ → Instalar aplicativo</strong>).<br/>
+          • <strong>iPhone (Safari):</strong> Toque em <strong>Compartilhar (⬆️) → Adicionar à Tela de Início</strong>.
+        </p>
+        <div class="action-grid-2">
+          <button id="btn-modal-install" class="btn btn-sky btn-sm" onclick="handleInstallAppClick()">📲 Instalar no Celular</button>
+          <button class="btn btn-dark btn-sm" onclick="downloadStandaloneHtml()">⬇️ Baixar App (.html)</button>
+        </div>
+        <div class="action-grid-2">
+          <button class="btn btn-dark btn-sm" onclick="downloadPwaManifestFile()">📄 Baixar manifest.json</button>
+          <button class="btn btn-dark btn-sm" onclick="downloadPwaSwFile()">⚙️ Baixar sw.js (Offline)</button>
+        </div>
       </div>
 
       <button class="btn btn-rose btn-sm" onclick="resetAllProgress()">🗑️ Resetar Progresso</button>
@@ -3470,6 +3505,8 @@
           showToast("Backup restaurado com sucesso!");
         } catch (err) {
           showToast("Arquivo JSON inválido.");
+        } finally {
+          event.target.value = "";
         }
       };
       reader.readAsText(file);
@@ -3490,6 +3527,132 @@
       showToast("Progresso reiniciado.");
     }
 
+    let deferredInstallPrompt = null;
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const statusEl = document.getElementById("install-status-text");
+      if (statusEl) {
+        statusEl.textContent = "✅ Pronto para instalação nativa! Toque no botão abaixo para adicionar à tela inicial.";
+      }
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      showToast("🎉 NDT English Pro instalado no seu smartphone!");
+    });
+
+    function generateAppIconDataUrl(size) {
+      const c = document.createElement("canvas");
+      c.width = size;
+      c.height = size;
+      const ctx = c.getContext("2d");
+      const grad = ctx.createLinearGradient(0, 0, size, size);
+      grad.addColorStop(0, "#0f172a");
+      grad.addColorStop(1, "#1e293b");
+      ctx.fillStyle = grad;
+      roundRectPath(ctx, 0, 0, size, size, Math.round(size * 0.22));
+      ctx.fill();
+
+      ctx.strokeStyle = "#f59e0b";
+      ctx.lineWidth = Math.max(4, Math.round(size * 0.03));
+      roundRectPath(ctx, size * 0.06, size * 0.06, size * 0.88, size * 0.88, Math.round(size * 0.18));
+      ctx.stroke();
+
+      ctx.fillStyle = "#f59e0b";
+      ctx.font = `900 ${Math.round(size * 0.34)}px -apple-system, BlinkMacSystemFont, sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("UT", size / 2, size * 0.46);
+
+      ctx.fillStyle = "#38bdf8";
+      ctx.font = `700 ${Math.round(size * 0.11)}px -apple-system, BlinkMacSystemFont, sans-serif`;
+      ctx.fillText("70/30 PRO", size / 2, size * 0.74);
+      return c.toDataURL("image/png");
+    }
+
+    async function triggerInstallApp() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice && choice.outcome === "accepted") {
+          showToast("Instalando aplicativo...");
+        }
+        deferredInstallPrompt = null;
+        return;
+      }
+
+      const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      openSettingsModal();
+      const statusEl = document.getElementById("install-status-text");
+      if (statusEl) {
+        statusEl.innerHTML = isIos
+          ? "📱 <strong>No iPhone (Safari):</strong> toque no ícone <strong>Compartilhar (⬆️)</strong> na barra inferior e escolha <strong>\"Adicionar à Tela de Início\"</strong>."
+          : "📱 <strong>No Android (Chrome):</strong> toque nos <strong>3 pontinhos (⋮)</strong> no canto superior direito e escolha <strong>\"Adicionar à tela inicial\"</strong> ou <strong>\"Instalar aplicativo\"</strong>. Se estiver abrindo localmente, baixe os arquivos abaixo e suba no GitHub Pages gratuito.";
+      }
+    }
+
+    function downloadStandaloneHtml() {
+      const htmlSource = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlSource], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Arquivo index.html baixado!");
+    }
+
+    function downloadPwaSupportFiles() {
+      const manifestObj = {
+        name: "NDT English Pro v2.5 — 70/30 Industrial",
+        short_name: "NDT English",
+        start_url: "./index.html",
+        scope: "./",
+        display: "standalone",
+        background_color: "#090d16",
+        theme_color: "#0f172a",
+        icons: [
+          { src: generateAppIconDataUrl(192), sizes: "192x192", type: "image/png" },
+          { src: generateAppIconDataUrl(512), sizes: "512x512", type: "image/png" }
+        ]
+      };
+      const mBlob = new Blob([JSON.stringify(manifestObj, null, 2)], { type: "application/json" });
+      const mUrl = URL.createObjectURL(mBlob);
+      const a1 = document.createElement("a");
+      a1.href = mUrl;
+      a1.download = "manifest.json";
+      a1.click();
+      URL.revokeObjectURL(mUrl);
+
+      const swCode = [
+        "const CACHE_NAME = 'ndt-english-pro-v25';",
+        "const ASSETS = ['./', './index.html', './manifest.json'];",
+        "self.addEventListener('install', e => {",
+        "  e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));",
+        "});",
+        "self.addEventListener('activate', e => {",
+        "  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))).then(() => self.clients.claim()));",
+        "});",
+        "self.addEventListener('fetch', e => {",
+        "  e.respondWith(caches.match(e.request).then(cached => cached || fetch(e.request)));",
+        "});"
+      ].join("\n");
+      const swBlob = new Blob([swCode], { type: "application/javascript" });
+      const swUrl = URL.createObjectURL(swBlob);
+      setTimeout(() => {
+        const a2 = document.createElement("a");
+        a2.href = swUrl;
+        a2.download = "sw.js";
+        a2.click();
+        URL.revokeObjectURL(swUrl);
+      }, 300);
+
+      showToast("Baixando manifest.json e sw.js!");
+    }
+
     (function registerManifest() {
       try {
         const manifest = {
@@ -3498,7 +3661,11 @@
           start_url: ".",
           display: "standalone",
           background_color: "#090d16",
-          theme_color: "#0f172a"
+          theme_color: "#0f172a",
+          icons: [
+            { src: generateAppIconDataUrl(192), sizes: "192x192", type: "image/png" },
+            { src: generateAppIconDataUrl(512), sizes: "512x512", type: "image/png" }
+          ]
         };
         const blob = new Blob([JSON.stringify(manifest)], { type: "application/json" });
         const link = document.getElementById("pwa-manifest");
