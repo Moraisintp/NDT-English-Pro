@@ -1,0 +1,3775 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>NDT English Pro v2.5 — Sistema 70/30 + Flashcards</title>
+  <link id="pwa-manifest" rel="manifest" />
+  <style>
+    :root {
+      --bg-app: #090d16;
+      --bg-surface: #111827;
+      --bg-card: #161f32;
+      --bg-card-alt: #1e293b;
+      --bg-input: #0b1120;
+      --border: #263349;
+      --border-light: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --amber: #f59e0b;
+      --amber-dark: #d97706;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --emerald: #10b981;
+      --emerald-dark: #059669;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --sky: #38bdf8;
+      --sky-soft: rgba(56, 189, 248, 0.14);
+      --rose: #f43f5e;
+      --rose-soft: rgba(244, 63, 94, 0.14);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: #0b111a;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.08) 0%, transparent 55%),
+        radial-gradient(circle at 85% 35%, rgba(56, 189, 248, 0.06) 0%, transparent 48%),
+        linear-gradient(rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+        linear-gradient(rgba(148, 163, 184, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.025) 1px, transparent 1px),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='none' stroke='%2338bdf8' stroke-opacity='0.055' stroke-width='1.2'%3E%3Cpath d='M16 74 H54 L60 44 L66 96 L72 62 L78 80 H136 L142 32 L148 104 L154 58 L160 74 H210'/%3E%3Cpath d='M218 46 H252 L264 68 L276 46 H308 M218 76 H308'/%3E%3Cpath d='M255 46 Q264 38 273 46' stroke='%23f59e0b' stroke-opacity='0.07'/%3E%3Cpath d='M28 168 H148 M28 160 V176 M48 163 V173 M68 160 V176 M88 163 V173 M108 160 V176 M128 163 V173 M148 160 V176'/%3E%3Ccircle cx='252' cy='168' r='16'/%3E%3Cpath d='M252 184 V246 M238 202 L252 188 L266 202'/%3E%3Ccircle cx='88' cy='256' r='26'/%3E%3Ccircle cx='88' cy='256' r='14' stroke='%23f59e0b' stroke-opacity='0.06'/%3E%3Cpath d='M88 222 V290 M54 256 H122'/%3E%3Cpath d='M188 248 H208 M198 238 V258' stroke='%23f59e0b' stroke-opacity='0.07'/%3E%3C/g%3E%3C/svg%3E");
+      background-size:
+        100% 100%,
+        100% 100%,
+        80px 80px,
+        80px 80px,
+        16px 16px,
+        16px 16px,
+        320px 320px;
+      background-attachment: fixed;
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 94px;
+    }
+
+    /* Sticky Top Header */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(180deg, rgba(11, 17, 28, 0.96), rgba(15, 23, 42, 0.92));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.22);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #090d16;
+      font-weight: 900;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.25);
+    }
+
+    .brand-text h1 {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.2;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .version-pill {
+      font-size: 10px;
+      font-weight: 700;
+      background: var(--amber-soft);
+      color: var(--amber);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-family: monospace;
+    }
+
+    .brand-text p {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-stats {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .stat-chip {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--text-main);
+    }
+
+    .stat-chip.streak { color: #fb923c; border-color: rgba(251, 146, 60, 0.3); }
+    .stat-chip.xp { color: var(--amber); border-color: rgba(245, 158, 11, 0.3); }
+    .stat-chip.readiness { color: var(--sky); border-color: rgba(56, 189, 248, 0.3); }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-size: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .icon-btn:active { transform: scale(0.94); }
+
+    .main-content {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .tab-panel.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Calibration Corner Cards */
+    .card {
+      position: relative;
+      background: linear-gradient(165deg, rgba(22, 31, 50, 0.94), rgba(15, 23, 42, 0.96));
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(51, 65, 85, 0.85);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+
+    .card::before,
+    .card::after {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      pointer-events: none;
+      opacity: 0.45;
+    }
+
+    .card::before {
+      top: 6px;
+      left: 6px;
+      border-top: 1.5px solid var(--amber);
+      border-left: 1.5px solid var(--amber);
+      border-top-left-radius: 4px;
+    }
+
+    .card::after {
+      bottom: 6px;
+      right: 6px;
+      border-bottom: 1.5px solid var(--sky);
+      border-right: 1.5px solid var(--sky);
+      border-bottom-right-radius: 4px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .badge-amber { background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.25); }
+    .badge-emerald { background: var(--emerald-soft); color: var(--emerald); border: 1px solid rgba(16, 185, 129, 0.25); }
+    .badge-sky { background: var(--sky-soft); color: var(--sky); border: 1px solid rgba(56, 189, 248, 0.25); }
+    .badge-rose { background: var(--rose-soft); color: var(--rose); border: 1px solid rgba(244, 63, 94, 0.25); }
+
+    /* Selector Grid */
+    .selector-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+
+    select, input[type="text"], input[type="tel"], input[type="url"], input[type="password"] {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      color: var(--text-main);
+      padding: 10px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    select:focus, input:focus {
+      border-color: var(--amber);
+    }
+
+    .action-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-sky { background: var(--sky); color: #090d16; }
+    .btn-emerald { background: var(--emerald); color: #052e16; }
+    .btn-amber { background: var(--amber); color: #090d16; }
+    .btn-linkedin { background: #0a66c2; color: #ffffff; }
+    .btn-dark { background: var(--bg-card-alt); color: var(--text-main); border: 1px solid var(--border-light); }
+    .btn-rose { background: var(--rose-soft); color: var(--rose); border: 1px solid rgba(244, 63, 94, 0.3); }
+    .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 8px; }
+    .btn-full { width: 100%; }
+
+    /* Bus Audio Status Banner */
+    .bus-status {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: rgba(56, 189, 248, 0.09);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .bus-status.active {
+      display: flex;
+    }
+
+    .bus-status-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--sky);
+    }
+
+    .bus-now-playing {
+      font-size: 13px;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* Lesson Blocks */
+    .example-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .example-text .en {
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 2px;
+    }
+
+    .example-text .pt {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .audio-btns {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    /* Vocabulary List */
+    .vocab-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .vocab-item {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+
+    .vocab-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .vocab-term {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--amber);
+    }
+
+    .vocab-phonetic {
+      font-size: 11px;
+      color: var(--sky);
+      font-family: monospace;
+      margin-left: 6px;
+    }
+
+    .vocab-pt {
+      font-size: 13px;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .vocab-ex {
+      font-size: 12px;
+      color: var(--text-muted);
+      border-top: 1px dashed var(--border);
+      padding-top: 6px;
+      margin-top: 6px;
+    }
+
+    /* Pronunciation Checker */
+    .speech-target {
+      background: var(--bg-input);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .speech-target .en {
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .speech-target .pt {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .word-feedback {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 10px;
+      min-height: 28px;
+    }
+
+    .word-token {
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .word-ok { background: var(--emerald-soft); color: var(--emerald); border: 1px solid rgba(16, 185, 129, 0.35); }
+    .word-warn { background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.35); }
+
+    /* Scrambled Word Builder */
+    .builder-answer {
+      min-height: 48px;
+      background: var(--bg-input);
+      border: 1px dashed var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .builder-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .word-chip {
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border-light);
+      color: #ffffff;
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .word-chip.selected {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    .blank-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    /* Daily 3-Check Routine */
+    .routine-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .routine-btn {
+      background: var(--bg-input);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 12px 8px;
+      text-align: center;
+      cursor: pointer;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s ease;
+    }
+
+    .routine-btn.done {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+      color: #ffffff;
+    }
+
+    .routine-btn .r-icon { font-size: 18px; }
+    .routine-btn .r-title { font-size: 12px; font-weight: 800; }
+    .routine-btn .r-sub { font-size: 10px; opacity: 0.85; }
+
+    /* Heatmap 30 Days */
+    .heatmap-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 5px;
+      margin-top: 10px;
+    }
+
+    .heat-cell {
+      aspect-ratio: 1;
+      border-radius: 5px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--text-dim);
+    }
+
+    .heat-cell.lvl-1 { background: rgba(16, 185, 129, 0.22); border-color: rgba(16, 185, 129, 0.4); color: #a7f3d0; }
+    .heat-cell.lvl-2 { background: rgba(16, 185, 129, 0.48); border-color: rgba(16, 185, 129, 0.7); color: #ffffff; }
+    .heat-cell.lvl-3 { background: #10b981; border-color: #34d399; color: #052e16; }
+
+    /* Roadmap Cards */
+    .module-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .module-card.current {
+      border-color: var(--amber);
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.3);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-input);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--amber), var(--emerald));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Exam Options */
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-input);
+      border: 1px solid var(--border-light);
+      color: var(--text-main);
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .quiz-option.picked {
+      border-color: var(--amber);
+      background: var(--amber-soft);
+      color: #ffffff;
+    }
+
+    .quiz-option.correct {
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+      color: var(--emerald);
+    }
+
+    .quiz-option.wrong {
+      border-color: var(--rose);
+      background: var(--rose-soft);
+      color: var(--rose);
+    }
+
+    /* Chat Container */
+    .chat-box {
+      height: 260px;
+      overflow-y: auto;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .chat-msg {
+      max-width: 86%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.45;
+      white-space: pre-wrap;
+    }
+
+    .chat-msg.assistant {
+      align-self: flex-start;
+      background: var(--bg-card-alt);
+      border: 1px solid var(--border-light);
+      color: var(--text-main);
+    }
+
+    .chat-msg.user {
+      align-self: flex-end;
+      background: var(--amber);
+      color: #090d16;
+      font-weight: 600;
+    }
+
+    /* Fixed Bottom Navigation Bar */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+      padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+    }
+
+    .bottom-nav-inner {
+      width: 100%;
+      max-width: 680px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .nav-item {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 6px 4px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+
+    .nav-item .nav-icon { font-size: 18px; line-height: 1; }
+
+    .nav-item.active {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(2, 6, 23, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 480px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      z-index: 80;
+      background: #1e293b;
+      border: 1px solid var(--amber);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .muted-note {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .feedback-msg {
+      font-size: 12px;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    /* Certificate / Badge Preview */
+    .cert-showcase {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      border: 1px solid rgba(10, 102, 194, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cert-canvas-wrap {
+      width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+      background: #060a12;
+    }
+
+    .cert-canvas-wrap canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .badge-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .earned-badge-tile {
+      background: var(--bg-input);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .earned-badge-tile:active {
+      transform: scale(0.98);
+    }
+
+    /* Interactive 3D Flashcards (Start of New Day & End of Day) */
+    .flashcard-deck-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .fc-scene {
+      width: 100%;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .fc-card-3d {
+      position: relative;
+      width: 100%;
+      display: grid;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .fc-card-3d.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .fc-face {
+      grid-area: 1 / 1;
+      width: 100%;
+      min-height: 184px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      border: 1px solid var(--border-light);
+    }
+
+    .fc-front {
+      background: linear-gradient(145deg, #0c1424, #162238);
+      border-color: rgba(56, 189, 248, 0.38);
+    }
+
+    .fc-back {
+      background: linear-gradient(145deg, #0b1c1a, #132a26);
+      border-color: rgba(16, 185, 129, 0.45);
+      transform: rotateY(180deg);
+    }
+
+    .fc-main-en {
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffffff;
+      text-align: center;
+      margin: 6px 0;
+    }
+
+    .fc-phonetic {
+      font-size: 12px;
+      color: var(--sky);
+      font-family: monospace;
+      text-align: center;
+    }
+
+    .fc-main-pt {
+      font-size: 17px;
+      font-weight: 800;
+      color: #34d399;
+      text-align: center;
+      margin: 4px 0;
+    }
+
+    .fc-example-note {
+      font-size: 12px;
+      color: #cbd5e1;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .fc-tap-hint {
+      font-size: 11px;
+      color: var(--text-dim);
+      text-align: center;
+      font-weight: 700;
+    }
+
+    @media (max-width: 480px) {
+      .top-header {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 10px 12px;
+        gap: 8px;
+      }
+
+      .brand {
+        width: 100%;
+      }
+
+      .header-stats {
+        width: 100%;
+        justify-content: space-between;
+        gap: 4px;
+      }
+
+      .stat-chip {
+        padding: 4px 8px;
+        font-size: 11px;
+      }
+
+      .icon-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 14px;
+      }
+
+      .selector-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .selector-grid .field-group:first-child {
+        grid-column: 1 / -1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="brand">
+        <div class="brand-badge">UT</div>
+        <div class="brand-text">
+          <h1>NDT English Pro <span class="version-pill">v2.5</span></h1>
+          <p>70% Base • 30% END &amp; Cordas</p>
+        </div>
+      </div>
+      <div class="header-stats">
+        <div class="stat-chip streak" title="Ofensiva de dias seguidos">🔥 <span id="hdr-streak">0</span>d</div>
+        <div class="stat-chip xp" title="Experiência acumulada">⚡ <span id="hdr-xp">0</span></div>
+        <div class="stat-chip readiness" title="Prontidão Industrial">🎯 <span id="hdr-readiness">0</span>%</div>
+        <button id="btn-install-header" class="icon-btn" onclick="triggerInstallApp()" title="Baixar / Instalar no Smartphone" aria-label="Instalar App">📲</button>
+        <button class="icon-btn" onclick="openSettingsModal()" aria-label="Configurações">⚙️</button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="main-content">
+
+      <!-- ==================== TAB 1: HOJE ==================== -->
+      <section id="tab-today" class="tab-panel active">
+
+        <!-- Morning New-Day Flashcard Deck (Reviews Yesterday's Words & Phrases) -->
+        <div id="morning-fc-card" class="card" style="display:none; border-color: rgba(56, 189, 248, 0.5);">
+          <div class="card-header">
+            <div class="card-title">🌅 Revisão do Novo Dia (Ontem)</div>
+            <span id="morning-fc-counter" class="badge badge-sky">1/5</span>
+          </div>
+          <p id="morning-fc-subtitle" class="muted-note" style="margin-bottom:10px;">
+            Novo dia detectado! Revise as palavras e frases da última sessão antes de iniciar o conteúdo inédito:
+          </p>
+          <div id="morning-fc-deck" class="flashcard-deck-box"></div>
+        </div>
+
+        <!-- Unit Selector & Quick Actions -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🚌 Sessão Diária (10 min)</div>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <button class="btn btn-dark btn-sm" onclick="openYesterdayFlashcardsManual()" title="Revisar sessão anterior">🌅 Revisar Ontem</button>
+              <span id="today-cefr-badge" class="badge badge-amber">Nível A1</span>
+            </div>
+          </div>
+
+          <div class="selector-grid">
+            <div class="field-group">
+              <label for="sel-module">Módulo</label>
+              <select id="sel-module" onchange="handleSelectorChange()"></select>
+            </div>
+            <div class="field-group">
+              <label for="sel-week">Semana</label>
+              <select id="sel-week" onchange="handleSelectorChange()">
+                <option value="0">Sem 1</option>
+                <option value="1">Sem 2</option>
+                <option value="2">Sem 3</option>
+                <option value="3">Sem 4</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="sel-day">Dia</label>
+              <select id="sel-day" onchange="handleSelectorChange()">
+                <option value="0">Dia 1</option>
+                <option value="1">Dia 2</option>
+                <option value="2">Dia 3</option>
+                <option value="3">Dia 4</option>
+                <option value="4">Dia 5</option>
+                <option value="5">Dia 6</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="action-grid-2">
+            <button id="btn-bus-audio" class="btn btn-sky" onclick="toggleBusAudioLoop()">
+              ▶️ Áudio Ônibus (Auto)
+            </button>
+            <button class="btn btn-emerald" onclick="exportDailySummaryToWhatsApp()">
+              📲 Resumo WhatsApp
+            </button>
+          </div>
+
+          <!-- Hands-Free Audio Loop Status -->
+          <div id="bus-status-box" class="bus-status">
+            <div class="bus-status-top">
+              <span>🎧 MODO ÔNIBUS (Lento → Pausa → PT → Normal)</span>
+              <button class="btn btn-rose btn-sm" onclick="stopBusAudioLoop()">⏹ Parar</button>
+            </div>
+            <div id="bus-now-playing" class="bus-now-playing">Preparando sequência de áudio...</div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-top:4px;">
+              <select id="bus-pace-select" onchange="restartBusPace()" style="width:auto; flex:1; padding:6px 8px; font-size:12px;">
+                <option value="slow" selected>🐢 Ritmo Calmo (Assimilação • 4.5s pausa)</option>
+                <option value="normal">🚶 Ritmo Padrão (3.5s pausa)</option>
+                <option value="fast">🏃 Ritmo Revisão (2.0s pausa)</option>
+              </select>
+              <button class="btn btn-dark btn-sm" onclick="busRepeatCurrent()">🔁 Repetir</button>
+              <button class="btn btn-dark btn-sm" onclick="busSkipNext()">⏭️ Próxima</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Spaced Repetition (SRS) Card -->
+        <div id="srs-card" class="card" style="display:none; border-color: rgba(244,63,94,0.45);">
+          <div class="card-header">
+            <div class="card-title">🧠 Revisão Espaçada (SRS)</div>
+            <span id="srs-count-badge" class="badge badge-rose">0 pendentes</span>
+          </div>
+          <p class="muted-note" style="margin-bottom:10px;">
+            Itens que você errou recentemente voltaram hoje para fixação definitiva:
+          </p>
+          <div class="example-box" style="margin-top:0; margin-bottom:10px;">
+            <div class="example-text">
+              <div id="srs-item-en" class="en">—</div>
+              <div id="srs-item-pt" class="pt">—</div>
+            </div>
+            <button class="btn btn-dark btn-sm" onclick="speakCurrentSrs()">🔊 Ouvir</button>
+          </div>
+          <div class="action-grid-2">
+            <button class="btn btn-emerald btn-sm" onclick="gradeSrsItem(true)">✅ Lembrei (+10 XP)</button>
+            <button class="btn btn-rose btn-sm" onclick="gradeSrsItem(false)">🔁 Revisar Amanhã</button>
+          </div>
+        </div>
+
+        <!-- Skill 1: Reading & Grammar (70% Base) -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">1️⃣ Leitura &amp; Gramática (70%)</div>
+            <span id="grammar-tag" class="badge badge-sky">Base</span>
+          </div>
+          <p id="grammar-explanation" class="muted-note" style="color:#e2e8f0;"></p>
+          <div style="margin-top:8px;">
+            <span class="badge badge-amber">Advérbio/Conectivo do Dia: <span id="daily-adverb">always</span></span>
+          </div>
+
+          <div class="example-box">
+            <div class="example-text">
+              <div id="base-ex-en" class="en">I always check my tools before work.</div>
+              <div id="base-ex-pt" class="pt">Eu sempre checo minhas ferramentas antes do trabalho.</div>
+            </div>
+            <div class="audio-btns">
+              <button class="btn btn-dark btn-sm" onclick="speakBaseSentence(1.0)" title="Velocidade normal">🔊</button>
+              <button class="btn btn-dark btn-sm" onclick="speakBaseSentence(0.72)" title="Velocidade lenta">🐢</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skill 2: Technical Vocabulary (30% NDT & Rope Access) -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">2️⃣ Vocabulário Técnico (30%)</div>
+            <span id="tech-tag" class="badge badge-amber">END &amp; Cordas</span>
+          </div>
+          <div id="vocab-list" class="vocab-list"></div>
+        </div>
+
+        <!-- Skill 3: Speaking & Live Pronunciation -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">3️⃣ Fala &amp; Pronúncia</div>
+            <span class="badge badge-emerald">Microfone</span>
+          </div>
+          <div class="speech-target">
+            <div id="speech-target-en" class="en">—</div>
+            <div id="speech-target-pt" class="pt">—</div>
+            <div id="speech-word-feedback" class="word-feedback"></div>
+          </div>
+          <div class="action-grid-2">
+            <button class="btn btn-dark" onclick="speakTechTarget()">🔊 Ouvir Modelo</button>
+            <button id="btn-mic-check" class="btn btn-amber" onclick="startPronunciationCheck()">🎙️ Falar Frase</button>
+          </div>
+          <div id="speech-status-msg" class="feedback-msg muted-note" style="text-align:center;"></div>
+          <div style="margin-top:8px; text-align:center;">
+            <button class="btn btn-dark btn-sm" onclick="markSpeakingSelfDone()">✔️ Pratiquei em voz alta (+15 XP)</button>
+          </div>
+        </div>
+
+        <!-- Skill 4: Active Writing (Scrambled Blocks + Fill in the Blank) -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">4️⃣ Escrita Ativa</div>
+            <span class="badge badge-sky">Montagem + Lacuna</span>
+          </div>
+
+          <p class="muted-note" style="margin-bottom:6px;">
+            <strong>A) Monte a frase em inglês tocando nos blocos:</strong><br/>
+            <span id="builder-pt-prompt" style="color:#fbbf24;">—</span>
+          </p>
+          <div id="builder-answer" class="builder-answer"></div>
+          <div id="builder-bank" class="builder-bank"></div>
+          <div class="action-grid-2" style="margin-bottom:14px;">
+            <button class="btn btn-dark btn-sm" onclick="resetWordBuilder()">🔄 Limpar</button>
+            <button class="btn btn-emerald btn-sm" onclick="checkWordBuilder()">✅ Verificar Frase</button>
+          </div>
+          <div id="builder-feedback" class="feedback-msg" style="margin-bottom:12px;"></div>
+
+          <p class="muted-note" style="border-top:1px solid var(--border); padding-top:12px;">
+            <strong>B) Complete a palavra que falta:</strong><br/>
+            <span id="blank-sentence-prompt" style="color:#ffffff; font-weight:700;">—</span>
+          </p>
+          <div class="blank-row">
+            <input id="blank-input" type="text" placeholder="Digite a palavra..." autocomplete="off" onkeydown="if(event.key==='Enter') checkBlankExercise()" />
+            <button class="btn btn-amber btn-sm" onclick="checkBlankExercise()">Conferir</button>
+          </div>
+          <div id="blank-feedback" class="feedback-msg"></div>
+        </div>
+
+        <!-- Daily 3-Check Routine -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">✅ Rotina dos 3 Contatos Diários</div>
+            <span id="routine-progress-label" class="badge badge-emerald">0/3 hoje</span>
+          </div>
+          <div class="routine-grid">
+            <button id="chk-morning" class="routine-btn" onclick="toggleDailyCheck('morning')">
+              <span class="r-icon">🚌</span>
+              <span class="r-title">Manhã</span>
+              <span class="r-sub">Ônibus Ida</span>
+            </button>
+            <button id="chk-noon" class="routine-btn" onclick="toggleDailyCheck('noon')">
+              <span class="r-icon">⚡</span>
+              <span class="r-title">Meio-Dia</span>
+              <span class="r-sub">Aplicação</span>
+            </button>
+            <button id="chk-night" class="routine-btn" onclick="toggleDailyCheck('night')">
+              <span class="r-icon">🌙</span>
+              <span class="r-title">Noite</span>
+              <span class="r-sub">Revisão</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- End-of-Day Night Consolidation Flashcard Deck -->
+        <div id="night-fc-card" class="card" style="border-color: rgba(16, 185, 129, 0.45);">
+          <div class="card-header">
+            <div class="card-title">🌙 Fechamento do Dia (Flashcards)</div>
+            <span id="night-fc-counter" class="badge badge-emerald">1/5</span>
+          </div>
+          <p class="muted-note" style="margin-bottom:10px;">
+            Toque no cartão para girar e consolidar todas as palavras técnicas e frases estudadas hoje (prepara a revisão automática de amanhã):
+          </p>
+          <div id="night-fc-deck" class="flashcard-deck-box"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: TRILHA ==================== -->
+      <section id="tab-roadmap" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🗺️ Trilha 12 Módulos (48 Semanas)</div>
+            <span id="roadmap-overall-badge" class="badge badge-amber">0% concluído</span>
+          </div>
+          <p class="muted-note">
+            Evolução estruturada do A1 ao B2+/C1: 70% gramática funcional + 30% Inspeção Industrial, LP, Visual, Espessura, Ultrassom N2 e Acesso por Cordas.
+          </p>
+        </div>
+
+        <!-- 30-Day Consistency Heatmap -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📅 Constância (Últimos 30 Dias)</div>
+            <span id="heatmap-active-days" class="badge badge-emerald">0 dias ativos</span>
+          </div>
+          <p class="muted-note">
+            Cada bloco representa um dia. Quanto mais contatos você marcar (Manhã, Meio-Dia, Noite), mais intenso fica o verde.
+          </p>
+          <div id="heatmap-grid" class="heatmap-grid"></div>
+        </div>
+
+        <!-- Earned Microcertificates & LinkedIn Badges Gallery -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🏅 Insígnias &amp; Microcertificados</div>
+            <span id="badges-count-badge" class="badge badge-sky">0 conquistadas</span>
+          </div>
+          <p class="muted-note">
+            Toque em qualquer semana aprovada para visualizar o microcertificado em alta resolução, baixar em PNG ou publicar no LinkedIn.
+          </p>
+          <div id="earned-badges-gallery" class="badge-gallery-grid"></div>
+          <div id="gallery-cert-preview" class="cert-showcase" style="display:none;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span id="gallery-cert-label" class="badge badge-amber">Microcertificado</span>
+              <button class="btn btn-dark btn-sm" onclick="closeGalleryCertPreview()">✕ Fechar</button>
+            </div>
+            <div class="cert-canvas-wrap">
+              <canvas id="gallery-cert-canvas" width="1200" height="628"></canvas>
+            </div>
+            <div class="action-grid-2">
+              <button class="btn btn-emerald btn-sm" onclick="downloadActiveCertificate('gallery')">⬇️ Baixar PNG</button>
+              <button class="btn btn-linkedin btn-sm" onclick="shareActiveCertificateLinkedIn()">💼 Copiar &amp; LinkedIn</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="roadmap-list" style="display:flex; flex-direction:column; gap:12px;"></div>
+      </section>
+
+      <!-- ==================== TAB 3: EXAME ==================== -->
+      <section id="tab-exam" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🎯 Exame Semanal (Trava 80%)</div>
+            <span id="exam-header-badge" class="badge badge-amber">M1 • Sem 1</span>
+          </div>
+          <p class="muted-note" style="margin-bottom:12px;">
+            Acerte pelo menos <strong>5 de 6 questões (83%)</strong> para aprovar a semana, desbloquear o próximo nível e gerar sua <strong>Insígnia Oficial para LinkedIn</strong>.
+          </p>
+          <div id="exam-questions-container"></div>
+          <div class="action-grid-2">
+            <button id="btn-submit-exam" class="btn btn-amber" onclick="submitWeeklyExam()">
+              📝 Corrigir Exame
+            </button>
+            <button class="btn btn-dark" onclick="previewSampleCertificate()">
+              🏅 Prévia Insígnia
+            </button>
+          </div>
+          <div id="exam-result-box" style="margin-top:14px;"></div>
+
+          <!-- Weekly Microcertificate Output -->
+          <div id="exam-cert-showcase" class="cert-showcase" style="display:none;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <span id="exam-cert-status-badge" class="badge badge-emerald">Insígnia Emitida</span>
+              <span class="muted-note" style="font-size:11px;">1200×628 PNG</span>
+            </div>
+            <div class="cert-canvas-wrap">
+              <canvas id="exam-cert-canvas" width="1200" height="628"></canvas>
+            </div>
+            <div class="action-grid-2">
+              <button class="btn btn-emerald" onclick="downloadActiveCertificate('exam')">
+                ⬇️ Baixar Insígnia (PNG)
+              </button>
+              <button class="btn btn-linkedin" onclick="shareActiveCertificateLinkedIn()">
+                💼 Copiar Texto &amp; LinkedIn
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: GEM & IA ==================== -->
+      <section id="tab-ai" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🚀 Ponte com seu Gem &amp; Tutor IA</div>
+            <span class="badge badge-amber">70/30 Contexto</span>
+          </div>
+          <p class="muted-note" style="margin-bottom:12px;">
+            Exporte exatamente o tema de hoje (gramática + termos técnicos + erros do SRS) para treinar conversação por voz no seu Gem ou envie o resumo para o WhatsApp:
+          </p>
+          <div class="action-grid-2" style="margin-bottom:10px;">
+            <button class="btn btn-amber" onclick="copyGemBridgePrompt(true)">
+              🚀 Copiar &amp; Abrir Gem
+            </button>
+            <button class="btn btn-dark" onclick="copyGemBridgePrompt(false)">
+              📋 Copiar Prompt
+            </button>
+          </div>
+          <button class="btn btn-emerald btn-full" onclick="exportDailySummaryToWhatsApp()">
+            📲 Enviar Resumo Diário no WhatsApp
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">💬 Chat Tutor Interno</div>
+            <span class="badge badge-sky">Gemini API + Voz</span>
+          </div>
+          <div id="chat-box" class="chat-box"></div>
+          <div class="blank-row">
+            <button class="btn btn-dark btn-sm" onclick="startChatVoiceDictation()" title="Falar mensagem por voz">🎙️</button>
+            <input id="chat-input" type="text" placeholder="Tire dúvida ou escreva uma frase em inglês..." onkeydown="if(event.key==='Enter') sendTutorChat()" />
+            <button class="btn btn-amber btn-sm" onclick="sendTutorChat()">Enviar</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Fixed Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Navegação principal">
+      <div class="bottom-nav-inner">
+        <button class="nav-item active" data-tab="today" onclick="switchTab('today')">
+          <span class="nav-icon">🚌</span>
+          <span>Hoje</span>
+        </button>
+        <button class="nav-item" data-tab="roadmap" onclick="switchTab('roadmap')">
+          <span class="nav-icon">🗺️</span>
+          <span>Trilha</span>
+        </button>
+        <button class="nav-item" data-tab="exam" onclick="switchTab('exam')">
+          <span class="nav-icon">🎯</span>
+          <span>Exame</span>
+        </button>
+        <button class="nav-item" data-tab="ai" onclick="switchTab('ai')">
+          <span class="nav-icon">🚀</span>
+          <span>Gem &amp; IA</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="modal-backdrop" onclick="if(event.target===this) closeSettingsModal()">
+    <div class="modal-card">
+      <div class="card-header" style="margin-bottom:0;">
+        <div class="card-title">⚙️ Configurações &amp; Automação</div>
+        <button class="icon-btn" onclick="closeSettingsModal()">✕</button>
+      </div>
+
+      <div class="field-group">
+        <label for="set-cert-name">Nome Completo no Certificado / Insígnia</label>
+        <input id="set-cert-name" type="text" placeholder="Seu Nome Completo" />
+      </div>
+
+      <div class="field-group">
+        <label for="set-wa">Seu Número WhatsApp (com DDI, ex: 5591999999999)</label>
+        <input id="set-wa" type="tel" placeholder="5591999999999" />
+      </div>
+
+      <div class="field-group">
+        <label for="set-gem">URL Direta do seu Gem (Gemini)</label>
+        <input id="set-gem" type="url" placeholder="https://gemini.google.com/gem/..." />
+      </div>
+
+      <div class="field-group">
+        <label for="set-api">Chave API Gemini (Opcional — para IA dentro do app)</label>
+        <input id="set-api" type="password" placeholder="AIzaSy..." />
+      </div>
+
+      <div style="background:var(--bg-input); border:1px solid rgba(16,185,129,0.35); border-radius:12px; padding:12px;">
+        <div style="font-size:12px; font-weight:800; color:var(--emerald); margin-bottom:4px;">
+          ⏰ Como abrir automaticamente no horário do ônibus:
+        </div>
+        <p class="muted-note" style="font-size:11px; line-height:1.45;">
+          • <strong>Android:</strong> <em>Configurações → Modos e Rotinas</em> (ou app <em>MacroDroid</em>) → Horário (ex: 06:30 Seg-Sex) → Abrir URL/App.<br/>
+          • <strong>iPhone:</strong> App <em>Atalhos → Automação → Hora do Dia</em> → Abrir URL.
+        </p>
+      </div>
+
+      <button class="btn btn-emerald btn-full" onclick="saveSettings()">💾 Salvar Configurações</button>
+
+      <div class="action-grid-2">
+        <button class="btn btn-dark btn-sm" onclick="exportBackupJSON()">📤 Exportar JSON</button>
+        <button class="btn btn-dark btn-sm" onclick="triggerImportBackup()">📥 Importar JSON</button>
+        <input id="import-json-file" type="file" accept=".json,application/json" style="display:none;" onchange="handleImportBackupFile(event)" />
+      </div>
+
+      <div style="background:var(--bg-input); border:1px solid rgba(56,189,248,0.35); border-radius:12px; padding:12px; display:flex; flex-direction:column; gap:8px;">
+        <div style="font-size:12px; font-weight:800; color:var(--sky);">
+          📲 Baixar &amp; Instalar no Smartphone (Android / iPhone)
+        </div>
+        <p id="install-status-text" class="muted-note" style="font-size:11px; line-height:1.45;">
+          Instale como aplicativo nativo na tela inicial do celular (funciona 100% offline).
+        </p>
+        <button id="btn-install-modal" class="btn btn-sky btn-sm btn-full" onclick="triggerInstallApp()">
+          📲 Instalar App no Celular Agora
+        </button>
+        <div class="action-grid-2">
+          <button class="btn btn-dark btn-sm" onclick="downloadStandaloneHtml()">⬇️ Baixar index.html</button>
+          <button class="btn btn-dark btn-sm" onclick="downloadPwaSupportFiles()">📦 Baixar manifest + sw.js</button>
+        </div>
+      </div>
+
+      <button class="btn btn-rose btn-sm" onclick="resetAllProgress()">🗑️ Resetar Progresso</button>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. COMPLETE 12-MODULE CURRICULUM (70% BASE GRAMMAR / 30% NDT & ROPE)
+       ===================================================================== */
+    const MODULES = [
+      {
+        id: 1,
+        cefr: "A1",
+        title: "Presente Simples & Rotina de Campo",
+        grammarTag: "Simple Present + Advérbios de Frequência",
+        techTag: "Identificação Básica & EPIs",
+        explanation: "Use o Simple Present para rotinas, fatos técnicos e regras. Advérbios (always, usually, sometimes, never) vêm antes do verbo principal e depois do verbo To Be.",
+        adverbs: ["always", "usually", "often", "sometimes", "rarely", "never"],
+        basePairs: [
+          { en: "I always check my tools before work.", pt: "Eu sempre checo minhas ferramentas antes do trabalho.", blankWord: "always" },
+          { en: "The inspector usually arrives at seven.", pt: "O inspetor geralmente chega às sete.", blankWord: "usually" },
+          { en: "We never start without a safety briefing.", pt: "Nós nunca começamos sem um briefing de segurança.", blankWord: "never" },
+          { en: "She sometimes works on the night shift.", pt: "Ela às vezes trabalha no turno da noite.", blankWord: "sometimes" },
+          { en: "They often inspect the main pipeline.", pt: "Eles frequentemente inspecionam a tubulação principal.", blankWord: "often" },
+          { en: "He rarely misses a calibration check.", pt: "Ele raramente perde uma checagem de calibração.", blankWord: "rarely" }
+        ],
+        vocabPool: [
+          { term: "weld", phonetic: "/weld/", pt: "solda", example: "We inspect every weld on this pipe." },
+          { term: "surface", phonetic: "/ˈsɜːrfɪs/", pt: "superfície", example: "The metal surface must be clean." },
+          { term: "crack", phonetic: "/kræk/", pt: "trinca / rachadura", example: "I found a small crack near the joint." },
+          { term: "pipe", phonetic: "/paɪp/", pt: "tubo / tubulação", example: "This steel pipe carries hot oil." },
+          { term: "harness", phonetic: "/ˈhɑːrnɪs/", pt: "cinto paraquedista", example: "Always wear your safety harness at height." },
+          { term: "helmet", phonetic: "/ˈhelmɪt/", pt: "capacete", example: "Put on your helmet before entering the area." }
+        ]
+      },
+      {
+        id: 2,
+        cefr: "A1",
+        title: "Preposições de Lugar & Instruções",
+        grammarTag: "Preposições + Imperativo + Advérbios de Lugar",
+        techTag: "Líquido Penetrante (LP) & Cordas",
+        explanation: "Use preposições (on, in, under, inside, above, next to) para localizar pontos de inspeção. O imperativo (verbo direto sem sujeito) dá instruções claras.",
+        adverbs: ["here", "there", "inside", "outside", "above", "below"],
+        basePairs: [
+          { en: "Put the cleaner here on the table.", pt: "Coloque o removedor aqui sobre a mesa.", blankWord: "here" },
+          { en: "Wait outside until the test finishes.", pt: "Espere do lado de fora até o ensaio terminar.", blankWord: "outside" },
+          { en: "Look inside the tank with a flashlight.", pt: "Olhe dentro do tanque com uma lanterna.", blankWord: "inside" },
+          { en: "Keep the anchor point above your head.", pt: "Mantenha o ponto de ancoragem acima da sua cabeça.", blankWord: "above" },
+          { en: "Stand there behind the yellow line.", pt: "Fique ali atrás da linha amarela.", blankWord: "there" },
+          { en: "Check the valve below the pressure gauge.", pt: "Cheque a válvula abaixo do manômetro.", blankWord: "below" }
+        ],
+        vocabPool: [
+          { term: "penetrant", phonetic: "/ˈpenɪtrənt/", pt: "líquido penetrante", example: "Apply the red penetrant evenly." },
+          { term: "developer", phonetic: "/dɪˈveləpər/", pt: "revelador", example: "Spray a thin layer of developer." },
+          { term: "dwell time", phonetic: "/dwel taɪm/", pt: "tempo de penetração", example: "The minimum dwell time is ten minutes." },
+          { term: "rope", phonetic: "/roʊp/", pt: "corda", example: "Inspect the main rope before descending." },
+          { term: "anchor", phonetic: "/ˈæŋkər/", pt: "ancoragem", example: "Verify the structural anchor point." },
+          { term: "restricted area", phonetic: "/rɪˈstrɪktɪd ˈeriə/", pt: "área isolada / restrita", example: "Do not enter the restricted area." }
+        ]
+      },
+      {
+        id: 3,
+        cefr: "A1+",
+        title: "Ações em Andamento & Quantificadores",
+        grammarTag: "Present Continuous + Much / Many / Some",
+        techTag: "Ensaio Visual de Solda (EVS)",
+        explanation: "Use am/is/are + verbo-ing para o que está acontecendo agora no campo. Use 'many' para itens contáveis e 'much' para incontáveis.",
+        adverbs: ["now", "currently", "right now", "today", "still", "slowly"],
+        basePairs: [
+          { en: "The welder is grinding the root pass now.", pt: "O soldador está esmerilhando o passe de raiz agora.", blankWord: "now" },
+          { en: "We are currently cleaning the weld zone.", pt: "Nós estamos atualmente limpando a zona da solda.", blankWord: "currently" },
+          { en: "They are still preparing the bevel.", pt: "Eles ainda estão preparando o chanfro.", blankWord: "still" },
+          { en: "I am measuring the undercut slowly.", pt: "Eu estou medindo a mordedura lentamente.", blankWord: "slowly" },
+          { en: "The team is working on unit two today.", pt: "A equipe está trabalhando na unidade dois hoje.", blankWord: "today" },
+          { en: "He is removing slag right now.", pt: "Ele está removendo escória agora mesmo.", blankWord: "now" }
+        ],
+        vocabPool: [
+          { term: "undercut", phonetic: "/ˈʌndərkʌt/", pt: "mordedura (solda)", example: "There is a deep undercut along the toe." },
+          { term: "porosity", phonetic: "/pɔːˈrɑːsəti/", pt: "porosidade", example: "Cluster porosity is visible on the cap." },
+          { term: "bevel", phonetic: "/ˈbevl/", pt: "chanfro", example: "Check the bevel angle before welding." },
+          { term: "slag", phonetic: "/slæɡ/", pt: "escória", example: "Clean all slag between weld passes." },
+          { term: "spatter", phonetic: "/ˈspætər/", pt: "respingo de solda", example: "Remove heavy spatter around the joint." },
+          { term: "weld gauge", phonetic: "/weld ɡeɪdʒ/", pt: "calibre de solda", example: "Use a weld gauge to check leg size." }
+        ]
+      },
+      {
+        id: 4,
+        cefr: "A2",
+        title: "Passado Simples & Relato de Turno",
+        grammarTag: "Simple Past (Regulares e Irregulares)",
+        techTag: "Medição de Espessura (ME)",
+        explanation: "Use o Simple Past para relatar o que você fez ou encontrou no turno anterior. Atenção aos irregulares: found (achou), saw (viu), took (tirou/levou).",
+        adverbs: ["yesterday", "earlier", "before", "after", "already", "last"],
+        basePairs: [
+          { en: "I calibrated the thickness gauge yesterday.", pt: "Eu calibrei o medidor de espessura ontem.", blankWord: "yesterday" },
+          { en: "We found severe corrosion after cleaning.", pt: "Nós encontramos corrosão severa após a limpeza.", blankWord: "after" },
+          { en: "He checked the step block before the shift.", pt: "Ele checou o bloco escalonado antes do turno.", blankWord: "before" },
+          { en: "They took twenty readings earlier today.", pt: "Eles tiraram vinte leituras mais cedo hoje.", blankWord: "earlier" },
+          { en: "The technician saw localized pitting.", pt: "O técnico viu pite localizado.", blankWord: "saw" },
+          { en: "We finished the last grid point at noon.", pt: "Nós terminamos o último ponto da malha ao meio-dia.", blankWord: "last" }
+        ],
+        vocabPool: [
+          { term: "wall thickness", phonetic: "/wɔːl ˈθɪknəs/", pt: "espessura de parede", example: "The remaining wall thickness is 6.4 mm." },
+          { term: "corrosion", phonetic: "/kəˈroʊʒn/", pt: "corrosão", example: "Internal corrosion reduced the pipe wall." },
+          { term: "pitting", phonetic: "/ˈpɪtɪŋ/", pt: "corrosão por pites", example: "Measure the deepest pitting area." },
+          { term: "couplant", phonetic: "/ˈkʌplənt/", pt: "acoplante", example: "Apply gel couplant on the probe." },
+          { term: "probe", phonetic: "/proʊb/", pt: "transdutor / cabeçote", example: "Use a dual-element probe for thickness." },
+          { term: "nominal thickness", phonetic: "/ˈnɑːmɪnl ˈθɪknəs/", pt: "espessura nominal", example: "Compare the reading with nominal thickness." }
+        ]
+      },
+      {
+        id: 5,
+        cefr: "A2",
+        title: "Futuro & Obrigações de Segurança",
+        grammarTag: "Going to / Will + Must / Have to / Can",
+        techTag: "Permissão de Trabalho & Resgate",
+        explanation: "Use 'going to' para planos de parada e 'will' para decisões na hora. 'Must' e 'have to' indicam obrigação rígida de norma ou segurança.",
+        adverbs: ["tomorrow", "soon", "immediately", "strictly", "safely", "next"],
+        basePairs: [
+          { en: "We are going to inspect the boiler tomorrow.", pt: "Nós vamos inspecionar a caldeira amanhã.", blankWord: "tomorrow" },
+          { en: "You must isolate the line immediately.", pt: "Você deve isolar a linha imediatamente.", blankWord: "immediately" },
+          { en: "All climbers have to follow the rescue plan strictly.", pt: "Todos os escaladores têm que seguir o plano de resgate rigorosamente.", blankWord: "strictly" },
+          { en: "I will sign the work permit soon.", pt: "Eu vou assinar a permissão de trabalho em breve.", blankWord: "soon" },
+          { en: "The crew will rig the ropes safely.", pt: "A equipe vai instalar as cordas com segurança.", blankWord: "safely" },
+          { en: "We are going to start the shutdown next week.", pt: "Nós vamos iniciar a parada na próxima semana.", blankWord: "next" }
+        ],
+        vocabPool: [
+          { term: "permit to work", phonetic: "/ˈpɜːrmɪt tə wɜːrk/", pt: "permissão de trabalho (PT)", example: "Never start without a valid permit to work." },
+          { term: "rescue plan", phonetic: "/ˈreskjuː plæn/", pt: "plano de resgate", example: "Review the rope rescue plan before rigging." },
+          { term: "scaffolding", phonetic: "/ˈskæfəldɪŋ/", pt: "andaime", example: "Rope access is faster than scaffolding here." },
+          { term: "lockout", phonetic: "/ˈlɑːkaʊt/", pt: "bloqueio (LOTO)", example: "Confirm mechanical lockout before entry." },
+          { term: "shutdown", phonetic: "/ˈʃʌtdaʊn/", pt: "parada de manutenção", example: "Our team works twelve hours during shutdown." },
+          { term: "PPE", phonetic: "/ˌpiː piː ˈiː/", pt: "EPI", example: "Inspect all PPE prior to shift start." }
+        ]
+      },
+      {
+        id: 6,
+        cefr: "A2+",
+        title: "Comparativos, Superlativos & Advérbios de Modo",
+        grammarTag: "Comparatives (-er / more) + Advérbios (-ly)",
+        techTag: "Severidade & Critérios de Aceitação",
+        explanation: "Adjetivos curtos ganham -er (deeper, wider); longos usam 'more' (more critical). Advérbios de modo terminam em -ly (carefully, accurately).",
+        adverbs: ["carefully", "accurately", "properly", "deeply", "widely", "clearly"],
+        basePairs: [
+          { en: "This indication is deeper than the limit.", pt: "Esta indicação é mais profunda que o limite.", blankWord: "deeper" },
+          { en: "Scan the weld zone very carefully.", pt: "Faça a varredura da zona da solda muito cuidadosamente.", blankWord: "carefully" },
+          { en: "Measure the defect length accurately.", pt: "Meça o comprimento do defeito com precisão.", blankWord: "accurately" },
+          { en: "Clean the test surface properly.", pt: "Limpe a superfície de ensaio adequadamente.", blankWord: "properly" },
+          { en: "The bottom shell is the most critical area.", pt: "O costado inferior é a área mais crítica.", blankWord: "critical" },
+          { en: "Mark the rejectable flaw clearly.", pt: "Marque a descontinuidade reprovável claramente.", blankWord: "clearly" }
+        ],
+        vocabPool: [
+          { term: "rejectable", phonetic: "/rɪˈdʒektəbl/", pt: "reprovável", example: "Linear indications over 2 mm are rejectable." },
+          { term: "acceptable", phonetic: "/əkˈseptəbl/", pt: "aceitável", example: "The rounded pores are within acceptable limits." },
+          { term: "tolerance", phonetic: "/ˈtɑːlərəns/", pt: "tolerância", example: "Check the dimensional tolerance in the drawing." },
+          { term: "critical area", phonetic: "/ˈkrɪtɪkl ˈeriə/", pt: "área crítica", example: "Focus ultrasonic scanning on the critical area." },
+          { term: "flaw", phonetic: "/flɔː/", pt: "descontinuidade / falha", example: "Size the internal flaw before reporting." },
+          { term: "threshold", phonetic: "/ˈθreʃhoʊld/", pt: "limiar / limite", example: "The signal amplitude crossed the threshold." }
+        ]
+      },
+      {
+        id: 7,
+        cefr: "B1",
+        title: "Conselhos, Probabilidade & Conectivos",
+        grammarTag: "Should / Could / Might + Because / However",
+        techTag: "Inspeção de Equipamentos (IEQ)",
+        explanation: "Use 'should' para recomendações técnicas em relatórios e 'could/might' para hipóteses. Conectivos (however, therefore, because) estruturam argumentos.",
+        adverbs: ["therefore", "however", "probably", "possibly", "mainly", "especially"],
+        basePairs: [
+          { en: "We should replace the gasket during outage.", pt: "Nós deveríamos substituir a junta durante a parada.", blankWord: "should" },
+          { en: "The leak might come from the flange.", pt: "O vazamento pode vir do flange.", blankWord: "might" },
+          { en: "Wall loss is high; therefore, repair is needed.", pt: "A perda de parede é alta; portanto, reparo é necessário.", blankWord: "therefore" },
+          { en: "The shell looks good; however, nozzles need UT.", pt: "O casco parece bom; contudo, bocais precisam de US.", blankWord: "however" },
+          { en: "Check the heat exchanger tubes especially.", pt: "Cheque os tubos do trocador de calor especialmente.", blankWord: "especially" },
+          { en: "Could you send the pressure vessel datasheet?", pt: "Você poderia enviar a folha de dados do vaso de pressão?", blankWord: "Could" }
+        ],
+        vocabPool: [
+          { term: "pressure vessel", phonetic: "/ˈpreʃər ˈvesl/", pt: "vaso de pressão", example: "Perform internal visual inspection on the pressure vessel." },
+          { term: "heat exchanger", phonetic: "/hiːt ɪksˈtʃeɪndʒər/", pt: "trocador de calor", example: "Inspect the heat exchanger bundle for fouling." },
+          { term: "flange", phonetic: "/flændʒ/", pt: "flange", example: "Check the flange face for radial scratches." },
+          { term: "gasket", phonetic: "/ˈɡæskɪt/", pt: "junta de vedação", example: "Install a new spiral-wound gasket." },
+          { term: "nozzle", phonetic: "/ˈnɑːzl/", pt: "bocal", example: "Inspect the weld around nozzle N4." },
+          { term: "boiler", phonetic: "/ˈbɔɪlər/", pt: "caldeira", example: "Boiler tubes suffer high thermal stress." }
+        ]
+      },
+      {
+        id: 8,
+        cefr: "B1",
+        title: "Present Perfect & Histórico de Ativos",
+        grammarTag: "Have/Has + Particípio (Already, Yet, Since, For)",
+        techTag: "Rastreabilidade & Relatórios",
+        explanation: "Use Present Perfect para ações concluídas com impacto no presente (sem data fechada) ou que continuam desde o passado (since/for).",
+        adverbs: ["already", "yet", "just", "recently", "since", "never"],
+        basePairs: [
+          { en: "I have already uploaded the inspection report.", pt: "Eu já enviei o relatório de inspeção.", blankWord: "already" },
+          { en: "The client has not signed the weld map yet.", pt: "O cliente ainda não assinou o mapa de solda.", blankWord: "yet" },
+          { en: "We have worked on this unit since Monday.", pt: "Nós trabalhamos nesta unidade desde segunda-feira.", blankWord: "since" },
+          { en: "The contractor has just repaired the seam.", pt: "A contratada acabou de reparar a junta.", blankWord: "just" },
+          { en: "Have you ever inspected a spherical tank?", pt: "Você já inspecionou um tanque esférico alguma vez?", blankWord: "ever" },
+          { en: "No defects have appeared recently.", pt: "Nenhum defeito apareceu recentemente.", blankWord: "recently" }
+        ],
+        vocabPool: [
+          { term: "weld map", phonetic: "/weld mæp/", pt: "mapa de solda", example: "Update the weld map with UT results." },
+          { term: "traceability", phonetic: "/ˌtreɪsəˈbɪləti/", pt: "rastreabilidade", example: "Maintain full material traceability." },
+          { term: "inspection report", phonetic: "/ɪnˈspekʃn rɪˈpɔːrt/", pt: "relatório de inspeção", example: "Submit the signed inspection report today." },
+          { term: "signed off", phonetic: "/saɪnd ɔːf/", pt: "aprovado / liberado", example: "All hold points have been signed off." },
+          { term: "NDT history", phonetic: "/ˌen diː ˈtiː ˈhɪstəri/", pt: "histórico de END", example: "Review previous NDT history before testing." },
+          { term: "non-conformance", phonetic: "/ˌnɑːn kənˈfɔːrməns/", pt: "não conformidade (RNC)", example: "Issue a non-conformance report for the crack." }
+        ]
+      },
+      {
+        id: 9,
+        cefr: "B1+",
+        title: "Voz Passiva & Linguagem de Laudos",
+        grammarTag: "Passive Voice (is/was/must be + Particípio)",
+        techTag: "Ultrassom Convencional (US-N2)",
+        explanation: "Na redação técnica em inglês, o foco é o equipamento, não a pessoa: 'The weld was tested' (A solda foi ensaiada) em vez de 'I tested'.",
+        adverbs: ["thoroughly", "periodically", "completely", "longitudinally", "manually", "automatically"],
+        basePairs: [
+          { en: "The butt weld was tested using angle beam.", pt: "A solda de topo foi ensaiada usando cabeçote angular.", blankWord: "tested" },
+          { en: "The DAC curve must be calibrated before scanning.", pt: "A curva DAC deve ser calibrada antes da varredura.", blankWord: "calibrated" },
+          { en: "All joints were scanned thoroughly.", pt: "Todas as juntas foram varridas minuciosamente.", blankWord: "thoroughly" },
+          { en: "Echo amplitude is recorded in decibels.", pt: "A amplitude do eco é registrada em decibéis.", blankWord: "recorded" },
+          { en: "The calibration block is checked periodically.", pt: "O bloco de calibração é checado periodicamente.", blankWord: "periodically" },
+          { en: "The flaw was sized manually with a 60-degree probe.", pt: "O defeito foi dimensionado manualmente com cabeçote de 60 graus.", blankWord: "manually" }
+        ],
+        vocabPool: [
+          { term: "angle beam", phonetic: "/ˈæŋɡl biːm/", pt: "feixe angular", example: "Use a 45-degree angle beam for root welds." },
+          { term: "straight beam", phonetic: "/streɪt biːm/", pt: "feixe normal", example: "Check base metal lamination with a straight beam." },
+          { term: "calibration block", phonetic: "/ˌkælɪˈbreɪʃn blɑːk/", pt: "bloco de calibração (V1/V2)", example: "Set range and sensitivity on the V1 calibration block." },
+          { term: "back-wall echo", phonetic: "/bæk wɔːl ˈekoʊ/", pt: "eco de fundo", example: "Monitor the loss of back-wall echo." },
+          { term: "attenuation", phonetic: "/əˌtenjuˈeɪʃn/", pt: "atenuação sônica", example: "Coarse grain steel causes high sound attenuation." },
+          { term: "flaw sizing", phonetic: "/flɔː ˈsaɪzɪŋ/", pt: "dimensionamento de defeito", example: "Use the 6 dB drop method for flaw sizing." }
+        ]
+      },
+      {
+        id: 10,
+        cefr: "B2",
+        title: "Condicionais & Análise de Falhas",
+        grammarTag: "Zero, First & Second Conditionals (If / Unless)",
+        techTag: "Descontinuidades Internas & Contingência",
+        explanation: "Use condicionais para planos de ação e diagnóstico: 'If + presente -> will' (consequência real) e 'unless' (a menos que).",
+        adverbs: ["otherwise", "consequently", "immediately", "unless", "alternatively", "rapidly"],
+        basePairs: [
+          { en: "If we detect lack of fusion, we will reject the weld.", pt: "Se detectarmos falta de fusão, reprovaremos a solda.", blankWord: "detect" },
+          { en: "Do not climb unless the wind speed is safe.", pt: "Não escale a menos que a velocidade do vento esteja segura.", blankWord: "unless" },
+          { en: "If attenuation increases, adjust the gain.", pt: "Se a atenuação aumentar, ajuste o ganho.", blankWord: "increases" },
+          { en: "We must re-inspect; otherwise, the line stays shut.", pt: "Devemos reinspecionar; caso contrário, a linha fica parada.", blankWord: "otherwise" },
+          { en: "If the crack propagates rapidly, stop operation.", pt: "Se a trinca propagar rapidamente, pare a operação.", blankWord: "rapidly" },
+          { en: "Alternatively, we could perform phased array UT.", pt: "Alternativamente, poderíamos realizar ultrassom Phased Array.", blankWord: "Alternatively" }
+        ],
+        vocabPool: [
+          { term: "lack of fusion", phonetic: "/læk əv ˈfjuːʒn/", pt: "falta de fusão", example: "Sidewall lack of fusion is a critical planar flaw." },
+          { term: "incomplete penetration", phonetic: "/ˌɪnkəmˈpliːt ˌpenɪˈtreɪʃn/", pt: "penetração incompleta", example: "Incomplete penetration appears at the weld centerline." },
+          { term: "lamination", phonetic: "/ˌlæmɪˈneɪʃn/", pt: "dupla laminação", example: "Scan the plate edge for lamination before welding." },
+          { term: "planar flaw", phonetic: "/ˈpleɪnər flɔː/", pt: "descontinuidade planar", example: "Planar flaws are more severe than volumetric ones." },
+          { term: "root concavity", phonetic: "/ruːt kɑːnˈkævəti/", pt: "concavidade na raiz", example: "Measure root concavity depth on the radiograph." },
+          { term: "re-inspection", phonetic: "/ˌriː ɪnˈspekʃn/", pt: "reinspeção", example: "Schedule re-inspection after weld repair." }
+        ]
+      },
+      {
+        id: 11,
+        cefr: "B2",
+        title: "Orações Relativas & Leitura de Normas",
+        grammarTag: "Which / That / Whose + Conectivos Formais",
+        techTag: "ASME V / ASME IX / API 510 / AWS D1.1",
+        explanation: "Normas técnicas usam orações relativas (which, that, where) e conectivos formais (regarding, despite, whereas) para definir requisitos.",
+        adverbs: ["regarding", "despite", "whereas", "furthermore", "accordingly", "specifically"],
+        basePairs: [
+          { en: "The procedure which follows ASME V was approved.", pt: "O procedimento que segue a ASME V foi aprovado.", blankWord: "which" },
+          { en: "Inspectors who hold Level 2 can sign reports.", pt: "Inspetores que possuem Nível 2 podem assinar laudos.", blankWord: "who" },
+          { en: "Regarding acceptance criteria, refer to Table 4.", pt: "Com relação aos critérios de aceitação, consulte a Tabela 4.", blankWord: "Regarding" },
+          { en: "Despite heavy rain, internal work continued.", pt: "Apesar da chuva forte, o trabalho interno continuou.", blankWord: "Despite" },
+          { en: "API 510 covers vessels, whereas API 570 covers piping.", pt: "API 510 cobre vasos, enquanto API 570 cobre tubulações.", blankWord: "whereas" },
+          { en: "Adjust the sensitivity accordingly.", pt: "Ajuste a sensibilidade de acordo / em conformidade.", blankWord: "accordingly" }
+        ],
+        vocabPool: [
+          { term: "acceptance criteria", phonetic: "/əkˈseptəns kraɪˈtɪriə/", pt: "critérios de aceitação", example: "Evaluate indications per client acceptance criteria." },
+          { term: "scope", phonetic: "/skoʊp/", pt: "escopo", example: "This section defines the scope of ultrasonic testing." },
+          { term: "essential variable", phonetic: "/ɪˈsenʃl ˈveriəbl/", pt: "variável essencial", example: "Changing probe frequency is an essential variable." },
+          { term: "WPS", phonetic: "/ˌdʌbljuː piː ˈes/", pt: "EPS (Especificação de Procedimento de Soldagem)", example: "Verify amperage against the qualified WPS." },
+          { term: "reference reflector", phonetic: "/ˈrefrəns rɪˈflektər/", pt: "refletor de referência", example: "Use a side-drilled hole as reference reflector." },
+          { term: "compliance", phonetic: "/kəmˈplaɪəns/", pt: "conformidade", example: "Ensure full compliance with ASME Section V." }
+        ]
+      },
+      {
+        id: 12,
+        cefr: "B2+/C1",
+        title: "Inglês Executivo de Campo, Auditorias & Entrevistas",
+        grammarTag: "Reported Speech + Phrasal Verbs Industriais",
+        techTag: "Defesa de Laudo, Auditoria & Carreira Global",
+        explanation: "Domine phrasal verbs industriais (carry out, rule out, point out, follow up) e discurso indireto para defender laudos diante de clientes estrangeiros.",
+        adverbs: ["ultimately", "consistently", "predominantly", "effectively", "transparently", "subsequently"],
+        basePairs: [
+          { en: "We carried out full UT on all critical welds.", pt: "Nós executamos US completo em todas as soldas críticas.", blankWord: "carried" },
+          { en: "The data allowed us to rule out internal cracking.", pt: "Os dados nos permitiram descartar trinca interna.", blankWord: "rule" },
+          { en: "I pointed out the wall thinning to the client.", pt: "Eu apontei a perda de espessura ao cliente.", blankWord: "pointed" },
+          { en: "The auditor stated that our records were compliant.", pt: "O auditor afirmou que nossos registros estavam conformes.", blankWord: "stated" },
+          { en: "We will follow up on the repair schedule.", pt: "Nós acompanharemos o cronograma de reparo.", blankWord: "follow" },
+          { en: "I consistently deliver accurate NDT reports.", pt: "Eu entrego consistentemente relatórios precisos de END.", blankWord: "consistently" }
+        ],
+        vocabPool: [
+          { term: "carry out", phonetic: "/ˈkæri aʊt/", pt: "executar / realizar", example: "We will carry out rope access inspection tomorrow." },
+          { term: "rule out", phonetic: "/ruːl aʊt/", pt: "descartar / eliminar hipótese", example: "Angle beam scanning ruled out root cracking." },
+          { term: "point out", phonetic: "/pɔɪnt aʊt/", pt: "apontar / destacar", example: "Let me point out this reflector on the A-scan." },
+          { term: "witness point", phonetic: "/ˈwɪtnəs pɔɪnt/", pt: "ponto de testemunho (cliente)", example: "Notify the client before the witness point." },
+          { term: "root cause", phonetic: "/ruːt kɔːz/", pt: "causa raiz", example: "Identify the root cause of weld porosity." },
+          { term: "commissioning", phonetic: "/kəˈmɪʃənɪŋ/", pt: "comissionamento", example: "I worked on offshore commissioning projects." }
+        ]
+      }
+    ];
+
+    /* =====================================================================
+       2. STATE MANAGEMENT & PERSISTENCE (WITH MIGRATION FROM v2.2/v2.3/v2.4)
+       ===================================================================== */
+    const STORAGE_KEY = "ndt_english_pro_v25";
+    const LEGACY_KEYS = ["ndt_english_pro_v24", "ndt_english_pro_v23", "ndt_english_pro_v22"];
+
+    const defaultState = {
+      activeModuleId: 1,
+      activeWeekIndex: 0,
+      activeDayIndex: 0,
+      unlockedModuleId: 1,
+      passedWeeks: {}, // e.g. "1-0": { scorePct: 100, dateISO: "2026-11-30" }
+      xp: 0,
+      streak: 0,
+      lastActiveDate: null,
+      lastSeenCalendarDate: null,
+      lastReviewedNewDayDate: null,
+      previousSessionSnapshot: null, // { dateISO, label, cards: [...] }
+      masteredTerms: {}, // { "weld": true }
+      dailyChecks: {}, // "YYYY-MM-DD": { morning: bool, noon: bool, night: bool }
+      srsQueue: [], // [{ id, en, pt, nextDueISO, intervalDays }]
+      settings: {
+        certName: "Inspetor END / Rope Access",
+        whatsappPhone: "",
+        gemUrl: "https://gemini.google.com/app",
+        apiKey: ""
+      },
+      chatHistory: [
+        {
+          role: "assistant",
+          text: "Olá! Sou seu Tutor 70/30. Use os botões acima para copiar o contexto de hoje para o seu Gem ou envie sua dúvida técnica/gramatical aqui."
+        }
+      ]
+    };
+
+    let state = loadState();
+    let currentPill = null;
+    let builderSelected = [];
+    let builderBank = [];
+    let busLoopRunning = false;
+    let busLoopTimeout = null;
+    let busCurrentIdx = 0;
+    let busStepToken = 0;
+    let currentExamQuestions = [];
+    let currentExamAnswers = {};
+    let activeCertPayload = null;
+    let fcDecks = {
+      morning: { cards: [], index: 0, flipped: false, masteredCount: 0, reviewCount: 0, completed: false },
+      night: { cards: [], index: 0, flipped: false, masteredCount: 0, reviewCount: 0, completed: false }
+    };
+
+    function loadState() {
+      try {
+        let raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          for (const lk of LEGACY_KEYS) {
+            const legacyRaw = localStorage.getItem(lk);
+            if (legacyRaw) {
+              raw = legacyRaw;
+              break;
+            }
+          }
+        }
+        if (!raw) return JSON.parse(JSON.stringify(defaultState));
+        const parsed = JSON.parse(raw);
+        return {
+          ...JSON.parse(JSON.stringify(defaultState)),
+          ...parsed,
+          settings: { ...defaultState.settings, ...(parsed.settings || {}) }
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(defaultState));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      updateHeaderStats();
+    }
+
+    function getTodayISO() {
+      const d = new Date();
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const dd = String(d.getDate()).padStart(2, "0");
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function addDaysISO(days) {
+      const d = new Date();
+      d.setDate(d.getDate() + days);
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const dd = String(d.getDate()).padStart(2, "0");
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.remove("show"), 3200);
+    }
+
+    function copyTextSafely(text) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => fallbackCopyTextarea(text));
+          return;
+        }
+      } catch (e) {}
+      fallbackCopyTextarea(text);
+    }
+
+    function fallbackCopyTextarea(text) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      } catch (e) {}
+    }
+
+    function awardXP(amount, reason) {
+      state.xp += amount;
+      const today = getTodayISO();
+      if (state.lastActiveDate !== today) {
+        const yesterday = addDaysISO(-1);
+        state.streak = state.lastActiveDate === yesterday ? state.streak + 1 : 1;
+        state.lastActiveDate = today;
+      }
+      saveState();
+      if (reason) showToast(`+${amount} XP — ${reason}`);
+    }
+
+    /* =====================================================================
+       3. DAILY PILL GENERATOR & UI RENDERING
+       ===================================================================== */
+    function getDailyPill(modId, weekIdx, dayIdx) {
+      const mod = MODULES.find(m => m.id === modId) || MODULES[0];
+      const pairIdx = (weekIdx * 6 + dayIdx) % mod.basePairs.length;
+      const baseSentence = mod.basePairs[pairIdx];
+      const adverb = mod.adverbs[(weekIdx + dayIdx) % mod.adverbs.length];
+
+      const vocab = [];
+      for (let i = 0; i < 3; i++) {
+        vocab.push(mod.vocabPool[(weekIdx + dayIdx + i) % mod.vocabPool.length]);
+      }
+
+      const techSentence = {
+        en: vocab[0].example,
+        pt: `${vocab[0].term} (${vocab[0].pt}) — aplicação prática em campo.`
+      };
+
+      return { mod, weekIdx, dayIdx, baseSentence, adverb, vocab, techSentence };
+    }
+
+    function initSelectors() {
+      const modSel = document.getElementById("sel-module");
+      if (!modSel) return;
+      modSel.innerHTML = MODULES.map(m => {
+        const locked = m.id > state.unlockedModuleId;
+        return `<option value="${m.id}" ${locked ? "disabled" : ""}>${locked ? "🔒 " : ""}M${m.id} (${m.cefr}) - ${m.title}</option>`;
+      }).join("");
+      if (state.activeModuleId > state.unlockedModuleId) {
+        state.activeModuleId = state.unlockedModuleId;
+      }
+      modSel.value = String(state.activeModuleId);
+      document.getElementById("sel-week").value = String(state.activeWeekIndex);
+      document.getElementById("sel-day").value = String(state.activeDayIndex);
+    }
+
+    function handleSelectorChange() {
+      const chosenMod = Number(document.getElementById("sel-module").value);
+      if (chosenMod > state.unlockedModuleId) {
+        showToast(`🔒 Conclua o Módulo ${state.unlockedModuleId} (4 semanas ≥ 80%) para desbloquear.`);
+        document.getElementById("sel-module").value = String(state.activeModuleId);
+        return;
+      }
+      stopBusAudioLoop();
+      state.activeModuleId = chosenMod;
+      state.activeWeekIndex = Number(document.getElementById("sel-week").value);
+      state.activeDayIndex = Number(document.getElementById("sel-day").value);
+      saveState();
+      renderTodayScreen();
+      renderExamScreen();
+    }
+
+    function renderTodayScreen() {
+      currentPill = getDailyPill(state.activeModuleId, state.activeWeekIndex, state.activeDayIndex);
+      const { mod, baseSentence, adverb, vocab, techSentence } = currentPill;
+
+      document.getElementById("today-cefr-badge").textContent = `Nível ${mod.cefr}`;
+      document.getElementById("grammar-tag").textContent = mod.grammarTag;
+      document.getElementById("grammar-explanation").textContent = mod.explanation;
+      document.getElementById("daily-adverb").textContent = adverb;
+      document.getElementById("base-ex-en").textContent = baseSentence.en;
+      document.getElementById("base-ex-pt").textContent = baseSentence.pt;
+
+      // Vocab List using safe numeric indices (no apostrophe injection bugs)
+      document.getElementById("tech-tag").textContent = mod.techTag;
+      const vList = document.getElementById("vocab-list");
+      vList.innerHTML = vocab.map((v, idx) => `
+        <div class="vocab-item">
+          <div class="vocab-top">
+            <div>
+              <span class="vocab-term">${v.term}</span>
+              <span class="vocab-phonetic">${v.phonetic}</span>
+              <div class="vocab-pt">${v.pt}</div>
+            </div>
+            <div class="audio-btns">
+              <button class="btn btn-dark btn-sm" onclick="speakVocabItem(${idx}, 1.0)" title="Velocidade normal">🔊</button>
+              <button class="btn btn-dark btn-sm" onclick="speakVocabItem(${idx}, 0.72)" title="Velocidade lenta">🐢</button>
+            </div>
+          </div>
+          <div class="vocab-ex">Ex: "${v.example}"</div>
+        </div>
+      `).join("");
+
+      // Speaking Target
+      document.getElementById("speech-target-en").textContent = techSentence.en;
+      document.getElementById("speech-target-pt").textContent = techSentence.pt;
+      document.getElementById("speech-word-feedback").innerHTML = "";
+      document.getElementById("speech-status-msg").textContent = "Toque no microfone e leia a frase em inglês.";
+
+      // Active Writing (Scrambled Builder + Blank)
+      setupWordBuilder(baseSentence.en, baseSentence.pt);
+      setupBlankExercise(baseSentence);
+
+      // Interactive Flashcards (New-Day Morning Review + End-of-Day Night Consolidation)
+      syncDailyFlashcardDecks(currentPill);
+
+      // SRS & Routine
+      renderSrsCard();
+      renderDailyRoutine();
+    }
+
+    /* =====================================================================
+       3B. INTERACTIVE FLASHCARD SYSTEM (NEW DAY START + END OF DAY NIGHT)
+       ===================================================================== */
+    function buildCardsFromPill(pill) {
+      const cards = [
+        {
+          kind: "70% Base • Frase",
+          front: pill.baseSentence.en,
+          phonetic: `Advérbio-chave: ${pill.adverb}`,
+          back: pill.baseSentence.pt,
+          example: `${pill.mod.grammarTag} (M${pill.mod.id} • Sem ${pill.weekIdx + 1})`
+        }
+      ];
+      pill.vocab.forEach(v => {
+        cards.push({
+          kind: "30% Técnico • Termo",
+          front: v.term,
+          phonetic: v.phonetic,
+          back: v.pt,
+          example: `Ex: "${v.example}"`
+        });
+      });
+      cards.push({
+        kind: "Aplicação em Campo",
+        front: pill.techSentence.en,
+        phonetic: pill.mod.techTag,
+        back: pill.techSentence.pt,
+        example: `Módulo ${pill.mod.id} (${pill.mod.cefr})`
+      });
+      return cards;
+    }
+
+    function getFallbackYesterdaySnapshot() {
+      let prevModId = state.activeModuleId;
+      let prevWeekIdx = state.activeWeekIndex;
+      let prevDayIdx = state.activeDayIndex - 1;
+      if (prevDayIdx < 0) {
+        prevDayIdx = 5;
+        prevWeekIdx = Math.max(0, prevWeekIdx - 1);
+      }
+      const prevPill = getDailyPill(prevModId, prevWeekIdx, prevDayIdx);
+      return {
+        dateISO: addDaysISO(-1),
+        label: `M${prevPill.mod.id} • Sem ${prevPill.weekIdx + 1} • Dia ${prevPill.dayIdx + 1}`,
+        cards: buildCardsFromPill(prevPill)
+      };
+    }
+
+    function syncDailyFlashcardDecks(pill) {
+      const todayISO = getTodayISO();
+      const todayCards = buildCardsFromPill(pill);
+      const todayLabel = `M${pill.mod.id} • Sem ${pill.weekIdx + 1} • Dia ${pill.dayIdx + 1}`;
+
+      // Detect calendar day rollover before overwriting yesterday's snapshot
+      if (state.lastSeenCalendarDate && state.lastSeenCalendarDate !== todayISO) {
+        if (!state.previousSessionSnapshot || !Array.isArray(state.previousSessionSnapshot.cards) || state.previousSessionSnapshot.cards.length === 0) {
+          state.previousSessionSnapshot = getFallbackYesterdaySnapshot();
+        }
+      }
+      state.lastSeenCalendarDate = todayISO;
+
+      // Setup Night (End-of-Day) deck for today's content
+      const nightDeck = fcDecks.night;
+      if (!nightDeck.cards.length || nightDeck.cards[0].front !== todayCards[0].front) {
+        fcDecks.night = {
+          cards: todayCards,
+          index: 0,
+          flipped: false,
+          masteredCount: 0,
+          reviewCount: 0,
+          completed: false
+        };
+      }
+      renderFlashcardDeck("night");
+
+      // Show Morning New-Day review deck automatically if day rolled over and not yet reviewed today
+      const morningCard = document.getElementById("morning-fc-card");
+      const hasPendingMorningReview = Boolean(
+        state.previousSessionSnapshot &&
+        state.previousSessionSnapshot.dateISO !== todayISO &&
+        state.lastReviewedNewDayDate !== todayISO
+      );
+
+      if (hasPendingMorningReview) {
+        if (!fcDecks.morning.cards.length) {
+          fcDecks.morning = {
+            cards: state.previousSessionSnapshot.cards,
+            index: 0,
+            flipped: false,
+            masteredCount: 0,
+            reviewCount: 0,
+            completed: false
+          };
+        }
+        document.getElementById("morning-fc-subtitle").textContent =
+          `Novo dia detectado! Revise os cartões de ontem (${state.previousSessionSnapshot.label}) antes de avançar:`;
+        morningCard.style.display = "block";
+        renderFlashcardDeck("morning");
+      } else {
+        morningCard.style.display = "none";
+        // Only update snapshot for tomorrow once today's morning review is done (or on first day)
+        state.previousSessionSnapshot = {
+          dateISO: todayISO,
+          label: todayLabel,
+          cards: todayCards
+        };
+      }
+
+      saveState();
+    }
+
+    function openYesterdayFlashcardsManual() {
+      const todayISO = getTodayISO();
+      const snap = (
+        state.previousSessionSnapshot &&
+        state.previousSessionSnapshot.dateISO !== todayISO &&
+        Array.isArray(state.previousSessionSnapshot.cards) &&
+        state.previousSessionSnapshot.cards.length
+      )
+        ? state.previousSessionSnapshot
+        : getFallbackYesterdaySnapshot();
+
+      fcDecks.morning = {
+        cards: snap.cards,
+        index: 0,
+        flipped: false,
+        masteredCount: 0,
+        reviewCount: 0,
+        completed: false
+      };
+
+      const morningCard = document.getElementById("morning-fc-card");
+      document.getElementById("morning-fc-subtitle").textContent =
+        `Revisão rápida da sessão anterior (${snap.label}):`;
+      morningCard.style.display = "block";
+      renderFlashcardDeck("morning");
+      morningCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function renderFlashcardDeck(deckKey) {
+      const deck = fcDecks[deckKey];
+      const container = document.getElementById(`${deckKey}-fc-deck`);
+      const counterEl = document.getElementById(`${deckKey}-fc-counter`);
+      if (!container || !deck || !deck.cards.length) return;
+
+      if (deck.completed) {
+        if (counterEl) counterEl.textContent = "Concluído";
+        container.innerHTML = `
+          <div style="padding:14px; border-radius:12px; background:var(--emerald-soft); border:1px solid var(--emerald); text-align:center; display:flex; flex-direction:column; gap:8px;">
+            <strong style="color:#fff; font-size:14px;">🎉 Revisão por Flashcards Concluída!</strong>
+            <span style="font-size:12px; color:#d1fae5;">
+              Dominei: <strong>${deck.masteredCount}</strong> • Enviados para SRS: <strong>${deck.reviewCount}</strong>
+            </span>
+            <div class="action-grid-2" style="margin-top:4px;">
+              <button class="btn btn-dark btn-sm" onclick="restartFlashcardDeck('${deckKey}')">🔄 Refazer Baralho</button>
+              ${deckKey === "morning"
+                ? `<button class="btn btn-emerald btn-sm" onclick="dismissMorningFlashcards()">✅ Iniciar Dia Hoje</button>`
+                : `<button class="btn btn-amber btn-sm" onclick="completeNightClosure()">🌙 Concluir Noite</button>`}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const card = deck.cards[deck.index];
+      if (counterEl) counterEl.textContent = `${deck.index + 1}/${deck.cards.length}`;
+
+      container.innerHTML = `
+        <div class="fc-scene" onclick="flipFlashcard('${deckKey}')">
+          <div class="fc-card-3d ${deck.flipped ? "flipped" : ""}">
+            <div class="fc-face fc-front">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                <span class="badge badge-sky">${card.kind}</span>
+                <div class="audio-btns" onclick="event.stopPropagation()">
+                  <button class="btn btn-dark btn-sm" onclick="speakFlashcard('${deckKey}', 1.0)" title="Ouvir normal">🔊</button>
+                  <button class="btn btn-dark btn-sm" onclick="speakFlashcard('${deckKey}', 0.72)" title="Ouvir lento">🐢</button>
+                </div>
+              </div>
+              <div>
+                <div class="fc-main-en">${card.front}</div>
+                <div class="fc-phonetic">${card.phonetic}</div>
+              </div>
+              <div class="fc-tap-hint">👆 Toque no cartão para ver a tradução</div>
+            </div>
+
+            <div class="fc-face fc-back">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                <span class="badge badge-emerald">Tradução &amp; Contexto</span>
+                <div class="audio-btns" onclick="event.stopPropagation()">
+                  <button class="btn btn-dark btn-sm" onclick="speakFlashcard('${deckKey}', 1.0)" title="Ouvir em inglês">🔊 EN</button>
+                </div>
+              </div>
+              <div>
+                <div class="fc-main-pt">${card.back}</div>
+                <div class="fc-example-note">${card.example}</div>
+              </div>
+              <div class="fc-tap-hint">👆 Toque para voltar à frente</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-grid-2">
+          <button class="btn btn-rose btn-sm" onclick="gradeFlashcard('${deckKey}', false)">🔁 Errei / Difícil</button>
+          <button class="btn btn-emerald btn-sm" onclick="gradeFlashcard('${deckKey}', true)">✅ Dominei (+5 XP)</button>
+        </div>
+      `;
+    }
+
+    function flipFlashcard(deckKey) {
+      const deck = fcDecks[deckKey];
+      if (!deck || deck.completed) return;
+      deck.flipped = !deck.flipped;
+      renderFlashcardDeck(deckKey);
+    }
+
+    function speakFlashcard(deckKey, rate) {
+      const deck = fcDecks[deckKey];
+      if (!deck || !deck.cards[deck.index]) return;
+      speakText(deck.cards[deck.index].front, rate);
+    }
+
+    function gradeFlashcard(deckKey, mastered) {
+      const deck = fcDecks[deckKey];
+      if (!deck || deck.completed) return;
+      const card = deck.cards[deck.index];
+
+      if (mastered) {
+        deck.masteredCount += 1;
+        state.masteredTerms[card.front.toLowerCase()] = true;
+        awardXP(5, "Flashcard dominado!");
+      } else {
+        deck.reviewCount += 1;
+        addErrorToSrs(card.front, card.back);
+        showToast("Enviado para Revisão Espaçada (SRS)!");
+      }
+
+      if (deck.index + 1 < deck.cards.length) {
+        deck.index += 1;
+        deck.flipped = false;
+      } else {
+        deck.completed = true;
+        if (deckKey === "morning") {
+          state.lastReviewedNewDayDate = getTodayISO();
+          awardXP(15, "Revisão matinal concluída!");
+        } else if (deckKey === "night") {
+          const today = getTodayISO();
+          if (!state.dailyChecks[today]) {
+            state.dailyChecks[today] = { morning: false, noon: false, night: false };
+          }
+          if (!state.dailyChecks[today].night) {
+            state.dailyChecks[today].night = true;
+            renderDailyRoutine();
+            renderHeatmap30Days();
+          }
+          awardXP(20, "Fechamento noturno concluído!");
+        }
+      }
+
+      saveState();
+      renderFlashcardDeck(deckKey);
+    }
+
+    function restartFlashcardDeck(deckKey) {
+      const deck = fcDecks[deckKey];
+      if (!deck) return;
+      deck.index = 0;
+      deck.flipped = false;
+      deck.masteredCount = 0;
+      deck.reviewCount = 0;
+      deck.completed = false;
+      renderFlashcardDeck(deckKey);
+    }
+
+    function dismissMorningFlashcards() {
+      state.lastReviewedNewDayDate = getTodayISO();
+      if (currentPill) {
+        state.previousSessionSnapshot = {
+          dateISO: getTodayISO(),
+          label: `M${currentPill.mod.id} • Sem ${currentPill.weekIdx + 1} • Dia ${currentPill.dayIdx + 1}`,
+          cards: buildCardsFromPill(currentPill)
+        };
+      }
+      saveState();
+      const morningCard = document.getElementById("morning-fc-card");
+      if (morningCard) morningCard.style.display = "none";
+      showToast("Revisão de ontem concluída! Bom estudo hoje.");
+    }
+
+    function completeNightClosure() {
+      const today = getTodayISO();
+      if (!state.dailyChecks[today]) {
+        state.dailyChecks[today] = { morning: false, noon: false, night: false };
+      }
+      state.dailyChecks[today].night = true;
+      if (currentPill) {
+        state.previousSessionSnapshot = {
+          dateISO: today,
+          label: `M${currentPill.mod.id} • Sem ${currentPill.weekIdx + 1} • Dia ${currentPill.dayIdx + 1}`,
+          cards: buildCardsFromPill(currentPill)
+        };
+      }
+      saveState();
+      renderDailyRoutine();
+      renderHeatmap30Days();
+      showToast("Noite concluída! Os cartões de hoje estarão prontos amanhã cedo.");
+    }
+
+    function speakBaseSentence(rate) {
+      if (!currentPill) return;
+      speakText(currentPill.baseSentence.en, rate);
+    }
+
+    function speakVocabItem(idx, rate) {
+      if (!currentPill || !currentPill.vocab[idx]) return;
+      const v = currentPill.vocab[idx];
+      speakText(`${v.term}. ${v.example}`, rate);
+    }
+
+    function speakTechTarget() {
+      if (!currentPill) return;
+      speakText(currentPill.techSentence.en, 0.85);
+    }
+
+    /* =====================================================================
+       4. TEXT-TO-SPEECH & HANDS-FREE BUS AUDIO LOOP (WITH PACE CONTROL)
+       ===================================================================== */
+    function playSubtleBeep(freq = 520, durationMs = 90) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        gain.gain.value = 0.04;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        setTimeout(() => {
+          try { osc.stop(); ctx.close(); } catch (e) {}
+        }, durationMs);
+      } catch (e) {}
+    }
+
+    function speakText(text, rate = 1.0, lang = "en-US", onEndCallback = null) {
+      const hasTts = typeof window !== "undefined" && "speechSynthesis" in window && typeof window.SpeechSynthesisUtterance !== "undefined";
+      const estimatedMs = Math.min(9500, Math.max(2600, Math.round((text.length * 85) / rate)));
+
+      if (!hasTts) {
+        playSubtleBeep(lang === "en-US" ? 580 : 440, 80);
+        showToast(`🔊 [Modo Leitura]: "${text}"`);
+        if (onEndCallback) {
+          setTimeout(onEndCallback, estimatedMs);
+        }
+        return;
+      }
+
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = lang;
+        utter.rate = rate;
+        let finished = false;
+        let fallbackTimer = null;
+
+        const done = () => {
+          if (finished) return;
+          finished = true;
+          clearTimeout(fallbackTimer);
+          if (onEndCallback) onEndCallback();
+        };
+
+        utter.onend = done;
+        utter.onerror = () => {
+          playSubtleBeep(520, 80);
+          clearTimeout(fallbackTimer);
+          setTimeout(done, estimatedMs);
+        };
+
+        window.speechSynthesis.speak(utter);
+        fallbackTimer = setTimeout(done, estimatedMs + 1400);
+      } catch (e) {
+        playSubtleBeep(520, 80);
+        if (onEndCallback) setTimeout(onEndCallback, estimatedMs);
+      }
+    }
+
+    function getBusPaceConfig() {
+      const sel = document.getElementById("bus-pace-select");
+      const mode = sel ? sel.value : "slow";
+      if (mode === "fast") {
+        return { slowRate: 0.78, normalRate: 1.0, repeatPauseMs: 2000, afterPtPauseMs: 900, nextItemPauseMs: 1200 };
+      }
+      if (mode === "normal") {
+        return { slowRate: 0.70, normalRate: 0.95, repeatPauseMs: 3500, afterPtPauseMs: 1400, nextItemPauseMs: 1800 };
+      }
+      return { slowRate: 0.62, normalRate: 0.90, repeatPauseMs: 4500, afterPtPauseMs: 1800, nextItemPauseMs: 2400 };
+    }
+
+    function getBusItemsList() {
+      if (!currentPill) return [];
+      return [
+        { en: currentPill.baseSentence.en, pt: currentPill.baseSentence.pt },
+        ...currentPill.vocab.map(v => ({ en: `${v.term}. ${v.example}`, pt: `${v.term} significa ${v.pt}.` }))
+      ];
+    }
+
+    function runBusSequence() {
+      if (!busLoopRunning) return;
+      const items = getBusItemsList();
+      if (!items.length) return;
+
+      const token = ++busStepToken;
+      const pace = getBusPaceConfig();
+      const itemIndex = ((busCurrentIdx % items.length) + items.length) % items.length;
+      const item = items[itemIndex];
+      const statusLabel = document.getElementById("bus-now-playing");
+      const prefix = `[${itemIndex + 1}/${items.length}]`;
+
+      statusLabel.textContent = `${prefix} 1/4 [Lento EN]: "${item.en}"`;
+      speakText(item.en, pace.slowRate, "en-US", () => {
+        if (!busLoopRunning || token !== busStepToken) return;
+        statusLabel.textContent = `${prefix} 2/4 [Sua vez — repita com calma (${(pace.repeatPauseMs / 1000).toFixed(1)}s)]...`;
+        busLoopTimeout = setTimeout(() => {
+          if (!busLoopRunning || token !== busStepToken) return;
+          statusLabel.textContent = `${prefix} 3/4 [Tradução PT]: "${item.pt}"`;
+          speakText(item.pt, 0.95, "pt-BR", () => {
+            if (!busLoopRunning || token !== busStepToken) return;
+            busLoopTimeout = setTimeout(() => {
+              if (!busLoopRunning || token !== busStepToken) return;
+              statusLabel.textContent = `${prefix} 4/4 [Normal EN]: "${item.en}"`;
+              speakText(item.en, pace.normalRate, "en-US", () => {
+                if (!busLoopRunning || token !== busStepToken) return;
+                statusLabel.textContent = `${prefix} ✔️ Assimilando antes da próxima frase...`;
+                busLoopTimeout = setTimeout(() => {
+                  if (!busLoopRunning || token !== busStepToken) return;
+                  busCurrentIdx++;
+                  runBusSequence();
+                }, pace.nextItemPauseMs);
+              });
+            }, pace.afterPtPauseMs);
+          });
+        }, pace.repeatPauseMs);
+      });
+    }
+
+    function toggleBusAudioLoop() {
+      if (busLoopRunning) {
+        stopBusAudioLoop();
+        return;
+      }
+      if (!currentPill) return;
+
+      busLoopRunning = true;
+      busCurrentIdx = 0;
+      document.getElementById("btn-bus-audio").textContent = "⏸️ Pausar Ônibus";
+      document.getElementById("bus-status-box").classList.add("active");
+      runBusSequence();
+    }
+
+    function restartBusPace() {
+      if (!busLoopRunning) return;
+      clearTimeout(busLoopTimeout);
+      try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) {}
+      runBusSequence();
+    }
+
+    function busRepeatCurrent() {
+      if (!busLoopRunning) return;
+      clearTimeout(busLoopTimeout);
+      try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) {}
+      runBusSequence();
+    }
+
+    function busSkipNext() {
+      if (!busLoopRunning) return;
+      clearTimeout(busLoopTimeout);
+      try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) {}
+      busCurrentIdx++;
+      runBusSequence();
+    }
+
+    function stopBusAudioLoop() {
+      busLoopRunning = false;
+      busStepToken++;
+      clearTimeout(busLoopTimeout);
+      try {
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      } catch (e) {}
+      const btn = document.getElementById("btn-bus-audio");
+      if (btn) btn.textContent = "▶️ Áudio Ônibus (Auto)";
+      const box = document.getElementById("bus-status-box");
+      if (box) box.classList.remove("active");
+    }
+
+    /* =====================================================================
+       5. SPACED REPETITION SYSTEM (SRS)
+       ===================================================================== */
+    function addErrorToSrs(en, pt) {
+      const existing = state.srsQueue.find(item => item.en.toLowerCase() === en.toLowerCase());
+      if (existing) {
+        existing.intervalDays = 1;
+        existing.nextDueISO = addDaysISO(1);
+      } else {
+        state.srsQueue.push({
+          id: Date.now() + Math.random(),
+          en,
+          pt,
+          intervalDays: 1,
+          nextDueISO: getTodayISO()
+        });
+      }
+      saveState();
+      renderSrsCard();
+    }
+
+    function getDueSrsItems() {
+      const today = getTodayISO();
+      return state.srsQueue.filter(item => item.nextDueISO <= today);
+    }
+
+    function renderSrsCard() {
+      const due = getDueSrsItems();
+      const card = document.getElementById("srs-card");
+      if (!card) return;
+      if (due.length === 0) {
+        card.style.display = "none";
+        return;
+      }
+      card.style.display = "block";
+      document.getElementById("srs-count-badge").textContent = `${due.length} pendente(s)`;
+      document.getElementById("srs-item-en").textContent = due[0].en;
+      document.getElementById("srs-item-pt").textContent = due[0].pt;
+    }
+
+    function speakCurrentSrs() {
+      const due = getDueSrsItems();
+      if (due.length > 0) speakText(due[0].en, 0.9);
+    }
+
+    function gradeSrsItem(remembered) {
+      const due = getDueSrsItems();
+      if (due.length === 0) return;
+      const item = due[0];
+      if (remembered) {
+        if (item.intervalDays >= 7) {
+          state.srsQueue = state.srsQueue.filter(x => x.id !== item.id);
+          awardXP(15, "Item dominado no SRS!");
+        } else {
+          item.intervalDays = item.intervalDays === 1 ? 3 : 7;
+          item.nextDueISO = addDaysISO(item.intervalDays);
+          awardXP(10, `Revisão agendada para +${item.intervalDays}d`);
+        }
+      } else {
+        item.intervalDays = 1;
+        item.nextDueISO = addDaysISO(1);
+        showToast("Mantido para revisão amanhã.");
+      }
+      saveState();
+      renderSrsCard();
+    }
+
+    /* =====================================================================
+       6. SPEAKING & LIVE PRONUNCIATION CHECKER
+       ===================================================================== */
+    function startPronunciationCheck() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const statusEl = document.getElementById("speech-status-msg");
+      if (!SpeechRecognition) {
+        statusEl.textContent = "Reconhecimento de voz indisponível neste navegador. Ouça o modelo acima e pratique em voz alta.";
+        return;
+      }
+
+      try {
+        const recognition = new SpeechRecognition();
+        recognition.lang = "en-US";
+        recognition.interimResults = false;
+        recognition.maxAlternatives = 1;
+
+        statusEl.textContent = "🎙️ Ouvindo... Fale a frase em inglês agora.";
+
+        recognition.onresult = (event) => {
+          const spoken = event.results[0][0].transcript;
+          evaluatePronunciation(spoken, currentPill.techSentence.en);
+        };
+
+        recognition.onerror = (event) => {
+          if (event.error === "not-allowed") {
+            statusEl.textContent = "Permissão de microfone bloqueada. Libere o acesso no navegador ou use o botão abaixo.";
+          } else if (event.error === "no-speech") {
+            statusEl.textContent = "Nenhuma fala detectada. Toque novamente e fale próximo ao microfone.";
+          } else {
+            statusEl.textContent = "Não foi possível captar o áudio. Tente novamente ou marque como praticado.";
+          }
+        };
+
+        recognition.start();
+      } catch (e) {
+        statusEl.textContent = "Microfone indisponível neste ambiente. Use o botão abaixo para registrar seu treino.";
+      }
+    }
+
+    function evaluatePronunciation(spoken, target) {
+      const clean = s => s.toLowerCase().replace(/[^a-z0-9\s]/g, "").split(/\s+/).filter(Boolean);
+      const targetWords = target.split(/\s+/);
+      const spokenSet = new Set(clean(spoken));
+
+      let hits = 0;
+      const html = targetWords.map(w => {
+        const norm = w.toLowerCase().replace(/[^a-z0-9]/g, "");
+        const matched = spokenSet.has(norm);
+        if (matched) hits++;
+        return `<span class="word-token ${matched ? "word-ok" : "word-warn"}">${w}</span>`;
+      }).join("");
+
+      document.getElementById("speech-word-feedback").innerHTML = html;
+      const pct = Math.round((hits / targetWords.length) * 100);
+      document.getElementById("speech-status-msg").textContent = `Você disse: "${spoken}" (${pct}% de precisão)`;
+
+      if (pct >= 75) {
+        awardXP(20, "Ótima pronúncia!");
+      }
+    }
+
+    function markSpeakingSelfDone() {
+      awardXP(15, "Treino de fala concluído!");
+    }
+
+    /* =====================================================================
+       7. ACTIVE WRITING (WORD BUILDER + FILL IN THE BLANK)
+       ===================================================================== */
+    function setupWordBuilder(enSentence, ptSentence) {
+      document.getElementById("builder-pt-prompt").textContent = `"${ptSentence}"`;
+      document.getElementById("builder-feedback").textContent = "";
+      builderSelected = [];
+      const words = enSentence.replace(/[.?!]$/, "").split(/\s+/);
+      builderBank = words
+        .map((w, idx) => ({ id: idx, word: w, used: false }))
+        .sort(() => Math.random() - 0.5);
+      renderWordBuilder();
+    }
+
+    function renderWordBuilder() {
+      const ansEl = document.getElementById("builder-answer");
+      const bankEl = document.getElementById("builder-bank");
+
+      ansEl.innerHTML = builderSelected.length === 0
+        ? `<span class="muted-note" style="font-size:12px;">Toque nas palavras abaixo na ordem correta...</span>`
+        : builderSelected.map(item =>
+            `<button class="word-chip selected" onclick="unpickBuilderWord(${item.id})">${item.word}</button>`
+          ).join("");
+
+      bankEl.innerHTML = builderBank.map(item =>
+        item.used
+          ? ""
+          : `<button class="word-chip" onclick="pickBuilderWord(${item.id})">${item.word}</button>`
+      ).join("");
+    }
+
+    function pickBuilderWord(id) {
+      const item = builderBank.find(x => x.id === id);
+      if (!item || item.used) return;
+      item.used = true;
+      builderSelected.push(item);
+      renderWordBuilder();
+    }
+
+    function unpickBuilderWord(id) {
+      const item = builderBank.find(x => x.id === id);
+      if (item) item.used = false;
+      builderSelected = builderSelected.filter(x => x.id !== id);
+      renderWordBuilder();
+    }
+
+    function resetWordBuilder() {
+      builderSelected = [];
+      builderBank.forEach(x => x.used = false);
+      document.getElementById("builder-feedback").textContent = "";
+      renderWordBuilder();
+    }
+
+    function checkWordBuilder() {
+      const userStr = builderSelected.map(x => x.word).join(" ").trim();
+      const targetStr = currentPill.baseSentence.en.replace(/[.?!]$/, "").trim();
+      const fb = document.getElementById("builder-feedback");
+
+      if (userStr.toLowerCase() === targetStr.toLowerCase()) {
+        fb.style.color = "var(--emerald)";
+        fb.textContent = "✅ Perfeito! Frase montada corretamente (+15 XP).";
+        speakText(currentPill.baseSentence.en, 1.0);
+        awardXP(15, "Frase construída!");
+      } else {
+        fb.style.color = "var(--rose)";
+        fb.textContent = `❌ Ordem incorreta. Esperado: "${targetStr}"`;
+        addErrorToSrs(currentPill.baseSentence.en, currentPill.baseSentence.pt);
+      }
+    }
+
+    function setupBlankExercise(baseSentence) {
+      const regex = new RegExp(`\\b${baseSentence.blankWord}\\b`, "i");
+      const masked = baseSentence.en.replace(regex, "________");
+      document.getElementById("blank-sentence-prompt").textContent = `${masked} (${baseSentence.pt})`;
+      document.getElementById("blank-input").value = "";
+      document.getElementById("blank-feedback").textContent = "";
+    }
+
+    function checkBlankExercise() {
+      const val = document.getElementById("blank-input").value.trim().toLowerCase();
+      const expected = currentPill.baseSentence.blankWord.toLowerCase();
+      const fb = document.getElementById("blank-feedback");
+
+      if (!val) {
+        showToast("Digite a palavra faltante primeiro.");
+        return;
+      }
+
+      if (val === expected) {
+        fb.style.color = "var(--emerald)";
+        fb.textContent = `✅ Correto! A palavra é "${currentPill.baseSentence.blankWord}".`;
+        awardXP(10, "Lacuna correta!");
+      } else {
+        fb.style.color = "var(--rose)";
+        fb.textContent = `❌ Resposta certa: "${currentPill.baseSentence.blankWord}". Adicionado ao SRS.`;
+        addErrorToSrs(currentPill.baseSentence.en, currentPill.baseSentence.pt);
+      }
+    }
+
+    /* =====================================================================
+       8. DAILY 3-CHECK ROUTINE & 30-DAY HEATMAP
+       ===================================================================== */
+    function renderDailyRoutine() {
+      const today = getTodayISO();
+      const entry = state.dailyChecks[today] || { morning: false, noon: false, night: false };
+      let count = 0;
+
+      ["morning", "noon", "night"].forEach(slot => {
+        const btn = document.getElementById(`chk-${slot}`);
+        if (!btn) return;
+        if (entry[slot]) {
+          btn.classList.add("done");
+          count++;
+        } else {
+          btn.classList.remove("done");
+        }
+      });
+
+      document.getElementById("routine-progress-label").textContent = `${count}/3 hoje`;
+    }
+
+    function toggleDailyCheck(slot) {
+      const today = getTodayISO();
+      if (!state.dailyChecks[today]) {
+        state.dailyChecks[today] = { morning: false, noon: false, night: false };
+      }
+      const nextVal = !state.dailyChecks[today][slot];
+      state.dailyChecks[today][slot] = nextVal;
+      if (nextVal) {
+        awardXP(15, "Contato diário registrado!");
+      } else {
+        saveState();
+      }
+      renderDailyRoutine();
+      renderHeatmap30Days();
+    }
+
+    function renderHeatmap30Days() {
+      const grid = document.getElementById("heatmap-grid");
+      const badge = document.getElementById("heatmap-active-days");
+      if (!grid) return;
+
+      let activeDays = 0;
+      const cells = [];
+      for (let offset = -29; offset <= 0; offset++) {
+        const iso = addDaysISO(offset);
+        const dayNum = iso.split("-")[2];
+        const entry = state.dailyChecks[iso];
+        let count = 0;
+        if (entry) {
+          if (entry.morning) count++;
+          if (entry.noon) count++;
+          if (entry.night) count++;
+        }
+        if (count > 0) activeDays++;
+        const lvlClass = count > 0 ? `lvl-${count}` : "";
+        cells.push(`<div class="heat-cell ${lvlClass}" title="${formatDateBR(iso)}: ${count}/3 contatos">${dayNum}</div>`);
+      }
+
+      grid.innerHTML = cells.join("");
+      if (badge) badge.textContent = `${activeDays} dia(s) ativo(s)`;
+    }
+
+    /* =====================================================================
+       9. ROADMAP (12 MODULES) & WEEKLY EXAM (80% THRESHOLD)
+       ===================================================================== */
+    function renderRoadmapScreen() {
+      const totalWeeks = MODULES.length * 4;
+      const passedKeys = Object.keys(state.passedWeeks).filter(k => Boolean(state.passedWeeks[k]));
+      const passedCount = passedKeys.length;
+      const overallPct = Math.round((passedCount / totalWeeks) * 100);
+      document.getElementById("roadmap-overall-badge").textContent = `${overallPct}% concluído`;
+      document.getElementById("badges-count-badge").textContent = `${passedCount} conquistada(s)`;
+
+      renderHeatmap30Days();
+      renderEarnedBadgesGallery(passedKeys);
+
+      const listEl = document.getElementById("roadmap-list");
+      listEl.innerHTML = MODULES.map(m => {
+        let modPassed = 0;
+        for (let w = 0; w < 4; w++) {
+          if (state.passedWeeks[`${m.id}-${w}`]) modPassed++;
+        }
+        const pct = modPassed * 25;
+        const isCurrent = m.id === state.activeModuleId;
+        const isLocked = m.id > state.unlockedModuleId;
+
+        return `
+          <div class="module-card ${isCurrent ? "current" : ""}" style="${isLocked ? "opacity:0.65;" : ""}">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+              <div>
+                <span class="badge ${isLocked ? "badge-rose" : "badge-sky"}">${isLocked ? "🔒 Bloqueado" : `Módulo ${m.id} • ${m.cefr}`}</span>
+                <div style="font-size:15px; font-weight:800; color:#fff; margin-top:4px;">${m.title}</div>
+                <div class="muted-note" style="font-size:12px;">70%: ${m.grammarTag} | 30%: ${m.techTag}</div>
+              </div>
+              <button class="btn ${isLocked ? "btn-dark" : "btn-amber"} btn-sm" onclick="jumpToModule(${m.id})">${isLocked ? "🔒" : "Estudar"}</button>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:${pct}%"></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--text-muted);">
+              <span>${modPassed}/4 semanas aprovadas</span>
+              <span>${pct}%</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function jumpToModule(modId) {
+      if (modId > state.unlockedModuleId) {
+        showToast(`🔒 Aprove as 4 semanas do Módulo ${state.unlockedModuleId} com ≥80% primeiro.`);
+        return;
+      }
+      stopBusAudioLoop();
+      state.activeModuleId = modId;
+      state.activeWeekIndex = 0;
+      state.activeDayIndex = 0;
+      saveState();
+      initSelectors();
+      renderTodayScreen();
+      renderExamScreen();
+      switchTab("today");
+      showToast(`Módulo ${modId} carregado!`);
+    }
+
+    function renderExamScreen() {
+      const mod = MODULES.find(m => m.id === state.activeModuleId) || MODULES[0];
+      const wIdx = state.activeWeekIndex;
+      document.getElementById("exam-header-badge").textContent = `M${mod.id} • Sem ${wIdx + 1}`;
+      document.getElementById("exam-result-box").innerHTML = "";
+      document.getElementById("exam-cert-showcase").style.display = "none";
+      currentExamAnswers = {};
+
+      const qList = [];
+      for (let i = 0; i < 3; i++) {
+        const pair = mod.basePairs[(wIdx + i) % mod.basePairs.length];
+        const distractors = mod.adverbs.filter(a => a.toLowerCase() !== pair.blankWord.toLowerCase()).slice(0, 2);
+        const options = [pair.blankWord, ...distractors].sort(() => Math.random() - 0.5);
+        const masked = pair.en.replace(new RegExp(`\\b${pair.blankWord}\\b`, "i"), "_____");
+        qList.push({
+          prompt: `Complete: "${masked}" (${pair.pt})`,
+          options,
+          answer: pair.blankWord,
+          enRef: pair.en,
+          ptRef: pair.pt
+        });
+      }
+
+      for (let i = 0; i < 3; i++) {
+        const v = mod.vocabPool[(wIdx + i) % mod.vocabPool.length];
+        const otherTerms = mod.vocabPool.filter(x => x.term !== v.term).slice(0, 2).map(x => x.term);
+        const options = [v.term, ...otherTerms].sort(() => Math.random() - 0.5);
+        qList.push({
+          prompt: `Qual termo técnico significa "${v.pt}"?`,
+          options,
+          answer: v.term,
+          enRef: `${v.term}: ${v.example}`,
+          ptRef: v.pt
+        });
+      }
+
+      currentExamQuestions = qList;
+      const container = document.getElementById("exam-questions-container");
+      container.innerHTML = qList.map((q, qIdx) => `
+        <div style="margin-bottom:16px; border-bottom:1px solid var(--border); padding-bottom:12px;">
+          <div style="font-size:13px; font-weight:700; color:#fff; margin-bottom:8px;">${qIdx + 1}. ${q.prompt}</div>
+          ${q.options.map((opt, optIdx) => `
+            <button class="quiz-option" id="qopt-${qIdx}-${optIdx}" onclick="selectExamOption(${qIdx}, ${optIdx})">
+              ${opt}
+            </button>
+          `).join("")}
+        </div>
+      `).join("");
+    }
+
+    function selectExamOption(qIdx, optIdx) {
+      const q = currentExamQuestions[qIdx];
+      if (!q) return;
+      currentExamAnswers[qIdx] = q.options[optIdx];
+      q.options.forEach((_, idx) => {
+        const btn = document.getElementById(`qopt-${qIdx}-${idx}`);
+        if (btn) btn.classList.toggle("picked", idx === optIdx);
+      });
+    }
+
+    function submitWeeklyExam() {
+      if (Object.keys(currentExamAnswers).length < currentExamQuestions.length) {
+        showToast("Responda todas as 6 questões antes de corrigir.");
+        return;
+      }
+
+      let score = 0;
+      currentExamQuestions.forEach((q, idx) => {
+        const picked = currentExamAnswers[idx];
+        const isRight = picked === q.answer;
+        if (isRight) {
+          score++;
+        } else {
+          addErrorToSrs(q.enRef, q.ptRef);
+        }
+
+        q.options.forEach((o, optIdx) => {
+          const btn = document.getElementById(`qopt-${idx}-${optIdx}`);
+          if (!btn) return;
+          btn.classList.remove("correct", "wrong");
+          if (o === q.answer) btn.classList.add("correct");
+          else if (o === picked && !isRight) btn.classList.add("wrong");
+        });
+      });
+
+      const pct = Math.round((score / currentExamQuestions.length) * 100);
+      const passed = pct >= 80;
+      const resBox = document.getElementById("exam-result-box");
+      const mod = MODULES.find(m => m.id === state.activeModuleId) || MODULES[0];
+      const todayISO = getTodayISO();
+      const weekKey = `${state.activeModuleId}-${state.activeWeekIndex}`;
+
+      if (passed) {
+        const alreadyPassed = Boolean(state.passedWeeks[weekKey]);
+        const bestScore = alreadyPassed ? Math.max(state.passedWeeks[weekKey].scorePct || 0, pct) : pct;
+        state.passedWeeks[weekKey] = {
+          scorePct: bestScore,
+          dateISO: todayISO
+        };
+
+        let all4Passed = true;
+        for (let w = 0; w < 4; w++) {
+          if (!state.passedWeeks[`${state.activeModuleId}-${w}`]) all4Passed = false;
+        }
+        let unlockMsg = "";
+        if (all4Passed && state.unlockedModuleId === state.activeModuleId && state.unlockedModuleId < MODULES.length) {
+          state.unlockedModuleId += 1;
+          initSelectors();
+          unlockMsg = ` • Módulo ${state.unlockedModuleId} desbloqueado!`;
+        }
+
+        awardXP(alreadyPassed ? 10 : 50, alreadyPassed ? `Revisão aprovada (${pct}%)` : `Semana aprovada (${pct}%)${unlockMsg}`);
+        resBox.innerHTML = `
+          <div style="padding:12px; border-radius:12px; background:var(--emerald-soft); border:1px solid var(--emerald); color:#fff; display:flex; flex-direction:column; gap:8px;">
+            <div>
+              <strong>🎉 Aprovado! Nota: ${score}/6 (${pct}%)</strong><br/>
+              <span style="font-size:12px;">Semana aprovada${unlockMsg} e Insígnia Semanal emitida abaixo!</span>
+            </div>
+            <button class="btn btn-amber btn-sm" onclick="advanceToNextWeek()">➡️ Avançar para Próxima Semana</button>
+          </div>
+        `;
+        renderCertificateOnCanvas("exam-cert-canvas", {
+          modId: mod.id,
+          weekIdx: state.activeWeekIndex,
+          scorePct: bestScore,
+          dateISO: todayISO,
+          isPreview: false
+        });
+        document.getElementById("exam-cert-status-badge").textContent = "✅ Insígnia Oficial Emitida";
+        document.getElementById("exam-cert-showcase").style.display = "flex";
+      } else {
+        document.getElementById("exam-cert-showcase").style.display = "none";
+        resBox.innerHTML = `
+          <div style="padding:12px; border-radius:12px; background:var(--rose-soft); border:1px solid var(--rose); color:#fff;">
+            <strong>⚠️ Nota: ${score}/6 (${pct}%) — Mínimo exigido: 80%</strong><br/>
+            <span style="font-size:12px;">Os erros foram enviados para sua Revisão Espaçada (SRS). Revise na aba Hoje e refaça o exame.</span>
+          </div>
+        `;
+      }
+      saveState();
+      renderRoadmapScreen();
+    }
+
+    function advanceToNextWeek() {
+      if (state.activeWeekIndex < 3) {
+        state.activeWeekIndex += 1;
+        state.activeDayIndex = 0;
+      } else if (state.activeModuleId < state.unlockedModuleId) {
+        state.activeModuleId += 1;
+        state.activeWeekIndex = 0;
+        state.activeDayIndex = 0;
+      } else {
+        showToast("Você concluiu o último módulo disponível!");
+        return;
+      }
+      saveState();
+      initSelectors();
+      renderTodayScreen();
+      renderExamScreen();
+      switchTab("today");
+      showToast(`Avançou para M${state.activeModuleId} • Semana ${state.activeWeekIndex + 1}!`);
+    }
+
+    /* =====================================================================
+       9B. MICRO-CERTIFICATE / LINKEDIN BADGE GENERATOR (HTML5 CANVAS)
+       ===================================================================== */
+    function previewSampleCertificate() {
+      const mod = MODULES.find(m => m.id === state.activeModuleId) || MODULES[0];
+      const existing = state.passedWeeks[`${mod.id}-${state.activeWeekIndex}`];
+      const scorePct = existing && existing.scorePct ? existing.scorePct : 100;
+      const dateISO = existing && existing.dateISO ? existing.dateISO : getTodayISO();
+
+      renderCertificateOnCanvas("exam-cert-canvas", {
+        modId: mod.id,
+        weekIdx: state.activeWeekIndex,
+        scorePct,
+        dateISO,
+        isPreview: !existing
+      });
+
+      document.getElementById("exam-cert-status-badge").textContent = existing
+        ? "✅ Insígnia Oficial Emitida"
+        : "👁️ Pré-visualização (Aprove com ≥80% para validar)";
+      document.getElementById("exam-cert-showcase").style.display = "flex";
+      document.getElementById("exam-cert-showcase").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function renderEarnedBadgesGallery(passedKeys) {
+      const galleryEl = document.getElementById("earned-badges-gallery");
+      if (!galleryEl) return;
+
+      if (passedKeys.length === 0) {
+        galleryEl.innerHTML = `
+          <div style="grid-column: 1 / -1; padding: 12px; border-radius: 10px; background: var(--bg-input); border: 1px dashed var(--border-light); font-size: 12px; color: var(--text-muted); text-align: center;">
+            Nenhuma semana aprovada ainda. Conclua um exame semanal com nota ≥ 80% para desbloquear sua primeira insígnia.
+          </div>
+        `;
+        return;
+      }
+
+      galleryEl.innerHTML = passedKeys.map(key => {
+        const [mStr, wStr] = key.split("-");
+        const modId = Number(mStr);
+        const weekIdx = Number(wStr);
+        const mod = MODULES.find(m => m.id === modId) || MODULES[0];
+        const record = typeof state.passedWeeks[key] === "object"
+          ? state.passedWeeks[key]
+          : { scorePct: 83, dateISO: getTodayISO() };
+
+        return `
+          <button class="earned-badge-tile" onclick="openGalleryCertificate(${modId}, ${weekIdx})">
+            <span class="badge badge-amber" style="align-self:flex-start;">M${mod.id} • Sem ${weekIdx + 1} (${mod.cefr})</span>
+            <strong style="font-size:13px; color:#fff;">${mod.techTag}</strong>
+            <span style="font-size:11px; color:var(--emerald); font-weight:700;">Nota: ${record.scorePct}% • ${formatDateBR(record.dateISO)}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function openGalleryCertificate(modId, weekIdx) {
+      const record = state.passedWeeks[`${modId}-${weekIdx}`];
+      const scorePct = record && record.scorePct ? record.scorePct : 83;
+      const dateISO = record && record.dateISO ? record.dateISO : getTodayISO();
+
+      renderCertificateOnCanvas("gallery-cert-canvas", {
+        modId,
+        weekIdx,
+        scorePct,
+        dateISO,
+        isPreview: false
+      });
+
+      document.getElementById("gallery-cert-label").textContent = `🏅 Módulo ${modId} • Semana ${weekIdx + 1}`;
+      const wrap = document.getElementById("gallery-cert-preview");
+      wrap.style.display = "flex";
+      wrap.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function closeGalleryCertPreview() {
+      document.getElementById("gallery-cert-preview").style.display = "none";
+    }
+
+    function formatDateBR(isoStr) {
+      if (!isoStr || !isoStr.includes("-")) return new Date().toLocaleDateString("pt-BR");
+      const [y, m, d] = isoStr.split("-");
+      return `${d}/${m}/${y}`;
+    }
+
+    function renderCertificateOnCanvas(canvasId, meta) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const mod = MODULES.find(m => m.id === meta.modId) || MODULES[0];
+      const learnerName = (state.settings.certName || "Inspetor END / Rope Access").trim() || "Inspetor END / Rope Access";
+      const dateFormatted = formatDateBR(meta.dateISO);
+      const certCode = `NDT-M${String(mod.id).padStart(2, "0")}W${meta.weekIdx + 1}-${meta.scorePct}`;
+
+      activeCertPayload = {
+        canvasId,
+        learnerName,
+        mod,
+        weekNum: meta.weekIdx + 1,
+        scorePct: meta.scorePct,
+        dateFormatted,
+        certCode
+      };
+
+      const W = 1200;
+      const H = 628;
+      ctx.clearRect(0, 0, W, H);
+
+      const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+      bgGrad.addColorStop(0, "#070b14");
+      bgGrad.addColorStop(0.55, "#0f172a");
+      bgGrad.addColorStop(1, "#111c33");
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.strokeStyle = "rgba(56, 189, 248, 0.06)";
+      ctx.lineWidth = 1;
+      for (let x = 40; x < W; x += 40) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, H);
+        ctx.stroke();
+      }
+      for (let y = 40; y < H; y += 40) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(W, y);
+        ctx.stroke();
+      }
+
+      ctx.strokeStyle = "#f59e0b";
+      ctx.lineWidth = 4;
+      roundRectPath(ctx, 24, 24, W - 48, H - 48, 22);
+      ctx.stroke();
+
+      ctx.strokeStyle = "rgba(245, 158, 11, 0.28)";
+      ctx.lineWidth = 1.5;
+      roundRectPath(ctx, 36, 36, W - 72, H - 72, 16);
+      ctx.stroke();
+
+      ctx.fillStyle = "rgba(245, 158, 11, 0.16)";
+      roundRectPath(ctx, 64, 60, 420, 40, 10);
+      ctx.fill();
+      ctx.fillStyle = "#fbbf24";
+      ctx.font = "bold 17px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+      ctx.fillText("NDT ENGLISH PRO • 70/30 INDUSTRIAL TRACK", 82, 86);
+
+      ctx.fillStyle = "rgba(16, 185, 129, 0.16)";
+      roundRectPath(ctx, 845, 60, 290, 40, 10);
+      ctx.fill();
+      ctx.fillStyle = "#34d399";
+      ctx.font = "bold 17px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+      ctx.fillText(`CEFR ${mod.cefr}  •  NOTA ${meta.scorePct}%`, 872, 86);
+
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "600 18px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+      ctx.fillText("MICROCERTIFICADO DE CONCLUSÃO SEMANAL", 64, 146);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "800 46px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+      ctx.fillText(learnerName, 64, 204);
+
+      const lineGrad = ctx.createLinearGradient(64, 226, 540, 226);
+      lineGrad.addColorStop(0, "#f59e0b");
+      lineGrad.addColorStop(1, "rgba(245, 158, 11, 0)");
+      ctx.fillStyle = lineGrad;
+      ctx.fillRect(64, 224, 480, 4);
+
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "500 21px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+      ctx.fillText(
+        `Concluiu com êxito o Módulo ${mod.id}/12 — Semana ${meta.weekIdx + 1}/4 (${mod.title})`,
+        64,
+        270
+      );
+
+      ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
+      roundRectPath(ctx, 64, 304, 740, 86, 14);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(56, 189, 248, 0.35)";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.fillStyle = "#38bdf8";
+      ctx.font = "bold 14px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+      ctx.fillText("70% COMUNICAÇÃO & ESTRUTURA GRAMATICAL", 86, 332);
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "700 22px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+      ctx.fillText(mod.grammarTag, 86, 366);
+
+      ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
+      roundRectPath(ctx, 64, 406, 740, 86, 14);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(245, 158, 11, 0.4)";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.fillStyle = "#fbbf24";
+      ctx.font = "bold 14px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+      ctx.fillText("30% INGLÊS TÉCNICO INDUSTRIAL (END, INSPEÇÃO & CORDAS)", 86, 434);
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "700 22px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+      ctx.fillText(mod.techTag, 86, 468);
+
+      const cx = 985;
+      const cy = 370;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 112, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(245, 158, 11, 0.12)";
+      ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = "#f59e0b";
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, 94, 0, Math.PI * 2);
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = "rgba(56, 189, 248, 0.55)";
+      ctx.stroke();
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#fbbf24";
+      ctx.font = "800 18px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+      ctx.fillText("VERIFIED", cx, cy - 34);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "900 38px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+      ctx.fillText(`M${mod.id} • W${meta.weekIdx + 1}`, cx, cy + 12);
+
+      ctx.fillStyle = "#34d399";
+      ctx.font = "bold 16px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+      ctx.fillText("70/30 INDUSTRIAL", cx, cy + 44);
+      ctx.textAlign = "left";
+
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "600 16px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+      ctx.fillText(`Emitido em: ${dateFormatted}   •   Código: ${certCode}`, 64, 558);
+
+      ctx.fillStyle = "#64748b";
+      ctx.font = "600 15px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+      ctx.fillText("LP • EVS • ME • US-N2 • IEQ • Rope Access", 805, 558);
+
+      if (meta.isPreview) {
+        ctx.save();
+        ctx.translate(W / 2, H / 2);
+        ctx.rotate(-0.22);
+        ctx.fillStyle = "rgba(244, 63, 94, 0.22)";
+        ctx.font = "900 64px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("PRÉ-VISUALIZAÇÃO", 0, 18);
+        ctx.restore();
+      }
+    }
+
+    function roundRectPath(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function downloadActiveCertificate(source) {
+      const targetId = source === "gallery" ? "gallery-cert-canvas" : "exam-cert-canvas";
+      const canvas = document.getElementById(targetId);
+      if (!canvas || !activeCertPayload) return;
+
+      const link = document.createElement("a");
+      link.download = `Insignia-NDT-English-M${activeCertPayload.mod.id}-Sem${activeCertPayload.weekNum}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      showToast("Insígnia PNG baixada! Anexe na sua postagem do LinkedIn.");
+    }
+
+    function shareActiveCertificateLinkedIn() {
+      if (!activeCertPayload) return;
+      const { mod, weekNum, scorePct } = activeCertPayload;
+
+      const postText = [
+        `Mais uma etapa concluída na minha jornada de evolução técnica e profissional! 🚀`,
+        ``,
+        `Acabo de finalizar o Módulo ${mod.id}/12 (Semana ${weekNum}/4 — Nível ${mod.cefr}) do programa NDT English Pro, com aproveitamento de ${scorePct}% na avaliação semanal.`,
+        ``,
+        `📌 Foco da semana (Metodologia 70/30):`,
+        `• 70% Estrutura & Comunicação em Inglês: ${mod.grammarTag}`,
+        `• 30% Inglês Técnico Industrial: ${mod.techTag} (LP, EVS, Medição de Espessura, Ultrassom Convencional, Inspeção de Equipamentos e Acesso por Cordas)`,
+        ``,
+        `Seguimos avançando com consistência diária para atuar em projetos industriais de alta complexidade e padrões globais.`,
+        ``,
+        `#NDT #EnsaiosNaoDestrutivos #InspecaoIndustrial #Ultrassom #AcessoPorCordas #Qualidade #InglesTecnico #DesenvolvimentoProfissional #CarreiraIndustrial`
+      ].join("\n");
+
+      copyTextSafely(postText);
+      showToast("Texto copiado! Cole no LinkedIn e anexe a insígnia PNG.");
+      try {
+        window.open("https://www.linkedin.com/feed/?shareActive=true", "_blank", "noopener");
+      } catch (e) {}
+    }
+
+    /* =====================================================================
+       10. WHATSAPP EXPORT, GEM BRIDGE & BUILT-IN AI TUTOR
+       ===================================================================== */
+    function exportDailySummaryToWhatsApp() {
+      const pill = currentPill || getDailyPill(state.activeModuleId, state.activeWeekIndex, state.activeDayIndex);
+      const mod = pill.mod;
+      const dueCount = getDueSrsItems().length;
+      const todayFormatted = new Date().toLocaleDateString("pt-BR");
+
+      const vocabLines = pill.vocab
+        .map(v => `• *${v.term}* — _${v.pt}_\n  Ex: "${v.example}"`)
+        .join("\n");
+
+      const message = [
+        `🛠️ *NDT ENGLISH PRO — RESUMO DIÁRIO (70/30)*`,
+        `📅 *Data:* ${todayFormatted} | *Nível:* ${mod.cefr}`,
+        `📚 *Módulo ${mod.id}/12* • Semana ${state.activeWeekIndex + 1}/4 • *Dia ${state.activeDayIndex + 1}/6*`,
+        ``,
+        `📘 *70% BASE GRAMATICAL (${mod.grammarTag})*`,
+        `_${mod.explanation}_`,
+        `• *Advérbio/Conectivo:* \`${pill.adverb}\``,
+        `• *Frase Base:* "${pill.baseSentence.en}"`,
+        `  _(${pill.baseSentence.pt})_`,
+        ``,
+        `⚙️ *30% TÉCNICO (${mod.techTag})*`,
+        vocabLines,
+        ``,
+        `🎙️ *ALVO DE PRONÚNCIA DE HOJE:*`,
+        `*"${pill.techSentence.en}"*`,
+        `_(${pill.techSentence.pt})_`,
+        ``,
+        `📊 *PROGRESSO:* 🔥 ${state.streak}d | ⚡ ${state.xp} XP | 🧠 SRS: ${dueCount} pendente(s)`
+      ].join("\n");
+
+      copyTextSafely(message);
+      const cleanPhone = (state.settings.whatsappPhone || "").replace(/\D/g, "");
+      const encoded = encodeURIComponent(message);
+      const url = cleanPhone
+        ? `https://api.whatsapp.com/send?phone=${cleanPhone}&text=${encoded}`
+        : `https://api.whatsapp.com/send?text=${encoded}`;
+
+      try {
+        window.open(url, "_blank", "noopener");
+      } catch (e) {}
+      showToast(cleanPhone ? "Resumo copiado e abrindo seu WhatsApp!" : "Resumo copiado e abrindo WhatsApp!");
+    }
+
+    function buildGemContextPrompt() {
+      const pill = currentPill || getDailyPill(state.activeModuleId, state.activeWeekIndex, state.activeDayIndex);
+      const due = getDueSrsItems().map(x => x.en).join(" | ") || "Nenhum erro pendente";
+      return [
+        `[CONTEXTO NDT ENGLISH PRO — ${new Date().toLocaleDateString("pt-BR")}]`,
+        `Nível: ${pill.mod.cefr} | Módulo ${pill.mod.id}: ${pill.mod.title} (Semana ${state.activeWeekIndex + 1}, Dia ${state.activeDayIndex + 1})`,
+        `Foco Gramatical (70%): ${pill.mod.grammarTag} — Advérbio: "${pill.adverb}" — Frase: "${pill.baseSentence.en}"`,
+        `Vocabulário Técnico (30% - ${pill.mod.techTag}): ${pill.vocab.map(v => `${v.term} (${v.pt})`).join(", ")}`,
+        `Itens Pendentes SRS: ${due}`,
+        `Instrução: Atue como meu tutor 70/30. Faça 1 pergunta curta por vez (máx 4 linhas) misturando a regra de hoje com inspeção industrial/END/cordas e corrija minha pronúncia.`
+      ].join("\n");
+    }
+
+    function copyGemBridgePrompt(openGem) {
+      const text = buildGemContextPrompt();
+      copyTextSafely(text);
+      showToast("Contexto 70/30 copiado! Cole no seu Gem.");
+      if (openGem) {
+        try {
+          window.open(state.settings.gemUrl || "https://gemini.google.com/app", "_blank", "noopener");
+        } catch (e) {}
+      }
+    }
+
+    function startChatVoiceDictation() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        showToast("Ditado por voz indisponível neste navegador.");
+        return;
+      }
+      try {
+        const recognition = new SpeechRecognition();
+        recognition.lang = "en-US";
+        recognition.interimResults = false;
+        showToast("🎙️ Ouvindo sua frase em inglês...");
+        recognition.onresult = (event) => {
+          const spoken = event.results[0][0].transcript;
+          const input = document.getElementById("chat-input");
+          if (input) {
+            input.value = spoken;
+            sendTutorChat();
+          }
+        };
+        recognition.onerror = () => {
+          showToast("Não foi possível captar a voz. Digite no campo ao lado.");
+        };
+        recognition.start();
+      } catch (e) {
+        showToast("Microfone indisponível neste ambiente.");
+      }
+    }
+
+    function renderChatHistory() {
+      const box = document.getElementById("chat-box");
+      if (!box) return;
+      box.innerHTML = state.chatHistory.map(m =>
+        `<div class="chat-msg ${m.role}">${escapeHtml(m.text)}</div>`
+      ).join("");
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    async function sendTutorChat() {
+      const input = document.getElementById("chat-input");
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = "";
+
+      state.chatHistory.push({ role: "user", text });
+      renderChatHistory();
+
+      const apiKey = (state.settings.apiKey || "").trim();
+      if (!apiKey) {
+        const pill = currentPill;
+        const fallbackReply = `Modo Offline/Local: Para treinar "${text}", aplique a estrutura de hoje (${pill.mod.grammarTag}) com os termos: ${pill.vocab.map(v => v.term).join(", ")}.\n\nDica: Clique em "🚀 Copiar & Abrir Gem" acima ou adicione sua API Key gratuita do Google AI Studio em ⚙️ para respostas dinâmicas aqui.`;
+        state.chatHistory.push({ role: "assistant", text: fallbackReply });
+        saveState();
+        renderChatHistory();
+        return;
+      }
+
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{
+              parts: [{
+                text: `${buildGemContextPrompt()}\n\nPergunta/Resposta do aluno: ${text}\nResponda em português e inglês de forma objetiva (máximo 6 linhas).`
+              }]
+            }]
+          })
+        });
+        const data = await res.json();
+        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || "Não foi possível obter resposta da API agora.";
+        state.chatHistory.push({ role: "assistant", text: reply });
+      } catch (err) {
+        state.chatHistory.push({ role: "assistant", text: "Erro de conexão com a API. Verifique sua internet ou chave em ⚙️." });
+      }
+      saveState();
+      renderChatHistory();
+    }
+
+    /* =====================================================================
+       11. NAVIGATION, SETTINGS, BACKUP IMPORT/EXPORT & PWA MANIFEST
+       ===================================================================== */
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+
+      const panel = document.getElementById(`tab-${tabName}`);
+      if (panel) panel.classList.add("active");
+
+      const navBtn = document.querySelector(`.nav-item[data-tab="${tabName}"]`);
+      if (navBtn) navBtn.classList.add("active");
+
+      if (tabName === "roadmap") renderRoadmapScreen();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateHeaderStats() {
+      const sEl = document.getElementById("hdr-streak");
+      const xEl = document.getElementById("hdr-xp");
+      const rEl = document.getElementById("hdr-readiness");
+      if (sEl) sEl.textContent = state.streak;
+      if (xEl) xEl.textContent = state.xp;
+      if (rEl) {
+        const totalWeeks = MODULES.length * 4;
+        const passedCount = Object.keys(state.passedWeeks).filter(k => Boolean(state.passedWeeks[k])).length;
+        const masteredCount = Object.keys(state.masteredTerms || {}).length;
+        const readinessPct = Math.min(100, Math.round((passedCount / totalWeeks) * 80 + Math.min(20, masteredCount * 0.25)));
+        rEl.textContent = readinessPct;
+      }
+    }
+
+    function openSettingsModal() {
+      document.getElementById("set-cert-name").value = state.settings.certName || "Inspetor END / Rope Access";
+      document.getElementById("set-wa").value = state.settings.whatsappPhone || "";
+      document.getElementById("set-gem").value = state.settings.gemUrl || "";
+      document.getElementById("set-api").value = state.settings.apiKey || "";
+      document.getElementById("settings-modal").classList.add("open");
+    }
+
+    function closeSettingsModal() {
+      document.getElementById("settings-modal").classList.remove("open");
+    }
+
+    function saveSettings() {
+      const cName = document.getElementById("set-cert-name").value.trim();
+      state.settings.certName = cName || "Inspetor END / Rope Access";
+      state.settings.whatsappPhone = document.getElementById("set-wa").value.trim();
+      const g = document.getElementById("set-gem").value.trim();
+      if (g) state.settings.gemUrl = g;
+      state.settings.apiKey = document.getElementById("set-api").value.trim();
+      saveState();
+      closeSettingsModal();
+      showToast("Configurações salvas!");
+    }
+
+    function exportBackupJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `ndt-english-backup-${getTodayISO()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Backup JSON baixado!");
+    }
+
+    function triggerImportBackup() {
+      const inp = document.getElementById("import-json-file");
+      if (inp) inp.click();
+    }
+
+    function handleImportBackupFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const imported = JSON.parse(e.target.result);
+          state = {
+            ...JSON.parse(JSON.stringify(defaultState)),
+            ...imported,
+            settings: { ...defaultState.settings, ...(imported.settings || {}) }
+          };
+          saveState();
+          initSelectors();
+          renderTodayScreen();
+          renderRoadmapScreen();
+          renderExamScreen();
+          renderChatHistory();
+          closeSettingsModal();
+          showToast("Backup restaurado com sucesso!");
+        } catch (err) {
+          showToast("Arquivo JSON inválido.");
+        } finally {
+          event.target.value = "";
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetAllProgress() {
+      stopBusAudioLoop();
+      state = JSON.parse(JSON.stringify(defaultState));
+      fcDecks.morning.cards = [];
+      fcDecks.night.cards = [];
+      saveState();
+      initSelectors();
+      renderTodayScreen();
+      renderRoadmapScreen();
+      renderExamScreen();
+      renderChatHistory();
+      closeSettingsModal();
+      showToast("Progresso reiniciado.");
+    }
+
+    let deferredInstallPrompt = null;
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const statusEl = document.getElementById("install-status-text");
+      if (statusEl) {
+        statusEl.textContent = "✅ Pronto para instalação nativa! Toque no botão abaixo para adicionar à tela inicial.";
+      }
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      showToast("🎉 NDT English Pro instalado no seu smartphone!");
+    });
+
+    function generateAppIconDataUrl(size) {
+      const c = document.createElement("canvas");
+      c.width = size;
+      c.height = size;
+      const ctx = c.getContext("2d");
+      const grad = ctx.createLinearGradient(0, 0, size, size);
+      grad.addColorStop(0, "#0f172a");
+      grad.addColorStop(1, "#1e293b");
+      ctx.fillStyle = grad;
+      roundRectPath(ctx, 0, 0, size, size, Math.round(size * 0.22));
+      ctx.fill();
+
+      ctx.strokeStyle = "#f59e0b";
+      ctx.lineWidth = Math.max(4, Math.round(size * 0.03));
+      roundRectPath(ctx, size * 0.06, size * 0.06, size * 0.88, size * 0.88, Math.round(size * 0.18));
+      ctx.stroke();
+
+      ctx.fillStyle = "#f59e0b";
+      ctx.font = `900 ${Math.round(size * 0.34)}px -apple-system, BlinkMacSystemFont, sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("UT", size / 2, size * 0.46);
+
+      ctx.fillStyle = "#38bdf8";
+      ctx.font = `700 ${Math.round(size * 0.11)}px -apple-system, BlinkMacSystemFont, sans-serif`;
+      ctx.fillText("70/30 PRO", size / 2, size * 0.74);
+      return c.toDataURL("image/png");
+    }
+
+    async function triggerInstallApp() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice && choice.outcome === "accepted") {
+          showToast("Instalando aplicativo...");
+        }
+        deferredInstallPrompt = null;
+        return;
+      }
+
+      const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      openSettingsModal();
+      const statusEl = document.getElementById("install-status-text");
+      if (statusEl) {
+        statusEl.innerHTML = isIos
+          ? "📱 <strong>No iPhone (Safari):</strong> toque no ícone <strong>Compartilhar (⬆️)</strong> na barra inferior e escolha <strong>\"Adicionar à Tela de Início\"</strong>."
+          : "📱 <strong>No Android (Chrome):</strong> toque nos <strong>3 pontinhos (⋮)</strong> no canto superior direito e escolha <strong>\"Adicionar à tela inicial\"</strong> ou <strong>\"Instalar aplicativo\"</strong>. Se estiver abrindo localmente, baixe os arquivos abaixo e suba no GitHub Pages gratuito.";
+      }
+    }
+
+    function downloadStandaloneHtml() {
+      const htmlSource = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([htmlSource], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Arquivo index.html baixado!");
+    }
+
+    function downloadPwaSupportFiles() {
+      const manifestObj = {
+        name: "NDT English Pro v2.5 — 70/30 Industrial",
+        short_name: "NDT English",
+        start_url: "./index.html",
+        scope: "./",
+        display: "standalone",
+        background_color: "#090d16",
+        theme_color: "#0f172a",
+        icons: [
+          { src: generateAppIconDataUrl(192), sizes: "192x192", type: "image/png" },
+          { src: generateAppIconDataUrl(512), sizes: "512x512", type: "image/png" }
+        ]
+      };
+      const mBlob = new Blob([JSON.stringify(manifestObj, null, 2)], { type: "application/json" });
+      const mUrl = URL.createObjectURL(mBlob);
+      const a1 = document.createElement("a");
+      a1.href = mUrl;
+      a1.download = "manifest.json";
+      a1.click();
+      URL.revokeObjectURL(mUrl);
+
+      const swCode = [
+        "const CACHE_NAME = 'ndt-english-pro-v25';",
+        "const ASSETS = ['./', './index.html', './manifest.json'];",
+        "self.addEventListener('install', e => {",
+        "  e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));",
+        "});",
+        "self.addEventListener('activate', e => {",
+        "  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))).then(() => self.clients.claim()));",
+        "});",
+        "self.addEventListener('fetch', e => {",
+        "  e.respondWith(caches.match(e.request).then(cached => cached || fetch(e.request)));",
+        "});"
+      ].join("\n");
+      const swBlob = new Blob([swCode], { type: "application/javascript" });
+      const swUrl = URL.createObjectURL(swBlob);
+      setTimeout(() => {
+        const a2 = document.createElement("a");
+        a2.href = swUrl;
+        a2.download = "sw.js";
+        a2.click();
+        URL.revokeObjectURL(swUrl);
+      }, 300);
+
+      showToast("Baixando manifest.json e sw.js!");
+    }
+
+    (function registerManifest() {
+      try {
+        const manifest = {
+          name: "NDT English Pro v2.5 — 70/30 Industrial + Flashcards",
+          short_name: "NDT English",
+          start_url: ".",
+          display: "standalone",
+          background_color: "#090d16",
+          theme_color: "#0f172a",
+          icons: [
+            { src: generateAppIconDataUrl(192), sizes: "192x192", type: "image/png" },
+            { src: generateAppIconDataUrl(512), sizes: "512x512", type: "image/png" }
+          ]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: "application/json" });
+        const link = document.getElementById("pwa-manifest");
+        if (link) link.href = URL.createObjectURL(blob);
+      } catch (e) {}
+    })();
+
+    // Boot Application
+    window.addEventListener("DOMContentLoaded", () => {
+      updateHeaderStats();
+      initSelectors();
+      renderTodayScreen();
+      renderRoadmapScreen();
+      renderExamScreen();
+      renderChatHistory();
+    });
+  </script>
+</body>
+</html>
