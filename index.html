@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>NDT English Pro v2.3 — Sistema 70/30 + Insígnias LinkedIn</title>
+  <title>NDT English Pro v2.5 — Sistema 70/30 + Flashcards</title>
   <link id="pwa-manifest" rel="manifest" />
   <style>
     :root {
@@ -47,7 +47,24 @@
       width: 100%;
       max-width: 100%;
       overflow-x: hidden;
-      background-color: var(--bg-app);
+      background-color: #0b111a;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.08) 0%, transparent 55%),
+        radial-gradient(circle at 85% 35%, rgba(56, 189, 248, 0.06) 0%, transparent 48%),
+        linear-gradient(rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+        linear-gradient(rgba(148, 163, 184, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.025) 1px, transparent 1px),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'%3E%3Cg fill='none' stroke='%2338bdf8' stroke-opacity='0.055' stroke-width='1.2'%3E%3Cpath d='M16 74 H54 L60 44 L66 96 L72 62 L78 80 H136 L142 32 L148 104 L154 58 L160 74 H210'/%3E%3Cpath d='M218 46 H252 L264 68 L276 46 H308 M218 76 H308'/%3E%3Cpath d='M255 46 Q264 38 273 46' stroke='%23f59e0b' stroke-opacity='0.07'/%3E%3Cpath d='M28 168 H148 M28 160 V176 M48 163 V173 M68 160 V176 M88 163 V173 M108 160 V176 M128 163 V173 M148 160 V176'/%3E%3Ccircle cx='252' cy='168' r='16'/%3E%3Cpath d='M252 184 V246 M238 202 L252 188 L266 202'/%3E%3Ccircle cx='88' cy='256' r='26'/%3E%3Ccircle cx='88' cy='256' r='14' stroke='%23f59e0b' stroke-opacity='0.06'/%3E%3Cpath d='M88 222 V290 M54 256 H122'/%3E%3Cpath d='M188 248 H208 M198 238 V258' stroke='%23f59e0b' stroke-opacity='0.07'/%3E%3C/g%3E%3C/svg%3E");
+      background-size:
+        100% 100%,
+        100% 100%,
+        80px 80px,
+        80px 80px,
+        16px 16px,
+        16px 16px,
+        320px 320px;
+      background-attachment: fixed;
       color: var(--text-main);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       font-size: 15px;
@@ -55,7 +72,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Layout Container */
     .app-shell {
       width: 100%;
       max-width: 680px;
@@ -63,7 +79,7 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      padding-bottom: 92px;
+      padding-bottom: 94px;
     }
 
     /* Sticky Top Header */
@@ -71,10 +87,11 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(15, 23, 42, 0.94);
+      background: linear-gradient(180deg, rgba(11, 17, 28, 0.96), rgba(15, 23, 42, 0.92));
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.22);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
       padding: 12px 16px;
       display: flex;
       align-items: center;
@@ -154,6 +171,7 @@
 
     .stat-chip.streak { color: #fb923c; border-color: rgba(251, 146, 60, 0.3); }
     .stat-chip.xp { color: var(--amber); border-color: rgba(245, 158, 11, 0.3); }
+    .stat-chip.readiness { color: var(--sky); border-color: rgba(56, 189, 248, 0.3); }
 
     .icon-btn {
       width: 36px;
@@ -172,7 +190,6 @@
 
     .icon-btn:active { transform: scale(0.94); }
 
-    /* Main Content Container */
     .main-content {
       padding: 16px;
       display: flex;
@@ -196,13 +213,42 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Cards */
+    /* Calibration Corner Cards */
     .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
+      position: relative;
+      background: linear-gradient(165deg, rgba(22, 31, 50, 0.94), rgba(15, 23, 42, 0.96));
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(51, 65, 85, 0.85);
       border-radius: var(--radius-lg);
       padding: 16px;
-      box-shadow: var(--shadow-card);
+      box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+
+    .card::before,
+    .card::after {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      pointer-events: none;
+      opacity: 0.45;
+    }
+
+    .card::before {
+      top: 6px;
+      left: 6px;
+      border-top: 1.5px solid var(--amber);
+      border-left: 1.5px solid var(--amber);
+      border-top-left-radius: 4px;
+    }
+
+    .card::after {
+      bottom: 6px;
+      right: 6px;
+      border-bottom: 1.5px solid var(--sky);
+      border-right: 1.5px solid var(--sky);
+      border-bottom-right-radius: 4px;
     }
 
     .card-header {
@@ -228,6 +274,7 @@
       padding: 3px 8px;
       border-radius: 6px;
       letter-spacing: 0.02em;
+      white-space: nowrap;
     }
 
     .badge-amber { background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.25); }
@@ -235,7 +282,7 @@
     .badge-sky { background: var(--sky-soft); color: var(--sky); border: 1px solid rgba(56, 189, 248, 0.25); }
     .badge-rose { background: var(--rose-soft); color: var(--rose); border: 1px solid rgba(244, 63, 94, 0.25); }
 
-    /* Selector Grid (Module / Week / Day) */
+    /* Selector Grid */
     .selector-grid {
       display: grid;
       grid-template-columns: 2fr 1fr 1fr;
@@ -252,7 +299,7 @@
       text-transform: uppercase;
     }
 
-    select, input[type="text"], input[type="tel"], input[type="url"], input[type="password"], input[type="date"] {
+    select, input[type="text"], input[type="tel"], input[type="url"], input[type="password"] {
       width: 100%;
       background: var(--bg-input);
       border: 1px solid var(--border-light);
@@ -268,7 +315,6 @@
       border-color: var(--amber);
     }
 
-    /* Action Buttons Row */
     .action-grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -532,6 +578,31 @@
     .routine-btn .r-title { font-size: 12px; font-weight: 800; }
     .routine-btn .r-sub { font-size: 10px; opacity: 0.85; }
 
+    /* Heatmap 30 Days */
+    .heatmap-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 5px;
+      margin-top: 10px;
+    }
+
+    .heat-cell {
+      aspect-ratio: 1;
+      border-radius: 5px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--text-dim);
+    }
+
+    .heat-cell.lvl-1 { background: rgba(16, 185, 129, 0.22); border-color: rgba(16, 185, 129, 0.4); color: #a7f3d0; }
+    .heat-cell.lvl-2 { background: rgba(16, 185, 129, 0.48); border-color: rgba(16, 185, 129, 0.7); color: #ffffff; }
+    .heat-cell.lvl-3 { background: #10b981; border-color: #34d399; color: #052e16; }
+
     /* Roadmap Cards */
     .module-card {
       background: var(--bg-card);
@@ -599,7 +670,7 @@
 
     /* Chat Container */
     .chat-box {
-      height: 280px;
+      height: 260px;
       overflow-y: auto;
       background: var(--bg-input);
       border: 1px solid var(--border);
@@ -798,6 +869,94 @@
     .earned-badge-tile:active {
       transform: scale(0.98);
     }
+
+    /* Interactive 3D Flashcards (Start of New Day & End of Day) */
+    .flashcard-deck-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .fc-scene {
+      width: 100%;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .fc-card-3d {
+      position: relative;
+      width: 100%;
+      min-height: 176px;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .fc-card-3d.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      min-height: 176px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid var(--border-light);
+    }
+
+    .fc-front {
+      background: linear-gradient(145deg, #0c1424, #162238);
+      border-color: rgba(56, 189, 248, 0.38);
+    }
+
+    .fc-back {
+      background: linear-gradient(145deg, #0b1c1a, #132a26);
+      border-color: rgba(16, 185, 129, 0.45);
+      transform: rotateY(180deg);
+    }
+
+    .fc-main-en {
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffffff;
+      text-align: center;
+      margin: 6px 0;
+    }
+
+    .fc-phonetic {
+      font-size: 12px;
+      color: var(--sky);
+      font-family: monospace;
+      text-align: center;
+    }
+
+    .fc-main-pt {
+      font-size: 17px;
+      font-weight: 800;
+      color: #34d399;
+      text-align: center;
+      margin: 4px 0;
+    }
+
+    .fc-example-note {
+      font-size: 12px;
+      color: #cbd5e1;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .fc-tap-hint {
+      font-size: 11px;
+      color: var(--text-dim);
+      text-align: center;
+      font-weight: 700;
+    }
   </style>
 </head>
 <body>
@@ -809,13 +968,14 @@
       <div class="brand">
         <div class="brand-badge">UT</div>
         <div class="brand-text">
-          <h1>NDT English Pro <span class="version-pill">v2.3</span></h1>
+          <h1>NDT English Pro <span class="version-pill">v2.5</span></h1>
           <p>70% Base • 30% END &amp; Cordas</p>
         </div>
       </div>
       <div class="header-stats">
         <div class="stat-chip streak" title="Ofensiva de dias seguidos">🔥 <span id="hdr-streak">0</span>d</div>
         <div class="stat-chip xp" title="Experiência acumulada">⚡ <span id="hdr-xp">0</span></div>
+        <div class="stat-chip readiness" title="Prontidão Industrial">🎯 <span id="hdr-readiness">0</span>%</div>
         <button class="icon-btn" onclick="openSettingsModal()" aria-label="Configurações">⚙️</button>
       </div>
     </header>
@@ -826,11 +986,26 @@
       <!-- ==================== TAB 1: HOJE ==================== -->
       <section id="tab-today" class="tab-panel active">
 
+        <!-- Morning New-Day Flashcard Deck (Reviews Yesterday's Words & Phrases) -->
+        <div id="morning-fc-card" class="card" style="display:none; border-color: rgba(56, 189, 248, 0.5);">
+          <div class="card-header">
+            <div class="card-title">🌅 Revisão do Novo Dia (Ontem)</div>
+            <span id="morning-fc-counter" class="badge badge-sky">1/5</span>
+          </div>
+          <p id="morning-fc-subtitle" class="muted-note" style="margin-bottom:10px;">
+            Novo dia detectado! Revise as palavras e frases da última sessão antes de iniciar o conteúdo inédito:
+          </p>
+          <div id="morning-fc-deck" class="flashcard-deck-box"></div>
+        </div>
+
         <!-- Unit Selector & Quick Actions -->
         <div class="card">
           <div class="card-header">
             <div class="card-title">🚌 Sessão Diária (10 min)</div>
-            <span id="today-cefr-badge" class="badge badge-amber">Nível A1</span>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <button class="btn btn-dark btn-sm" onclick="openYesterdayFlashcardsManual()" title="Revisar sessão anterior">🌅 Revisar Ontem</button>
+              <span id="today-cefr-badge" class="badge badge-amber">Nível A1</span>
+            </div>
           </div>
 
           <div class="selector-grid">
@@ -918,8 +1093,8 @@
               <div id="base-ex-pt" class="pt">Eu sempre checo minhas ferramentas antes do trabalho.</div>
             </div>
             <div class="audio-btns">
-              <button class="btn btn-dark btn-sm" onclick="speakText(currentPill.baseSentence.en, 1.0)" title="Velocidade normal">🔊</button>
-              <button class="btn btn-dark btn-sm" onclick="speakText(currentPill.baseSentence.en, 0.72)" title="Velocidade lenta">🐢</button>
+              <button class="btn btn-dark btn-sm" onclick="speakBaseSentence(1.0)" title="Velocidade normal">🔊</button>
+              <button class="btn btn-dark btn-sm" onclick="speakBaseSentence(0.72)" title="Velocidade lenta">🐢</button>
             </div>
           </div>
         </div>
@@ -945,7 +1120,7 @@
             <div id="speech-word-feedback" class="word-feedback"></div>
           </div>
           <div class="action-grid-2">
-            <button class="btn btn-dark" onclick="speakText(currentPill.techSentence.en, 0.85)">🔊 Ouvir Modelo</button>
+            <button class="btn btn-dark" onclick="speakTechTarget()">🔊 Ouvir Modelo</button>
             <button id="btn-mic-check" class="btn btn-amber" onclick="startPronunciationCheck()">🎙️ Falar Frase</button>
           </div>
           <div id="speech-status-msg" class="feedback-msg muted-note" style="text-align:center;"></div>
@@ -978,7 +1153,7 @@
             <span id="blank-sentence-prompt" style="color:#ffffff; font-weight:700;">—</span>
           </p>
           <div class="blank-row">
-            <input id="blank-input" type="text" placeholder="Digite a palavra..." autocomplete="off" />
+            <input id="blank-input" type="text" placeholder="Digite a palavra..." autocomplete="off" onkeydown="if(event.key==='Enter') checkBlankExercise()" />
             <button class="btn btn-amber btn-sm" onclick="checkBlankExercise()">Conferir</button>
           </div>
           <div id="blank-feedback" class="feedback-msg"></div>
@@ -1008,6 +1183,18 @@
             </button>
           </div>
         </div>
+
+        <!-- End-of-Day Night Consolidation Flashcard Deck -->
+        <div id="night-fc-card" class="card" style="border-color: rgba(16, 185, 129, 0.45);">
+          <div class="card-header">
+            <div class="card-title">🌙 Fechamento do Dia (Flashcards)</div>
+            <span id="night-fc-counter" class="badge badge-emerald">1/5</span>
+          </div>
+          <p class="muted-note" style="margin-bottom:10px;">
+            Toque no cartão para girar e consolidar todas as palavras técnicas e frases estudadas hoje (prepara a revisão automática de amanhã):
+          </p>
+          <div id="night-fc-deck" class="flashcard-deck-box"></div>
+        </div>
       </section>
 
       <!-- ==================== TAB 2: TRILHA ==================== -->
@@ -1020,6 +1207,18 @@
           <p class="muted-note">
             Evolução estruturada do A1 ao B2+/C1: 70% gramática funcional + 30% Inspeção Industrial, LP, Visual, Espessura, Ultrassom N2 e Acesso por Cordas.
           </p>
+        </div>
+
+        <!-- 30-Day Consistency Heatmap -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📅 Constância (Últimos 30 Dias)</div>
+            <span id="heatmap-active-days" class="badge badge-emerald">0 dias ativos</span>
+          </div>
+          <p class="muted-note">
+            Cada bloco representa um dia. Quanto mais contatos você marcar (Manhã, Meio-Dia, Noite), mais intenso fica o verde.
+          </p>
+          <div id="heatmap-grid" class="heatmap-grid"></div>
         </div>
 
         <!-- Earned Microcertificates & LinkedIn Badges Gallery -->
@@ -1118,10 +1317,11 @@
         <div class="card">
           <div class="card-header">
             <div class="card-title">💬 Chat Tutor Interno</div>
-            <span class="badge badge-sky">Gemini API</span>
+            <span class="badge badge-sky">Gemini API + Voz</span>
           </div>
           <div id="chat-box" class="chat-box"></div>
           <div class="blank-row">
+            <button class="btn btn-dark btn-sm" onclick="startChatVoiceDictation()" title="Falar mensagem por voz">🎙️</button>
             <input id="chat-input" type="text" placeholder="Tire dúvida ou escreva uma frase em inglês..." onkeydown="if(event.key==='Enter') sendTutorChat()" />
             <button class="btn btn-amber btn-sm" onclick="sendTutorChat()">Enviar</button>
           </div>
@@ -1191,289 +1391,330 @@
         </p>
       </div>
 
+      <button class="btn btn-emerald btn-full" onclick="saveSettings()">💾 Salvar Configurações</button>
+
       <div class="action-grid-2">
-        <button class="btn btn-emerald" onclick="saveSettings()">💾 Salvar</button>
-        <button class="btn btn-dark" onclick="exportBackupJSON()">📤 Backup JSON</button>
+        <button class="btn btn-dark btn-sm" onclick="exportBackupJSON()">📤 Exportar JSON</button>
+        <button class="btn btn-dark btn-sm" onclick="triggerImportBackup()">📥 Importar JSON</button>
+        <input id="import-json-file" type="file" accept=".json,application/json" style="display:none;" onchange="handleImportBackupFile(event)" />
       </div>
+
       <button class="btn btn-rose btn-sm" onclick="resetAllProgress()">🗑️ Resetar Progresso</button>
     </div>
   </div>
 
   <script>
     /* =====================================================================
-       1. CURRICULUM DATA — 12 MODULES (48 WEEKS) — 70% GRAMMAR + 30% NDT
+       1. COMPLETE 12-MODULE CURRICULUM (70% BASE GRAMMAR / 30% NDT & ROPE)
        ===================================================================== */
     const MODULES = [
       {
-        id: 1, cefr: "A1", title: "Presente Simples & Rotina de Campo",
-        grammarTag: "Simple Present & To Be", techTag: "Preparação & Visual Básico",
-        explanation: "Use o Simple Present para rotinas, fatos e procedimentos padrão. Com he/she/it, adicione -s ao verbo (ex: 'The inspector checks').",
-        adverbs: ["always", "usually", "often", "sometimes", "never", "every day"],
+        id: 1,
+        cefr: "A1",
+        title: "Presente Simples & Rotina de Campo",
+        grammarTag: "Simple Present + Advérbios de Frequência",
+        techTag: "Identificação Básica & EPIs",
+        explanation: "Use o Simple Present para rotinas, fatos técnicos e regras. Advérbios (always, usually, sometimes, never) vêm antes do verbo principal e depois do verbo To Be.",
+        adverbs: ["always", "usually", "often", "sometimes", "rarely", "never"],
         basePairs: [
           { en: "I always check my tools before work.", pt: "Eu sempre checo minhas ferramentas antes do trabalho.", blankWord: "always" },
-          { en: "She usually arrives at the plant early.", pt: "Ela geralmente chega cedo na planta.", blankWord: "usually" },
+          { en: "The inspector usually arrives at seven.", pt: "O inspetor geralmente chega às sete.", blankWord: "usually" },
           { en: "We never start without a safety briefing.", pt: "Nós nunca começamos sem um briefing de segurança.", blankWord: "never" },
-          { en: "They inspect the area every day.", pt: "Eles inspecionam a área todos os dias.", blankWord: "every" },
-          { en: "He often works on the night shift.", pt: "Ele frequentemente trabalha no turno da noite.", blankWord: "often" },
-          { en: "Sometimes the surface is very dirty.", pt: "Às vezes a superfície está muito suja.", blankWord: "Sometimes" }
+          { en: "She sometimes works on the night shift.", pt: "Ela às vezes trabalha no turno da noite.", blankWord: "sometimes" },
+          { en: "They often inspect the main pipeline.", pt: "Eles frequentemente inspecionam a tubulação principal.", blankWord: "often" },
+          { en: "He rarely misses a calibration check.", pt: "Ele raramente perde uma checagem de calibração.", blankWord: "rarely" }
         ],
         vocabPool: [
-          { term: "weld", phonetic: "/weld/", pt: "solda", example: "The weld needs visual inspection." },
-          { term: "surface", phonetic: "/ˈsɜːrfɪs/", pt: "superfície", example: "Clean the surface before testing." },
-          { term: "crack", phonetic: "/kræk/", pt: "trinca / rachadura", example: "We found a small surface crack." },
-          { term: "pipe", phonetic: "/paɪp/", pt: "tubo / tubulação", example: "Check the pipe wall thickness." },
-          { term: "harness", phonetic: "/ˈhɑːrnɪs/", pt: "cinto paraquedista", example: "Inspect your harness before climbing." },
-          { term: "rust", phonetic: "/rʌst/", pt: "ferrugem / oxidação", example: "Remove all rust with a wire brush." }
+          { term: "weld", phonetic: "/weld/", pt: "solda", example: "We inspect every weld on this pipe." },
+          { term: "surface", phonetic: "/ˈsɜːrfɪs/", pt: "superfície", example: "The metal surface must be clean." },
+          { term: "crack", phonetic: "/kræk/", pt: "trinca / rachadura", example: "I found a small crack near the joint." },
+          { term: "pipe", phonetic: "/paɪp/", pt: "tubo / tubulação", example: "This steel pipe carries hot oil." },
+          { term: "harness", phonetic: "/ˈhɑːrnɪs/", pt: "cinto paraquedista", example: "Always wear your safety harness at height." },
+          { term: "helmet", phonetic: "/ˈhelmɪt/", pt: "capacete", example: "Put on your helmet before entering the area." }
         ]
       },
       {
-        id: 2, cefr: "A1", title: "Preposições de Lugar & Instruções",
-        grammarTag: "Prepositions & Imperative", techTag: "Líquido Penetrante & Cordas",
-        explanation: "Preposições indicam posição exata (on, in, under, inside, above). O imperativo dá ordens diretas começando pelo verbo sem sujeito.",
+        id: 2,
+        cefr: "A1",
+        title: "Preposições de Lugar & Instruções",
+        grammarTag: "Preposições + Imperativo + Advérbios de Lugar",
+        techTag: "Líquido Penetrante (LP) & Cordas",
+        explanation: "Use preposições (on, in, under, inside, above, next to) para localizar pontos de inspeção. O imperativo (verbo direto sem sujeito) dá instruções claras.",
         adverbs: ["here", "there", "inside", "outside", "above", "below"],
         basePairs: [
-          { en: "Put the tools inside the yellow box.", pt: "Coloque as ferramentas dentro da caixa amarela.", blankWord: "inside" },
-          { en: "Wait here until the area is safe.", pt: "Espere aqui até a área estar segura.", blankWord: "here" },
-          { en: "Look above the valve for any leaks.", pt: "Olhe acima da válvula para ver se há vazamentos.", blankWord: "above" },
-          { en: "Do not stand below the suspended load.", pt: "Não fique abaixo da carga suspensa.", blankWord: "below" },
-          { en: "Keep unauthorized people outside the zone.", pt: "Mantenha pessoas não autorizadas fora da zona.", blankWord: "outside" },
-          { en: "Place the sign right there near the gate.", pt: "Coloque a placa bem ali perto do portão.", blankWord: "there" }
+          { en: "Put the cleaner here on the table.", pt: "Coloque o removedor aqui sobre a mesa.", blankWord: "here" },
+          { en: "Wait outside until the test finishes.", pt: "Espere do lado de fora até o ensaio terminar.", blankWord: "outside" },
+          { en: "Look inside the tank with a flashlight.", pt: "Olhe dentro do tanque com uma lanterna.", blankWord: "inside" },
+          { en: "Keep the anchor point above your head.", pt: "Mantenha o ponto de ancoragem acima da sua cabeça.", blankWord: "above" },
+          { en: "Stand there behind the yellow line.", pt: "Fique ali atrás da linha amarela.", blankWord: "there" },
+          { en: "Check the valve below the pressure gauge.", pt: "Cheque a válvula abaixo do manômetro.", blankWord: "below" }
         ],
         vocabPool: [
           { term: "penetrant", phonetic: "/ˈpenɪtrənt/", pt: "líquido penetrante", example: "Apply the red penetrant evenly." },
           { term: "developer", phonetic: "/dɪˈveləpər/", pt: "revelador", example: "Spray a thin layer of developer." },
-          { term: "dwell time", phonetic: "/dwel taɪm/", pt: "tempo de penetração", example: "Respect the 15-minute dwell time." },
-          { term: "anchor point", phonetic: "/ˈæŋkər pɔɪnt/", pt: "ponto de ancoragem", example: "Verify the main anchor point first." },
-          { term: "safety line", phonetic: "/ˈseɪfti laɪn/", pt: "linha de vida", example: "Attach your backup to the safety line." },
-          { term: "cleaner", phonetic: "/ˈkliːnər/", pt: "removedor / limpador", example: "Use cleaner on a lint-free cloth." }
+          { term: "dwell time", phonetic: "/dwel taɪm/", pt: "tempo de penetração", example: "The minimum dwell time is ten minutes." },
+          { term: "rope", phonetic: "/roʊp/", pt: "corda", example: "Inspect the main rope before descending." },
+          { term: "anchor", phonetic: "/ˈæŋkər/", pt: "ancoragem", example: "Verify the structural anchor point." },
+          { term: "restricted area", phonetic: "/rɪˈstrɪktɪd ˈeriə/", pt: "área isolada / restrita", example: "Do not enter the restricted area." }
         ]
       },
       {
-        id: 3, cefr: "A1+", title: "Ações em Andamento & Medidas",
-        grammarTag: "Present Continuous & Quantifiers", techTag: "Ensaio Visual de Solda (EVS)",
-        explanation: "Use am/is/are + verbo-ing para descrever o que está acontecendo neste exato momento no campo.",
-        adverbs: ["now", "currently", "at the moment", "still", "carefully", "slowly"],
+        id: 3,
+        cefr: "A1+",
+        title: "Ações em Andamento & Quantificadores",
+        grammarTag: "Present Continuous + Much / Many / Some",
+        techTag: "Ensaio Visual de Solda (EVS)",
+        explanation: "Use am/is/are + verbo-ing para o que está acontecendo agora no campo. Use 'many' para itens contáveis e 'much' para incontáveis.",
+        adverbs: ["now", "currently", "right now", "today", "still", "slowly"],
         basePairs: [
-          { en: "We are checking the main line now.", pt: "Nós estamos checando a linha principal agora.", blankWord: "now" },
-          { en: "The welder is grinding the root pass.", pt: "O soldador está esmerilhando o passe de raiz.", blankWord: "grinding" },
-          { en: "They are still preparing the scaffold.", pt: "Eles ainda estão preparando o andaime.", blankWord: "still" },
-          { en: "I am measuring the gap carefully.", pt: "Eu estou medindo a abertura cuidadosamente.", blankWord: "carefully" },
-          { en: "He is currently writing the daily report.", pt: "Ele está atualmente escrevendo o relatório diário.", blankWord: "currently" },
-          { en: "Move slowly along the beam.", pt: "Mova-se devagar ao longo da viga.", blankWord: "slowly" }
+          { en: "The welder is grinding the root pass now.", pt: "O soldador está esmerilhando o passe de raiz agora.", blankWord: "now" },
+          { en: "We are currently cleaning the weld zone.", pt: "Nós estamos atualmente limpando a zona da solda.", blankWord: "currently" },
+          { en: "They are still preparing the bevel.", pt: "Eles ainda estão preparando o chanfro.", blankWord: "still" },
+          { en: "I am measuring the undercut slowly.", pt: "Eu estou medindo a mordedura lentamente.", blankWord: "slowly" },
+          { en: "The team is working on unit two today.", pt: "A equipe está trabalhando na unidade dois hoje.", blankWord: "today" },
+          { en: "He is removing slag right now.", pt: "Ele está removendo escória agora mesmo.", blankWord: "now" }
         ],
         vocabPool: [
-          { term: "undercut", phonetic: "/ˈʌndərkʌt/", pt: "mordedura (solda)", example: "There is deep undercut along the toe." },
+          { term: "undercut", phonetic: "/ˈʌndərkʌt/", pt: "mordedura (solda)", example: "There is a deep undercut along the toe." },
           { term: "porosity", phonetic: "/pɔːˈrɑːsəti/", pt: "porosidade", example: "Cluster porosity is visible on the cap." },
-          { term: "spatter", phonetic: "/ˈspætər/", pt: "respingo de solda", example: "Clean all spatter before PT testing." },
-          { term: "slag", phonetic: "/slæɡ/", pt: "escória", example: "Remove the slag completely." },
-          { term: "bevel", phonetic: "/ˈbevl/", pt: "chanfro", example: "Inspect the bevel angle before welding." },
-          { term: "root", phonetic: "/ruːt/", pt: "raiz da solda", example: "Check the root for incomplete penetration." }
+          { term: "bevel", phonetic: "/ˈbevl/", pt: "chanfro", example: "Check the bevel angle before welding." },
+          { term: "slag", phonetic: "/slæɡ/", pt: "escória", example: "Clean all slag between weld passes." },
+          { term: "spatter", phonetic: "/ˈspætər/", pt: "respingo de solda", example: "Remove heavy spatter around the joint." },
+          { term: "weld gauge", phonetic: "/weld ɡeɪdʒ/", pt: "calibre de solda", example: "Use a weld gauge to check leg size." }
         ]
       },
       {
-        id: 4, cefr: "A2", title: "Passado Simples & Relato de Turno",
-        grammarTag: "Simple Past (Regular & Irregular)", techTag: "Medição de Espessura (ME)",
-        explanation: "Use o Simple Past para ações concluídas no turno anterior. Atenção aos verbos irregulares: found (encontrei), saw (vi), took (tirei).",
-        adverbs: ["yesterday", "last night", "ago", "before", "after", "already"],
+        id: 4,
+        cefr: "A2",
+        title: "Passado Simples & Relato de Turno",
+        grammarTag: "Simple Past (Regulares e Irregulares)",
+        techTag: "Medição de Espessura (ME)",
+        explanation: "Use o Simple Past para relatar o que você fez ou encontrou no turno anterior. Atenção aos irregulares: found (achou), saw (viu), took (tirou/levou).",
+        adverbs: ["yesterday", "earlier", "before", "after", "already", "last"],
         basePairs: [
-          { en: "We finished the inspection two hours ago.", pt: "Nós terminamos a inspeção duas horas atrás.", blankWord: "ago" },
-          { en: "I found corrosion on the bottom plate yesterday.", pt: "Eu encontrei corrosão na chapa de fundo ontem.", blankWord: "found" },
-          { en: "They calibrated the gauge before the shift.", pt: "Eles calibraram o medidor antes do turno.", blankWord: "before" },
-          { en: "She took ten thickness readings last night.", pt: "Ela tirou dez leituras de espessura ontem à noite.", blankWord: "took" },
-          { en: "We cleaned the transducer after the test.", pt: "Nós limpamos o transdutor depois do ensaio.", blankWord: "after" },
-          { en: "The client approved the report yesterday.", pt: "O cliente aprovou o relatório ontem.", blankWord: "approved" }
+          { en: "I calibrated the thickness gauge yesterday.", pt: "Eu calibrei o medidor de espessura ontem.", blankWord: "yesterday" },
+          { en: "We found severe corrosion after cleaning.", pt: "Nós encontramos corrosão severa após a limpeza.", blankWord: "after" },
+          { en: "He checked the step block before the shift.", pt: "Ele checou o bloco escalonado antes do turno.", blankWord: "before" },
+          { en: "They took twenty readings earlier today.", pt: "Eles tiraram vinte leituras mais cedo hoje.", blankWord: "earlier" },
+          { en: "The technician saw localized pitting.", pt: "O técnico viu pite localizado.", blankWord: "saw" },
+          { en: "We finished the last grid point at noon.", pt: "Nós terminamos o último ponto da malha ao meio-dia.", blankWord: "last" }
         ],
         vocabPool: [
-          { term: "wall thickness", phonetic: "/wɔːl ˈθɪknəs/", pt: "espessura de parede", example: "Minimum wall thickness is 6.5 mm." },
-          { term: "couplant", phonetic: "/ˈkʌplənt/", pt: "acoplante", example: "Apply enough couplant on the probe." },
-          { term: "probe", phonetic: "/proʊb/", pt: "cabeçote / transdutor", example: "Use a dual-element probe for corrosion." },
-          { term: "pitting", phonetic: "/ˈpɪtɪŋ/", pt: "corrosão puntiforme (pite)", example: "Severe internal pitting was detected." },
-          { term: "gauge", phonetic: "/ɡeɪdʒ/", pt: "medidor / calibre", example: "Zero the ultrasonic thickness gauge." },
-          { term: "calibration", phonetic: "/ˌkælɪˈbreɪʃn/", pt: "calibração", example: "Verify calibration on the step wedge." }
+          { term: "wall thickness", phonetic: "/wɔːl ˈθɪknəs/", pt: "espessura de parede", example: "The remaining wall thickness is 6.4 mm." },
+          { term: "corrosion", phonetic: "/kəˈroʊʒn/", pt: "corrosão", example: "Internal corrosion reduced the pipe wall." },
+          { term: "pitting", phonetic: "/ˈpɪtɪŋ/", pt: "corrosão por pites", example: "Measure the deepest pitting area." },
+          { term: "couplant", phonetic: "/ˈkʌplənt/", pt: "acoplante", example: "Apply gel couplant on the probe." },
+          { term: "probe", phonetic: "/proʊb/", pt: "transdutor / cabeçote", example: "Use a dual-element probe for thickness." },
+          { term: "nominal thickness", phonetic: "/ˈnɑːmɪnl ˈθɪknəs/", pt: "espessura nominal", example: "Compare the reading with nominal thickness." }
         ]
       },
       {
-        id: 5, cefr: "A2", title: "Futuro & Obrigações de Segurança",
-        grammarTag: "Going to / Will & Must / Have to", techTag: "Permissão de Trabalho & Resgate",
-        explanation: "Use 'going to' para planos definidos, 'must' para obrigação rígida de norma/segurança e 'must not' para proibição.",
-        adverbs: ["tomorrow", "next week", "immediately", "safely", "strictly", "tonight"],
+        id: 5,
+        cefr: "A2",
+        title: "Futuro & Obrigações de Segurança",
+        grammarTag: "Going to / Will + Must / Have to / Can",
+        techTag: "Permissão de Trabalho & Resgate",
+        explanation: "Use 'going to' para planos de parada e 'will' para decisões na hora. 'Must' e 'have to' indicam obrigação rígida de norma ou segurança.",
+        adverbs: ["tomorrow", "soon", "immediately", "strictly", "safely", "next"],
         basePairs: [
           { en: "We are going to inspect the boiler tomorrow.", pt: "Nós vamos inspecionar a caldeira amanhã.", blankWord: "tomorrow" },
-          { en: "You must wear double protection at height.", pt: "Você deve usar dupla proteção em altura.", blankWord: "must" },
-          { en: "Workers must not enter without a permit.", pt: "Trabalhadores não devem entrar sem permissão.", blankWord: "without" },
-          { en: "I will send the preliminary list tonight.", pt: "Eu enviarei a lista preliminar hoje à noite.", blankWord: "tonight" },
-          { en: "We have to follow the rescue plan strictly.", pt: "Nós temos que seguir o plano de resgate rigorosamente.", blankWord: "strictly" },
-          { en: "Stop the job immediately if wind increases.", pt: "Pare o trabalho imediatamente se o vento aumentar.", blankWord: "immediately" }
+          { en: "You must isolate the line immediately.", pt: "Você deve isolar a linha imediatamente.", blankWord: "immediately" },
+          { en: "All climbers have to follow the rescue plan strictly.", pt: "Todos os escaladores têm que seguir o plano de resgate rigorosamente.", blankWord: "strictly" },
+          { en: "I will sign the work permit soon.", pt: "Eu vou assinar a permissão de trabalho em breve.", blankWord: "soon" },
+          { en: "The crew will rig the ropes safely.", pt: "A equipe vai instalar as cordas com segurança.", blankWord: "safely" },
+          { en: "We are going to start the shutdown next week.", pt: "Nós vamos iniciar a parada na próxima semana.", blankWord: "next" }
         ],
         vocabPool: [
-          { term: "permit to work", phonetic: "/ˈpɜːrmɪt tə wɜːrk/", pt: "permissão de trabalho (PT)", example: "Sign the permit to work before rigging." },
-          { term: "rescue plan", phonetic: "/ˈreskjuː plæn/", pt: "plano de resgate", example: "Review the rope rescue plan with the team." },
-          { term: "rigging", phonetic: "/ˈrɪɡɪŋ/", pt: "ancoragem / montagem de cordas", example: "Check all knots in the rope rigging." },
-          { term: "PPE", phonetic: "/ˌpiː piː ˈiː/", pt: "EPI (Equip. Prot. Individual)", example: "Full PPE is mandatory inside the unit." },
-          { term: "scaffolding", phonetic: "/ˈskæfəldɪŋ/", pt: "andaime", example: "The scaffolding tag is green and valid." },
-          { term: "lockout", phonetic: "/ˈlɑːkaʊt/", pt: "bloqueio de energia (LOTO)", example: "Confirm electrical lockout on the pump." }
+          { term: "permit to work", phonetic: "/ˈpɜːrmɪt tə wɜːrk/", pt: "permissão de trabalho (PT)", example: "Never start without a valid permit to work." },
+          { term: "rescue plan", phonetic: "/ˈreskjuː plæn/", pt: "plano de resgate", example: "Review the rope rescue plan before rigging." },
+          { term: "scaffolding", phonetic: "/ˈskæfəldɪŋ/", pt: "andaime", example: "Rope access is faster than scaffolding here." },
+          { term: "lockout", phonetic: "/ˈlɑːkaʊt/", pt: "bloqueio (LOTO)", example: "Confirm mechanical lockout before entry." },
+          { term: "shutdown", phonetic: "/ˈʃʌtdaʊn/", pt: "parada de manutenção", example: "Our team works twelve hours during shutdown." },
+          { term: "PPE", phonetic: "/ˌpiː piː ˈiː/", pt: "EPI", example: "Inspect all PPE prior to shift start." }
         ]
       },
       {
-        id: 6, cefr: "A2+", title: "Comparativos, Superlativos & Severidade",
-        grammarTag: "Comparatives & Superlatives", techTag: "Critérios de Aceitação",
-        explanation: "Adjetivos curtos ganham -er (deeper = mais profundo); longos usam 'more' (more critical). Superlativos usam 'the -est' ou 'the most'.",
-        adverbs: ["much", "slightly", "significantly", "accurately", "properly", "clearly"],
+        id: 6,
+        cefr: "A2+",
+        title: "Comparativos, Superlativos & Advérbios de Modo",
+        grammarTag: "Comparatives (-er / more) + Advérbios (-ly)",
+        techTag: "Severidade & Critérios de Aceitação",
+        explanation: "Adjetivos curtos ganham -er (deeper, wider); longos usam 'more' (more critical). Advérbios de modo terminam em -ly (carefully, accurately).",
+        adverbs: ["carefully", "accurately", "properly", "deeply", "widely", "clearly"],
         basePairs: [
           { en: "This indication is deeper than the limit.", pt: "Esta indicação é mais profunda que o limite.", blankWord: "deeper" },
-          { en: "Section B is the most critical area.", pt: "A Seção B é a área mais crítica.", blankWord: "most" },
-          { en: "The second weld looks much cleaner.", pt: "A segunda solda parece muito mais limpa.", blankWord: "cleaner" },
+          { en: "Scan the weld zone very carefully.", pt: "Faça a varredura da zona da solda muito cuidadosamente.", blankWord: "carefully" },
           { en: "Measure the defect length accurately.", pt: "Meça o comprimento do defeito com precisão.", blankWord: "accurately" },
-          { en: "This pipe is slightly thinner than nominal.", pt: "Este tubo está levemente mais fino que o nominal.", blankWord: "thinner" },
-          { en: "Clean the joint properly before retesting.", pt: "Limpe a junta adequadamente antes de reensaiar.", blankWord: "properly" }
+          { en: "Clean the test surface properly.", pt: "Limpe a superfície de ensaio adequadamente.", blankWord: "properly" },
+          { en: "The bottom shell is the most critical area.", pt: "O costado inferior é a área mais crítica.", blankWord: "critical" },
+          { en: "Mark the rejectable flaw clearly.", pt: "Marque a descontinuidade reprovável claramente.", blankWord: "clearly" }
         ],
         vocabPool: [
-          { term: "acceptable", phonetic: "/əkˈseptəbl/", pt: "aceitável / aprovado", example: "Linear indications under 2 mm are acceptable." },
-          { term: "rejectable", phonetic: "/rɪˈdʒektəbl/", pt: "reprovável / rejeitável", example: "Any crack is automatically rejectable." },
-          { term: "tolerance", phonetic: "/ˈtɑːlərəns/", pt: "tolerância", example: "The alignment is within code tolerance." },
-          { term: "severity", phonetic: "/sɪˈverəti/", pt: "severidade / gravidade", example: "Evaluate the severity of metal loss." },
-          { term: "flaw", phonetic: "/flɔː/", pt: "descontinuidade / falha", example: "Size the internal flaw carefully." },
-          { term: "threshold", phonetic: "/ˈθreʃhoʊld/", pt: "limiar / limite", example: "Signals above the threshold must be recorded." }
+          { term: "rejectable", phonetic: "/rɪˈdʒektəbl/", pt: "reprovável", example: "Linear indications over 2 mm are rejectable." },
+          { term: "acceptable", phonetic: "/əkˈseptəbl/", pt: "aceitável", example: "The rounded pores are within acceptable limits." },
+          { term: "tolerance", phonetic: "/ˈtɑːlərəns/", pt: "tolerância", example: "Check the dimensional tolerance in the drawing." },
+          { term: "critical area", phonetic: "/ˈkrɪtɪkl ˈeriə/", pt: "área crítica", example: "Focus ultrasonic scanning on the critical area." },
+          { term: "flaw", phonetic: "/flɔː/", pt: "descontinuidade / falha", example: "Size the internal flaw before reporting." },
+          { term: "threshold", phonetic: "/ˈθreʃhoʊld/", pt: "limiar / limite", example: "The signal amplitude crossed the threshold." }
         ]
       },
       {
-        id: 7, cefr: "B1", title: "Recomendações Técnicas & Conectivos",
-        grammarTag: "Should / Could / May & Connectors", techTag: "Inspeção de Equipamentos (IEQ)",
-        explanation: "Use 'should' para recomendações técnicas em relatórios e conectivos como 'therefore' (portanto) e 'however' (entretanto) para argumentar.",
-        adverbs: ["therefore", "however", "because", "although", "preferably", "promptly"],
+        id: 7,
+        cefr: "B1",
+        title: "Conselhos, Probabilidade & Conectivos",
+        grammarTag: "Should / Could / Might + Because / However",
+        techTag: "Inspeção de Equipamentos (IEQ)",
+        explanation: "Use 'should' para recomendações técnicas em relatórios e 'could/might' para hipóteses. Conectivos (however, therefore, because) estruturam argumentos.",
+        adverbs: ["therefore", "however", "probably", "possibly", "mainly", "especially"],
         basePairs: [
-          { en: "The nozzle should be replaced during shutdown.", pt: "O bocal deve ser substituído durante a parada.", blankWord: "should" },
-          { en: "We found pitting; therefore, we recommend repair.", pt: "Encontramos pites; portanto, recomendamos reparo.", blankWord: "therefore" },
-          { en: "The shell is intact; however, the gasket leaks.", pt: "O casco está intacto; entretanto, a junta vaza.", blankWord: "however" },
-          { en: "Could you send the isometric drawing today?", pt: "Você poderia enviar o desenho isométrico hoje?", blankWord: "Could" },
-          { en: "We stopped because visibility was poor.", pt: "Nós paramos porque a visibilidade estava ruim.", blankWord: "because" },
-          { en: "Schedule the re-inspection promptly.", pt: "Agende a reinspeção prontamente.", blankWord: "promptly" }
+          { en: "We should replace the gasket during outage.", pt: "Nós deveríamos substituir a junta durante a parada.", blankWord: "should" },
+          { en: "The leak might come from the flange.", pt: "O vazamento pode vir do flange.", blankWord: "might" },
+          { en: "Wall loss is high; therefore, repair is needed.", pt: "A perda de parede é alta; portanto, reparo é necessário.", blankWord: "therefore" },
+          { en: "The shell looks good; however, nozzles need UT.", pt: "O casco parece bom; contudo, bocais precisam de US.", blankWord: "however" },
+          { en: "Check the heat exchanger tubes especially.", pt: "Cheque os tubos do trocador de calor especialmente.", blankWord: "especially" },
+          { en: "Could you send the pressure vessel datasheet?", pt: "Você poderia enviar a folha de dados do vaso de pressão?", blankWord: "Could" }
         ],
         vocabPool: [
-          { term: "pressure vessel", phonetic: "/ˈpreʃər ˈvesl/", pt: "vaso de pressão", example: "Internal inspection of the pressure vessel is due." },
-          { term: "heat exchanger", phonetic: "/hiːt ɪksˈtʃeɪndʒər/", pt: "trocador de calor", example: "Inspect the heat exchanger tube sheet." },
-          { term: "nozzle", phonetic: "/ˈnɑːzl/", pt: "bocal / conexão", example: "Check weld integrity around nozzle N4." },
-          { term: "flange", phonetic: "/flændʒ/", pt: "flange", example: "Inspect the flange face for radial scratches." },
-          { term: "gasket", phonetic: "/ˈɡæskɪt/", pt: "junta de vedação", example: "Replace the spiral-wound gasket." },
-          { term: "shell", phonetic: "/ʃel/", pt: "costado / casco", example: "Scan the lower shell course with UT." }
+          { term: "pressure vessel", phonetic: "/ˈpreʃər ˈvesl/", pt: "vaso de pressão", example: "Perform internal visual inspection on the pressure vessel." },
+          { term: "heat exchanger", phonetic: "/hiːt ɪksˈtʃeɪndʒər/", pt: "trocador de calor", example: "Inspect the heat exchanger bundle for fouling." },
+          { term: "flange", phonetic: "/flændʒ/", pt: "flange", example: "Check the flange face for radial scratches." },
+          { term: "gasket", phonetic: "/ˈɡæskɪt/", pt: "junta de vedação", example: "Install a new spiral-wound gasket." },
+          { term: "nozzle", phonetic: "/ˈnɑːzl/", pt: "bocal", example: "Inspect the weld around nozzle N4." },
+          { term: "boiler", phonetic: "/ˈbɔɪlər/", pt: "caldeira", example: "Boiler tubes suffer high thermal stress." }
         ]
       },
       {
-        id: 8, cefr: "B1", title: "Present Perfect & Rastreabilidade",
-        grammarTag: "Have/Has + Participle (Already/Yet/Since)", techTag: "Mapas de Solda & Histórico",
-        explanation: "O Present Perfect conecta o passado ao presente: ações já concluídas sem hora exata ('already'), pendentes ('yet') ou desde um marco ('since').",
-        adverbs: ["already", "yet", "just", "since", "for", "recently"],
+        id: 8,
+        cefr: "B1",
+        title: "Present Perfect & Histórico de Ativos",
+        grammarTag: "Have/Has + Particípio (Already, Yet, Since, For)",
+        techTag: "Rastreabilidade & Relatórios",
+        explanation: "Use Present Perfect para ações concluídas com impacto no presente (sem data fechada) ou que continuam desde o passado (since/for).",
+        adverbs: ["already", "yet", "just", "recently", "since", "never"],
         basePairs: [
-          { en: "We have already inspected eighty percent of the welds.", pt: "Nós já inspecionamos oitenta por cento das soldas.", blankWord: "already" },
-          { en: "The contractor has not repaired the joint yet.", pt: "A contratada ainda não reparou a junta.", blankWord: "yet" },
-          { en: "I have worked in NDT since 2018.", pt: "Eu trabalho em END desde 2018.", blankWord: "since" },
-          { en: "The supervisor has just signed the release.", pt: "O supervisor acabou de assinar a liberação.", blankWord: "just" },
-          { en: "This tank has been in service for ten years.", pt: "Este tanque está em operação há dez anos.", blankWord: "for" },
-          { en: "Have you updated the weld map recently?", pt: "Você atualizou o mapa de solda recentemente?", blankWord: "recently" }
+          { en: "I have already uploaded the inspection report.", pt: "Eu já enviei o relatório de inspeção.", blankWord: "already" },
+          { en: "The client has not signed the weld map yet.", pt: "O cliente ainda não assinou o mapa de solda.", blankWord: "yet" },
+          { en: "We have worked on this unit since Monday.", pt: "Nós trabalhamos nesta unidade desde segunda-feira.", blankWord: "since" },
+          { en: "The contractor has just repaired the seam.", pt: "A contratada acabou de reparar a junta.", blankWord: "just" },
+          { en: "Have you ever inspected a spherical tank?", pt: "Você já inspecionou um tanque esférico alguma vez?", blankWord: "ever" },
+          { en: "No defects have appeared recently.", pt: "Nenhum defeito apareceu recentemente.", blankWord: "recently" }
         ],
         vocabPool: [
-          { term: "weld map", phonetic: "/weld mæp/", pt: "mapa de solda", example: "Mark all tested joints on the weld map." },
+          { term: "weld map", phonetic: "/weld mæp/", pt: "mapa de solda", example: "Update the weld map with UT results." },
           { term: "traceability", phonetic: "/ˌtreɪsəˈbɪləti/", pt: "rastreabilidade", example: "Maintain full material traceability." },
-          { term: "signed off", phonetic: "/saɪnd ɔːf/", pt: "assinado / liberado", example: "The QA package has been signed off." },
-          { term: "previous", phonetic: "/ˈpriːviəs/", pt: "anterior", example: "Compare data with previous inspection records." },
-          { term: "backlog", phonetic: "/ˈbæklɔːɡ/", pt: "pendências acumuladas", example: "We cleared the entire NDT backlog." },
-          { term: "release note", phonetic: "/rɪˈliːs noʊt/", pt: "nota de liberação", example: "Issue the release note after final VT." }
+          { term: "inspection report", phonetic: "/ɪnˈspekʃn rɪˈpɔːrt/", pt: "relatório de inspeção", example: "Submit the signed inspection report today." },
+          { term: "signed off", phonetic: "/saɪnd ɔːf/", pt: "aprovado / liberado", example: "All hold points have been signed off." },
+          { term: "NDT history", phonetic: "/ˌen diː ˈtiː ˈhɪstəri/", pt: "histórico de END", example: "Review previous NDT history before testing." },
+          { term: "non-conformance", phonetic: "/ˌnɑːn kənˈfɔːrməns/", pt: "não conformidade (RNC)", example: "Issue a non-conformance report for the crack." }
         ]
       },
       {
-        id: 9, cefr: "B1+", title: "Voz Passiva & Relatórios Formais",
-        grammarTag: "Passive Voice (is/was/has been + V3)", techTag: "Ultrassom Convencional (US-N2)",
-        explanation: "Na redação técnica em inglês, usa-se a Voz Passiva para focar no equipamento/ensaio e não na pessoa: 'The weld was tested' (A solda foi ensaiada).",
-        adverbs: ["thoroughly", "completely", "accordingly", "uniformly", "subsequently", "prior to"],
+        id: 9,
+        cefr: "B1+",
+        title: "Voz Passiva & Linguagem de Laudos",
+        grammarTag: "Passive Voice (is/was/must be + Particípio)",
+        techTag: "Ultrassom Convencional (US-N2)",
+        explanation: "Na redação técnica em inglês, o foco é o equipamento, não a pessoa: 'The weld was tested' (A solda foi ensaiada) em vez de 'I tested'.",
+        adverbs: ["thoroughly", "periodically", "completely", "longitudinally", "manually", "automatically"],
         basePairs: [
-          { en: "All butt welds were tested by ultrasonic inspection.", pt: "Todas as soldas de topo foram ensaiadas por ultrassom.", blankWord: "were" },
-          { en: "The calibration block must be kept at the same temperature.", pt: "O bloco de calibração deve ser mantido na mesma temperatura.", blankWord: "kept" },
-          { en: "The surface was thoroughly cleaned prior to scanning.", pt: "A superfície foi completamente limpa antes da varredura.", blankWord: "thoroughly" },
-          { en: "Two internal reflectors have been recorded.", pt: "Dois refletores internos foram registrados.", blankWord: "recorded" },
-          { en: "Scanning sensitivity was adjusted accordingly.", pt: "A sensibilidade de varredura foi ajustada de acordo.", blankWord: "accordingly" },
-          { en: "The defective section will be re-examined tomorrow.", pt: "A seção defeituosa será reexaminada amanhã.", blankWord: "re-examined" }
+          { en: "The butt weld was tested using angle beam.", pt: "A solda de topo foi ensaiada usando cabeçote angular.", blankWord: "tested" },
+          { en: "The DAC curve must be calibrated before scanning.", pt: "A curva DAC deve ser calibrada antes da varredura.", blankWord: "calibrated" },
+          { en: "All joints were scanned thoroughly.", pt: "Todas as juntas foram varridas minuciosamente.", blankWord: "thoroughly" },
+          { en: "Echo amplitude is recorded in decibels.", pt: "A amplitude do eco é registrada em decibéis.", blankWord: "recorded" },
+          { en: "The calibration block is checked periodically.", pt: "O bloco de calibração é checado periodicamente.", blankWord: "periodically" },
+          { en: "The flaw was sized manually with a 60-degree probe.", pt: "O defeito foi dimensionado manualmente com cabeçote de 60 graus.", blankWord: "manually" }
         ],
         vocabPool: [
-          { term: "angle beam", phonetic: "/ˈæŋɡl biːm/", pt: "feixe angular", example: "Use a 60-degree angle beam transducer." },
-          { term: "straight beam", phonetic: "/streɪt biːm/", pt: "feixe normal", example: "Scan base metal with a straight beam probe." },
-          { term: "attenuation", phonetic: "/əˌtenjuˈeɪʃn/", pt: "atenuação sônica", example: "Compensate for transfer attenuation losses." },
-          { term: "amplitude", phonetic: "/ˈæmplɪtuːd/", pt: "amplitude do eco", example: "Record any echo exceeding 80% amplitude." },
-          { term: "calibration block", phonetic: "/ˌkælɪˈbreɪʃn blɑːk/", pt: "bloco de calibração", example: "Calibrate range on the IIW V1 block." },
-          { term: "back-wall echo", phonetic: "/bæk wɔːl ˈekoʊ/", pt: "eco de fundo", example: "Loss of back-wall echo indicates lamination." }
+          { term: "angle beam", phonetic: "/ˈæŋɡl biːm/", pt: "feixe angular", example: "Use a 45-degree angle beam for root welds." },
+          { term: "straight beam", phonetic: "/streɪt biːm/", pt: "feixe normal", example: "Check base metal lamination with a straight beam." },
+          { term: "calibration block", phonetic: "/ˌkælɪˈbreɪʃn blɑːk/", pt: "bloco de calibração (V1/V2)", example: "Set range and sensitivity on the V1 calibration block." },
+          { term: "back-wall echo", phonetic: "/bæk wɔːl ˈekoʊ/", pt: "eco de fundo", example: "Monitor the loss of back-wall echo." },
+          { term: "attenuation", phonetic: "/əˌtenjuˈeɪʃn/", pt: "atenuação sônica", example: "Coarse grain steel causes high sound attenuation." },
+          { term: "flaw sizing", phonetic: "/flɔː ˈsaɪzɪŋ/", pt: "dimensionamento de defeito", example: "Use the 6 dB drop method for flaw sizing." }
         ]
       },
       {
-        id: 10, cefr: "B2", title: "Condicionais & Análise de Falhas",
-        grammarTag: "Zero, First & Second Conditionals", techTag: "Descontinuidades Internas (US)",
-        explanation: "Condicionais estruturam contingências técnicas: 'If + presente -> will' (consequência real) e 'If + passado -> would' (hipótese).",
-        adverbs: ["unless", "provided that", "otherwise", "potentially", "immediately", "consequently"],
+        id: 10,
+        cefr: "B2",
+        title: "Condicionais & Análise de Falhas",
+        grammarTag: "Zero, First & Second Conditionals (If / Unless)",
+        techTag: "Descontinuidades Internas & Contingência",
+        explanation: "Use condicionais para planos de ação e diagnóstico: 'If + presente -> will' (consequência real) e 'unless' (a menos que).",
+        adverbs: ["otherwise", "consequently", "immediately", "unless", "alternatively", "rapidly"],
         basePairs: [
-          { en: "If the amplitude exceeds the curve, we will reject the weld.", pt: "Se a amplitude exceder a curva, rejeitaremos a solda.", blankWord: "exceeds" },
-          { en: "We cannot proceed unless the scaffolding is certified.", pt: "Não podemos prosseguir a menos que o andaime seja certificado.", blankWord: "unless" },
-          { en: "If we used a higher frequency, resolution would improve.", pt: "Se usássemos uma frequência maior, a resolução melhoraria.", blankWord: "would" },
-          { en: "Inspect the root; otherwise, lack of fusion may pass.", pt: "Inspecione a raiz; caso contrário, falta de fusão pode passar.", blankWord: "otherwise" },
-          { en: "The joint is acceptable provided that no cracks exist.", pt: "A junta é aceitável contanto que não existam trincas.", blankWord: "provided" },
-          { en: "This flaw is potentially dangerous under cyclic load.", pt: "Esta falha é potencialmente perigosa sob carga cíclica.", blankWord: "potentially" }
+          { en: "If we detect lack of fusion, we will reject the weld.", pt: "Se detectarmos falta de fusão, reprovaremos a solda.", blankWord: "detect" },
+          { en: "Do not climb unless the wind speed is safe.", pt: "Não escale a menos que a velocidade do vento esteja segura.", blankWord: "unless" },
+          { en: "If attenuation increases, adjust the gain.", pt: "Se a atenuação aumentar, ajuste o ganho.", blankWord: "increases" },
+          { en: "We must re-inspect; otherwise, the line stays shut.", pt: "Devemos reinspecionar; caso contrário, a linha fica parada.", blankWord: "otherwise" },
+          { en: "If the crack propagates rapidly, stop operation.", pt: "Se a trinca propagar rapidamente, pare a operação.", blankWord: "rapidly" },
+          { en: "Alternatively, we could perform phased array UT.", pt: "Alternativamente, poderíamos realizar ultrassom Phased Array.", blankWord: "Alternatively" }
         ],
         vocabPool: [
-          { term: "lack of fusion", phonetic: "/læk əv ˈfjuːʒn/", pt: "falta de fusão", example: "Sidewall lack of fusion showed a sharp echo." },
-          { term: "lamination", phonetic: "/ˌlæmɪˈneɪʃn/", pt: "dupla laminação", example: "Check parent plate for lamination before welding." },
-          { term: "incomplete penetration", phonetic: "/ˌɪnkəmˈpliːt ˌpenɪˈtreɪʃn/", pt: "falta de penetração", example: "Root signal confirms incomplete penetration." },
-          { term: "slag inclusion", phonetic: "/slæɡ ɪnˈkluːʒn/", pt: "inclusão de escória", example: "Elongated slag inclusion found at mid-wall." },
-          { term: "beam path", phonetic: "/biːm pæθ/", pt: "percurso sônico", example: "Calculate depth from the beam path reading." },
-          { term: "DAC curve", phonetic: "/dæk kɜːrv/", pt: "curva DAC", example: "Plot the reference reflectors on the DAC curve." }
+          { term: "lack of fusion", phonetic: "/læk əv ˈfjuːʒn/", pt: "falta de fusão", example: "Sidewall lack of fusion is a critical planar flaw." },
+          { term: "incomplete penetration", phonetic: "/ˌɪnkəmˈpliːt ˌpenɪˈtreɪʃn/", pt: "penetração incompleta", example: "Incomplete penetration appears at the weld centerline." },
+          { term: "lamination", phonetic: "/ˌlæmɪˈneɪʃn/", pt: "dupla laminação", example: "Scan the plate edge for lamination before welding." },
+          { term: "planar flaw", phonetic: "/ˈpleɪnər flɔː/", pt: "descontinuidade planar", example: "Planar flaws are more severe than volumetric ones." },
+          { term: "root concavity", phonetic: "/ruːt kɑːnˈkævəti/", pt: "concavidade na raiz", example: "Measure root concavity depth on the radiograph." },
+          { term: "re-inspection", phonetic: "/ˌriː ɪnˈspekʃn/", pt: "reinspeção", example: "Schedule re-inspection after weld repair." }
         ]
       },
       {
-        id: 11, cefr: "B2", title: "Orações Relativas & Leitura de Normas",
-        grammarTag: "Relative Clauses (Which / That / Whose)", techTag: "Normas ASME, API & AWS",
-        explanation: "Use 'which/that' para especificar requisitos técnicos sem repetir substantivos. Essencial para ler ASME V, API 510/570 e AWS D1.1.",
-        adverbs: ["whereas", "furthermore", "despite", "regarding", "thereby", "herein"],
+        id: 11,
+        cefr: "B2",
+        title: "Orações Relativas & Leitura de Normas",
+        grammarTag: "Which / That / Whose + Conectivos Formais",
+        techTag: "ASME V / ASME IX / API 510 / AWS D1.1",
+        explanation: "Normas técnicas usam orações relativas (which, that, where) e conectivos formais (regarding, despite, whereas) para definir requisitos.",
+        adverbs: ["regarding", "despite", "whereas", "furthermore", "accordingly", "specifically"],
         basePairs: [
-          { en: "The procedure which we follow complies with ASME Section V.", pt: "O procedimento que seguimos atende à ASME Seção V.", blankWord: "which" },
-          { en: "Inspectors who hold Level 2 certification may sign reports.", pt: "Inspetores que possuem certificação Nível 2 podem assinar laudos.", blankWord: "who" },
-          { en: "Despite bad weather, the rope team finished on schedule.", pt: "Apesar do mau tempo, a equipe de cordas terminou no prazo.", blankWord: "Despite" },
-          { en: "Regarding API 510, internal corrosion rates must be calculated.", pt: "Com relação à API 510, taxas de corrosão interna devem ser calculadas.", blankWord: "Regarding" },
-          { en: "UT detects internal flaws, whereas PT only finds surface defects.", pt: "UT detecta falhas internas, enquanto LP só acha defeitos superficiais.", blankWord: "whereas" },
-          { en: "Furthermore, all personnel must hold valid IRATA certificates.", pt: "Além disso, todo o pessoal deve ter certificados IRATA válidos.", blankWord: "Furthermore" }
+          { en: "The procedure which follows ASME V was approved.", pt: "O procedimento que segue a ASME V foi aprovado.", blankWord: "which" },
+          { en: "Inspectors who hold Level 2 can sign reports.", pt: "Inspetores que possuem Nível 2 podem assinar laudos.", blankWord: "who" },
+          { en: "Regarding acceptance criteria, refer to Table 4.", pt: "Com relação aos critérios de aceitação, consulte a Tabela 4.", blankWord: "Regarding" },
+          { en: "Despite heavy rain, internal work continued.", pt: "Apesar da chuva forte, o trabalho interno continuou.", blankWord: "Despite" },
+          { en: "API 510 covers vessels, whereas API 570 covers piping.", pt: "API 510 cobre vasos, enquanto API 570 cobre tubulações.", blankWord: "whereas" },
+          { en: "Adjust the sensitivity accordingly.", pt: "Ajuste a sensibilidade de acordo / em conformidade.", blankWord: "accordingly" }
         ],
         vocabPool: [
-          { term: "compliance", phonetic: "/kəmˈplaɪəns/", pt: "conformidade normativa", example: "Ensure full compliance with AWS D1.1." },
-          { term: "qualification", phonetic: "/ˌkwɑːlɪfɪˈkeɪʃn/", pt: "qualificação / habilitação", example: "Submit your SNQC/ASNT qualification records." },
-          { term: "scope", phonetic: "/skoʊp/", pt: "escopo de trabalho", example: "Review the inspection scope before mobilization." },
-          { term: "acceptance criteria", phonetic: "/əkˈseptəns kraɪˈtɪriə/", pt: "critérios de aceitação", example: "Apply Table 6.1 acceptance criteria." },
-          { term: "mandatory", phonetic: "/ˈmændətɔːri/", pt: "obrigatório", example: "100% UT is mandatory on pressure-retaining welds." },
-          { term: "deviation", phonetic: "/ˌdiːviˈeɪʃn/", pt: "desvio / não conformidade", example: "Document any deviation from the written procedure." }
+          { term: "acceptance criteria", phonetic: "/əkˈseptəns kraɪˈtɪriə/", pt: "critérios de aceitação", example: "Evaluate indications per client acceptance criteria." },
+          { term: "scope", phonetic: "/skoʊp/", pt: "escopo", example: "This section defines the scope of ultrasonic testing." },
+          { term: "essential variable", phonetic: "/ɪˈsenʃl ˈveriəbl/", pt: "variável essencial", example: "Changing probe frequency is an essential variable." },
+          { term: "WPS", phonetic: "/ˌdʌbljuː piː ˈes/", pt: "EPS (Especificação de Procedimento de Soldagem)", example: "Verify amperage against the qualified WPS." },
+          { term: "reference reflector", phonetic: "/ˈrefrəns rɪˈflektər/", pt: "refletor de referência", example: "Use a side-drilled hole as reference reflector." },
+          { term: "compliance", phonetic: "/kəmˈplaɪəns/", pt: "conformidade", example: "Ensure full compliance with ASME Section V." }
         ]
       },
       {
-        id: 12, cefr: "B2+", title: "Inglês Executivo de Campo & Entrevistas",
-        grammarTag: "Reported Speech & Industrial Phrasal Verbs", techTag: "Auditorias & Projetos Globais",
-        explanation: "Domine verbos frasais industriais ('carry out' = executar, 'rule out' = descartar, 'shut down' = parar planta) e defesa técnica em reuniões.",
-        adverbs: ["conclusively", "effectively", "seamlessly", "proactively", "ultimately", "specifically"],
+        id: 12,
+        cefr: "B2+/C1",
+        title: "Inglês Executivo de Campo, Auditorias & Entrevistas",
+        grammarTag: "Reported Speech + Phrasal Verbs Industriais",
+        techTag: "Defesa de Laudo, Auditoria & Carreira Global",
+        explanation: "Domine phrasal verbs industriais (carry out, rule out, point out, follow up) e discurso indireto para defender laudos diante de clientes estrangeiros.",
+        adverbs: ["ultimately", "consistently", "predominantly", "effectively", "transparently", "subsequently"],
         basePairs: [
-          { en: "The client stated that safety remains the top priority.", pt: "O cliente afirmou que a segurança continua sendo a prioridade máxima.", blankWord: "stated" },
-          { en: "We carried out full ultrasonic scanning on all critical nozzles.", pt: "Nós executamos varredura ultrassônica completa em todos os bocais críticos.", blankWord: "carried" },
-          { en: "Further testing ruled out any propagation of the crack.", pt: "Ensaios adicionais descartaram qualquer propagação da trinca.", blankWord: "ruled" },
-          { en: "I have over eight years of hands-on NDT and rope access experience.", pt: "Tenho mais de oito anos de experiência prática em END e acesso por cordas.", blankWord: "hands-on" },
-          { en: "We proactively identified the thinning before a leak occurred.", pt: "Identificamos proativamente a perda de espessura antes que ocorresse vazamento.", blankWord: "proactively" },
-          { en: "Ultimately, our goal is zero rework and full asset integrity.", pt: "Em última análise, nossa meta é zero retrabalho e total integridade do ativo.", blankWord: "Ultimately" }
+          { en: "We carried out full UT on all critical welds.", pt: "Nós executamos US completo em todas as soldas críticas.", blankWord: "carried" },
+          { en: "The data allowed us to rule out internal cracking.", pt: "Os dados nos permitiram descartar trinca interna.", blankWord: "rule" },
+          { en: "I pointed out the wall thinning to the client.", pt: "Eu apontei a perda de espessura ao cliente.", blankWord: "pointed" },
+          { en: "The auditor stated that our records were compliant.", pt: "O auditor afirmou que nossos registros estavam conformes.", blankWord: "stated" },
+          { en: "We will follow up on the repair schedule.", pt: "Nós acompanharemos o cronograma de reparo.", blankWord: "follow" },
+          { en: "I consistently deliver accurate NDT reports.", pt: "Eu entrego consistentemente relatórios precisos de END.", blankWord: "consistently" }
         ],
         vocabPool: [
-          { term: "carry out", phonetic: "/ˈkæri aʊt/", pt: "executar / realizar", example: "We will carry out UT and PT during the turnaround." },
-          { term: "turnaround", phonetic: "/ˈtɜːrnəraʊnd/", pt: "parada de manutenção", example: "I led QA/QC inspection during a major refinery turnaround." },
-          { term: "asset integrity", phonetic: "/ˈæset ɪnˈteɡrəti/", pt: "integridade de ativos", example: "NDT data supports long-term asset integrity." },
-          { term: "rule out", phonetic: "/ruːl aʊt/", pt: "descartar (hipótese)", example: "Angle beam UT ruled out planar defects." },
-          { term: "commissioning", phonetic: "/kəˈmɪʃənɪŋ/", pt: "comissionamento", example: "Baseline thickness readings were taken at commissioning." },
-          { term: "stakeholder", phonetic: "/ˈsteɪkhoʊldər/", pt: "parte interessada / cliente", example: "Present inspection findings clearly to stakeholders." }
+          { term: "carry out", phonetic: "/ˈkæri aʊt/", pt: "executar / realizar", example: "We will carry out rope access inspection tomorrow." },
+          { term: "rule out", phonetic: "/ruːl aʊt/", pt: "descartar / eliminar hipótese", example: "Angle beam scanning ruled out root cracking." },
+          { term: "point out", phonetic: "/pɔɪnt aʊt/", pt: "apontar / destacar", example: "Let me point out this reflector on the A-scan." },
+          { term: "witness point", phonetic: "/ˈwɪtnəs pɔɪnt/", pt: "ponto de testemunho (cliente)", example: "Notify the client before the witness point." },
+          { term: "root cause", phonetic: "/ruːt kɔːz/", pt: "causa raiz", example: "Identify the root cause of weld porosity." },
+          { term: "commissioning", phonetic: "/kəˈmɪʃənɪŋ/", pt: "comissionamento", example: "I worked on offshore commissioning projects." }
         ]
       }
     ];
 
     /* =====================================================================
-       2. STATE MANAGEMENT & PERSISTENCE
+       2. STATE MANAGEMENT & PERSISTENCE (WITH MIGRATION FROM v2.2/v2.3/v2.4)
        ===================================================================== */
-    const STORAGE_KEY = "ndt_english_pro_v22";
+    const STORAGE_KEY = "ndt_english_pro_v25";
+    const LEGACY_KEYS = ["ndt_english_pro_v24", "ndt_english_pro_v23", "ndt_english_pro_v22"];
 
     const defaultState = {
       activeModuleId: 1,
@@ -1484,6 +1725,10 @@
       xp: 0,
       streak: 0,
       lastActiveDate: null,
+      lastSeenCalendarDate: null,
+      lastReviewedNewDayDate: null,
+      previousSessionSnapshot: null, // { dateISO, label, cards: [...] }
+      masteredTerms: {}, // { "weld": true }
       dailyChecks: {}, // "YYYY-MM-DD": { morning: bool, noon: bool, night: bool }
       srsQueue: [], // [{ id, en, pt, nextDueISO, intervalDays }]
       settings: {
@@ -1509,10 +1754,23 @@
     let currentExamQuestions = [];
     let currentExamAnswers = {};
     let activeCertPayload = null;
+    let fcDecks = {
+      morning: { cards: [], index: 0, flipped: false, masteredCount: 0, reviewCount: 0, completed: false },
+      night: { cards: [], index: 0, flipped: false, masteredCount: 0, reviewCount: 0, completed: false }
+    };
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        let raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          for (const lk of LEGACY_KEYS) {
+            const legacyRaw = localStorage.getItem(lk);
+            if (legacyRaw) {
+              raw = legacyRaw;
+              break;
+            }
+          }
+        }
         if (!raw) return JSON.parse(JSON.stringify(defaultState));
         const parsed = JSON.parse(raw);
         return {
@@ -1551,10 +1809,34 @@
 
     function showToast(msg) {
       const el = document.getElementById("toast");
+      if (!el) return;
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(el._timer);
       el._timer = setTimeout(() => el.classList.remove("show"), 3200);
+    }
+
+    function copyTextSafely(text) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => fallbackCopyTextarea(text));
+          return;
+        }
+      } catch (e) {}
+      fallbackCopyTextarea(text);
+    }
+
+    function fallbackCopyTextarea(text) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      } catch (e) {}
     }
 
     function awardXP(amount, reason) {
@@ -1578,7 +1860,6 @@
       const baseSentence = mod.basePairs[pairIdx];
       const adverb = mod.adverbs[(weekIdx + dayIdx) % mod.adverbs.length];
 
-      // Pick 3 technical terms rotated by week & day
       const vocab = [];
       for (let i = 0; i < 3; i++) {
         vocab.push(mod.vocabPool[(weekIdx + dayIdx + i) % mod.vocabPool.length]);
@@ -1594,6 +1875,7 @@
 
     function initSelectors() {
       const modSel = document.getElementById("sel-module");
+      if (!modSel) return;
       modSel.innerHTML = MODULES.map(m => {
         const locked = m.id > state.unlockedModuleId;
         return `<option value="${m.id}" ${locked ? "disabled" : ""}>${locked ? "🔒 " : ""}M${m.id} (${m.cefr}) - ${m.title}</option>`;
@@ -1633,7 +1915,7 @@
       document.getElementById("base-ex-en").textContent = baseSentence.en;
       document.getElementById("base-ex-pt").textContent = baseSentence.pt;
 
-      // Vocab List
+      // Vocab List using safe numeric indices (no apostrophe injection bugs)
       document.getElementById("tech-tag").textContent = mod.techTag;
       const vList = document.getElementById("vocab-list");
       vList.innerHTML = vocab.map((v, idx) => `
@@ -1645,8 +1927,8 @@
               <div class="vocab-pt">${v.pt}</div>
             </div>
             <div class="audio-btns">
-              <button class="btn btn-dark btn-sm" onclick="speakText('${escapeQuotes(v.term)}. ${escapeQuotes(v.example)}', 1.0)">🔊</button>
-              <button class="btn btn-dark btn-sm" onclick="speakText('${escapeQuotes(v.term)}. ${escapeQuotes(v.example)}', 0.72)">🐢</button>
+              <button class="btn btn-dark btn-sm" onclick="speakVocabItem(${idx}, 1.0)" title="Velocidade normal">🔊</button>
+              <button class="btn btn-dark btn-sm" onclick="speakVocabItem(${idx}, 0.72)" title="Velocidade lenta">🐢</button>
             </div>
           </div>
           <div class="vocab-ex">Ex: "${v.example}"</div>
@@ -1663,17 +1945,339 @@
       setupWordBuilder(baseSentence.en, baseSentence.pt);
       setupBlankExercise(baseSentence);
 
+      // Interactive Flashcards (New-Day Morning Review + End-of-Day Night Consolidation)
+      syncDailyFlashcardDecks(currentPill);
+
       // SRS & Routine
       renderSrsCard();
       renderDailyRoutine();
     }
 
-    function escapeQuotes(str) {
-      return String(str).replace(/'/g, "\\'").replace(/"/g, "&quot;");
+    /* =====================================================================
+       3B. INTERACTIVE FLASHCARD SYSTEM (NEW DAY START + END OF DAY NIGHT)
+       ===================================================================== */
+    function buildCardsFromPill(pill) {
+      const cards = [
+        {
+          kind: "70% Base • Frase",
+          front: pill.baseSentence.en,
+          phonetic: `Advérbio-chave: ${pill.adverb}`,
+          back: pill.baseSentence.pt,
+          example: `${pill.mod.grammarTag} (M${pill.mod.id} • Sem ${pill.weekIdx + 1})`
+        }
+      ];
+      pill.vocab.forEach(v => {
+        cards.push({
+          kind: "30% Técnico • Termo",
+          front: v.term,
+          phonetic: v.phonetic,
+          back: v.pt,
+          example: `Ex: "${v.example}"`
+        });
+      });
+      cards.push({
+        kind: "Aplicação em Campo",
+        front: pill.techSentence.en,
+        phonetic: pill.mod.techTag,
+        back: pill.techSentence.pt,
+        example: `Módulo ${pill.mod.id} (${pill.mod.cefr})`
+      });
+      return cards;
+    }
+
+    function getFallbackYesterdaySnapshot() {
+      let prevModId = state.activeModuleId;
+      let prevWeekIdx = state.activeWeekIndex;
+      let prevDayIdx = state.activeDayIndex - 1;
+      if (prevDayIdx < 0) {
+        prevDayIdx = 5;
+        prevWeekIdx = Math.max(0, prevWeekIdx - 1);
+      }
+      const prevPill = getDailyPill(prevModId, prevWeekIdx, prevDayIdx);
+      return {
+        dateISO: addDaysISO(-1),
+        label: `M${prevPill.mod.id} • Sem ${prevPill.weekIdx + 1} • Dia ${prevPill.dayIdx + 1}`,
+        cards: buildCardsFromPill(prevPill)
+      };
+    }
+
+    function syncDailyFlashcardDecks(pill) {
+      const todayISO = getTodayISO();
+      const todayCards = buildCardsFromPill(pill);
+      const todayLabel = `M${pill.mod.id} • Sem ${pill.weekIdx + 1} • Dia ${pill.dayIdx + 1}`;
+
+      // Detect calendar day rollover before overwriting yesterday's snapshot
+      if (state.lastSeenCalendarDate && state.lastSeenCalendarDate !== todayISO) {
+        if (!state.previousSessionSnapshot || !Array.isArray(state.previousSessionSnapshot.cards) || state.previousSessionSnapshot.cards.length === 0) {
+          state.previousSessionSnapshot = getFallbackYesterdaySnapshot();
+        }
+      }
+      state.lastSeenCalendarDate = todayISO;
+
+      // Setup Night (End-of-Day) deck for today's content
+      const nightDeck = fcDecks.night;
+      if (!nightDeck.cards.length || nightDeck.cards[0].front !== todayCards[0].front) {
+        fcDecks.night = {
+          cards: todayCards,
+          index: 0,
+          flipped: false,
+          masteredCount: 0,
+          reviewCount: 0,
+          completed: false
+        };
+      }
+      renderFlashcardDeck("night");
+
+      // Show Morning New-Day review deck automatically if day rolled over and not yet reviewed today
+      const morningCard = document.getElementById("morning-fc-card");
+      const hasPendingMorningReview = Boolean(
+        state.previousSessionSnapshot &&
+        state.previousSessionSnapshot.dateISO !== todayISO &&
+        state.lastReviewedNewDayDate !== todayISO
+      );
+
+      if (hasPendingMorningReview) {
+        if (!fcDecks.morning.cards.length) {
+          fcDecks.morning = {
+            cards: state.previousSessionSnapshot.cards,
+            index: 0,
+            flipped: false,
+            masteredCount: 0,
+            reviewCount: 0,
+            completed: false
+          };
+        }
+        document.getElementById("morning-fc-subtitle").textContent =
+          `Novo dia detectado! Revise os cartões de ontem (${state.previousSessionSnapshot.label}) antes de avançar:`;
+        morningCard.style.display = "block";
+        renderFlashcardDeck("morning");
+      } else {
+        morningCard.style.display = "none";
+        // Only update snapshot for tomorrow once today's morning review is done (or on first day)
+        state.previousSessionSnapshot = {
+          dateISO: todayISO,
+          label: todayLabel,
+          cards: todayCards
+        };
+      }
+
+      saveState();
+    }
+
+    function openYesterdayFlashcardsManual() {
+      const todayISO = getTodayISO();
+      const snap = (
+        state.previousSessionSnapshot &&
+        state.previousSessionSnapshot.dateISO !== todayISO &&
+        Array.isArray(state.previousSessionSnapshot.cards) &&
+        state.previousSessionSnapshot.cards.length
+      )
+        ? state.previousSessionSnapshot
+        : getFallbackYesterdaySnapshot();
+
+      fcDecks.morning = {
+        cards: snap.cards,
+        index: 0,
+        flipped: false,
+        masteredCount: 0,
+        reviewCount: 0,
+        completed: false
+      };
+
+      const morningCard = document.getElementById("morning-fc-card");
+      document.getElementById("morning-fc-subtitle").textContent =
+        `Revisão rápida da sessão anterior (${snap.label}):`;
+      morningCard.style.display = "block";
+      renderFlashcardDeck("morning");
+      morningCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function renderFlashcardDeck(deckKey) {
+      const deck = fcDecks[deckKey];
+      const container = document.getElementById(`${deckKey}-fc-deck`);
+      const counterEl = document.getElementById(`${deckKey}-fc-counter`);
+      if (!container || !deck || !deck.cards.length) return;
+
+      if (deck.completed) {
+        if (counterEl) counterEl.textContent = "Concluído";
+        container.innerHTML = `
+          <div style="padding:14px; border-radius:12px; background:var(--emerald-soft); border:1px solid var(--emerald); text-align:center; display:flex; flex-direction:column; gap:8px;">
+            <strong style="color:#fff; font-size:14px;">🎉 Revisão por Flashcards Concluída!</strong>
+            <span style="font-size:12px; color:#d1fae5;">
+              Dominei: <strong>${deck.masteredCount}</strong> • Enviados para SRS: <strong>${deck.reviewCount}</strong>
+            </span>
+            <div class="action-grid-2" style="margin-top:4px;">
+              <button class="btn btn-dark btn-sm" onclick="restartFlashcardDeck('${deckKey}')">🔄 Refazer Baralho</button>
+              ${deckKey === "morning"
+                ? `<button class="btn btn-emerald btn-sm" onclick="dismissMorningFlashcards()">✅ Iniciar Dia Hoje</button>`
+                : `<button class="btn btn-amber btn-sm" onclick="completeNightClosure()">🌙 Concluir Noite</button>`}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const card = deck.cards[deck.index];
+      if (counterEl) counterEl.textContent = `${deck.index + 1}/${deck.cards.length}`;
+
+      container.innerHTML = `
+        <div class="fc-scene" onclick="flipFlashcard('${deckKey}')">
+          <div class="fc-card-3d ${deck.flipped ? "flipped" : ""}">
+            <div class="fc-face fc-front">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                <span class="badge badge-sky">${card.kind}</span>
+                <div class="audio-btns" onclick="event.stopPropagation()">
+                  <button class="btn btn-dark btn-sm" onclick="speakFlashcard('${deckKey}', 1.0)" title="Ouvir normal">🔊</button>
+                  <button class="btn btn-dark btn-sm" onclick="speakFlashcard('${deckKey}', 0.72)" title="Ouvir lento">🐢</button>
+                </div>
+              </div>
+              <div>
+                <div class="fc-main-en">${card.front}</div>
+                <div class="fc-phonetic">${card.phonetic}</div>
+              </div>
+              <div class="fc-tap-hint">👆 Toque no cartão para ver a tradução</div>
+            </div>
+
+            <div class="fc-face fc-back">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                <span class="badge badge-emerald">Tradução &amp; Contexto</span>
+                <div class="audio-btns" onclick="event.stopPropagation()">
+                  <button class="btn btn-dark btn-sm" onclick="speakFlashcard('${deckKey}', 1.0)" title="Ouvir em inglês">🔊 EN</button>
+                </div>
+              </div>
+              <div>
+                <div class="fc-main-pt">${card.back}</div>
+                <div class="fc-example-note">${card.example}</div>
+              </div>
+              <div class="fc-tap-hint">👆 Toque para voltar à frente</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-grid-2">
+          <button class="btn btn-rose btn-sm" onclick="gradeFlashcard('${deckKey}', false)">🔁 Errei / Difícil</button>
+          <button class="btn btn-emerald btn-sm" onclick="gradeFlashcard('${deckKey}', true)">✅ Dominei (+5 XP)</button>
+        </div>
+      `;
+    }
+
+    function flipFlashcard(deckKey) {
+      const deck = fcDecks[deckKey];
+      if (!deck || deck.completed) return;
+      deck.flipped = !deck.flipped;
+      renderFlashcardDeck(deckKey);
+    }
+
+    function speakFlashcard(deckKey, rate) {
+      const deck = fcDecks[deckKey];
+      if (!deck || !deck.cards[deck.index]) return;
+      speakText(deck.cards[deck.index].front, rate);
+    }
+
+    function gradeFlashcard(deckKey, mastered) {
+      const deck = fcDecks[deckKey];
+      if (!deck || deck.completed) return;
+      const card = deck.cards[deck.index];
+
+      if (mastered) {
+        deck.masteredCount += 1;
+        state.masteredTerms[card.front.toLowerCase()] = true;
+        awardXP(5, "Flashcard dominado!");
+      } else {
+        deck.reviewCount += 1;
+        addErrorToSrs(card.front, card.back);
+        showToast("Enviado para Revisão Espaçada (SRS)!");
+      }
+
+      if (deck.index + 1 < deck.cards.length) {
+        deck.index += 1;
+        deck.flipped = false;
+      } else {
+        deck.completed = true;
+        if (deckKey === "morning") {
+          state.lastReviewedNewDayDate = getTodayISO();
+          awardXP(15, "Revisão matinal concluída!");
+        } else if (deckKey === "night") {
+          const today = getTodayISO();
+          if (!state.dailyChecks[today]) {
+            state.dailyChecks[today] = { morning: false, noon: false, night: false };
+          }
+          if (!state.dailyChecks[today].night) {
+            state.dailyChecks[today].night = true;
+            renderDailyRoutine();
+            renderHeatmap30Days();
+          }
+          awardXP(20, "Fechamento noturno concluído!");
+        }
+      }
+
+      saveState();
+      renderFlashcardDeck(deckKey);
+    }
+
+    function restartFlashcardDeck(deckKey) {
+      const deck = fcDecks[deckKey];
+      if (!deck) return;
+      deck.index = 0;
+      deck.flipped = false;
+      deck.masteredCount = 0;
+      deck.reviewCount = 0;
+      deck.completed = false;
+      renderFlashcardDeck(deckKey);
+    }
+
+    function dismissMorningFlashcards() {
+      state.lastReviewedNewDayDate = getTodayISO();
+      if (currentPill) {
+        state.previousSessionSnapshot = {
+          dateISO: getTodayISO(),
+          label: `M${currentPill.mod.id} • Sem ${currentPill.weekIdx + 1} • Dia ${currentPill.dayIdx + 1}`,
+          cards: buildCardsFromPill(currentPill)
+        };
+      }
+      saveState();
+      const morningCard = document.getElementById("morning-fc-card");
+      if (morningCard) morningCard.style.display = "none";
+      showToast("Revisão de ontem concluída! Bom estudo hoje.");
+    }
+
+    function completeNightClosure() {
+      const today = getTodayISO();
+      if (!state.dailyChecks[today]) {
+        state.dailyChecks[today] = { morning: false, noon: false, night: false };
+      }
+      state.dailyChecks[today].night = true;
+      if (currentPill) {
+        state.previousSessionSnapshot = {
+          dateISO: today,
+          label: `M${currentPill.mod.id} • Sem ${currentPill.weekIdx + 1} • Dia ${currentPill.dayIdx + 1}`,
+          cards: buildCardsFromPill(currentPill)
+        };
+      }
+      saveState();
+      renderDailyRoutine();
+      renderHeatmap30Days();
+      showToast("Noite concluída! Os cartões de hoje estarão prontos amanhã cedo.");
+    }
+
+    function speakBaseSentence(rate) {
+      if (!currentPill) return;
+      speakText(currentPill.baseSentence.en, rate);
+    }
+
+    function speakVocabItem(idx, rate) {
+      if (!currentPill || !currentPill.vocab[idx]) return;
+      const v = currentPill.vocab[idx];
+      speakText(`${v.term}. ${v.example}`, rate);
+    }
+
+    function speakTechTarget() {
+      if (!currentPill) return;
+      speakText(currentPill.techSentence.en, 0.85);
     }
 
     /* =====================================================================
-       4. TEXT-TO-SPEECH & HANDS-FREE BUS AUDIO LOOP (WITH PREVIEW FALLBACK)
+       4. TEXT-TO-SPEECH & HANDS-FREE BUS AUDIO LOOP (WITH SANDBOX FALLBACK)
        ===================================================================== */
     function playSubtleBeep(freq = 520, durationMs = 90) {
       try {
@@ -1689,8 +2293,7 @@
         gain.connect(ctx.destination);
         osc.start();
         setTimeout(() => {
-          osc.stop();
-          ctx.close();
+          try { osc.stop(); ctx.close(); } catch (e) {}
         }, durationMs);
       } catch (e) {}
     }
@@ -1698,9 +2301,8 @@
     function speakText(text, rate = 1.0, lang = "en-US", onEndCallback = null) {
       const hasTts = typeof window !== "undefined" && "speechSynthesis" in window && typeof window.SpeechSynthesisUtterance !== "undefined";
       if (!hasTts) {
-        // Fallback for sandboxed iframe previews where browser TTS is restricted
         playSubtleBeep(lang === "en-US" ? 580 : 440, 80);
-        showToast(`🔊 [Modo Leitura]: "${text}" (TTS nativo ativa ao abrir no navegador/celular)`);
+        showToast(`🔊 [Modo Leitura]: "${text}"`);
         if (onEndCallback) {
           const estimatedMs = Math.min(4500, Math.max(1600, Math.round((text.length * 55) / rate)));
           setTimeout(onEndCallback, estimatedMs);
@@ -1726,7 +2328,6 @@
         };
         window.speechSynthesis.speak(utter);
 
-        // Safety timer in case mobile/iframe speechSynthesis hangs silently
         const fallbackMs = Math.min(8000, Math.max(2200, Math.round((text.length * 75) / rate)));
         setTimeout(done, fallbackMs);
       } catch (e) {
@@ -1757,19 +2358,15 @@
         const item = items[idx % items.length];
         const statusLabel = document.getElementById("bus-now-playing");
 
-        // 1. Slow English
         statusLabel.textContent = `1/4 [Lento EN]: "${item.en}"`;
         speakText(item.en, 0.72, "en-US", () => {
           if (!busLoopRunning) return;
-          // 2. 3-second mental repetition pause
           statusLabel.textContent = `2/4 [Repita mentalmente — 3s]...`;
           busLoopTimeout = setTimeout(() => {
             if (!busLoopRunning) return;
-            // 3. Portuguese meaning
             statusLabel.textContent = `3/4 [Tradução PT]: "${item.pt}"`;
             speakText(item.pt, 1.0, "pt-BR", () => {
               if (!busLoopRunning) return;
-              // 4. Normal speed English
               statusLabel.textContent = `4/4 [Normal EN]: "${item.en}"`;
               speakText(item.en, 1.0, "en-US", () => {
                 if (!busLoopRunning) return;
@@ -1825,6 +2422,7 @@
     function renderSrsCard() {
       const due = getDueSrsItems();
       const card = document.getElementById("srs-card");
+      if (!card) return;
       if (due.length === 0) {
         card.style.display = "none";
         return;
@@ -1869,27 +2467,37 @@
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
       const statusEl = document.getElementById("speech-status-msg");
       if (!SpeechRecognition) {
-        statusEl.textContent = "Microfone automático indisponível neste navegador. Ouça o modelo e use o botão abaixo.";
+        statusEl.textContent = "Reconhecimento de voz indisponível neste navegador. Ouça o modelo acima e pratique em voz alta.";
         return;
       }
 
-      const recognition = new SpeechRecognition();
-      recognition.lang = "en-US";
-      recognition.interimResults = false;
-      recognition.maxAlternatives = 1;
+      try {
+        const recognition = new SpeechRecognition();
+        recognition.lang = "en-US";
+        recognition.interimResults = false;
+        recognition.maxAlternatives = 1;
 
-      statusEl.textContent = "🎙️ Ouvindo... Fale a frase em inglês agora.";
+        statusEl.textContent = "🎙️ Ouvindo... Fale a frase em inglês agora.";
 
-      recognition.onresult = (event) => {
-        const spoken = event.results[0][0].transcript;
-        evaluatePronunciation(spoken, currentPill.techSentence.en);
-      };
+        recognition.onresult = (event) => {
+          const spoken = event.results[0][0].transcript;
+          evaluatePronunciation(spoken, currentPill.techSentence.en);
+        };
 
-      recognition.onerror = () => {
-        statusEl.textContent = "Não foi possível captar o áudio. Tente novamente ou marque como praticado.";
-      };
+        recognition.onerror = (event) => {
+          if (event.error === "not-allowed") {
+            statusEl.textContent = "Permissão de microfone bloqueada. Libere o acesso no navegador ou use o botão abaixo.";
+          } else if (event.error === "no-speech") {
+            statusEl.textContent = "Nenhuma fala detectada. Toque novamente e fale próximo ao microfone.";
+          } else {
+            statusEl.textContent = "Não foi possível captar o áudio. Tente novamente ou marque como praticado.";
+          }
+        };
 
-      recognition.start();
+        recognition.start();
+      } catch (e) {
+        statusEl.textContent = "Microfone indisponível neste ambiente. Use o botão abaixo para registrar seu treino.";
+      }
     }
 
     function evaluatePronunciation(spoken, target) {
@@ -2001,6 +2609,11 @@
       const expected = currentPill.baseSentence.blankWord.toLowerCase();
       const fb = document.getElementById("blank-feedback");
 
+      if (!val) {
+        showToast("Digite a palavra faltante primeiro.");
+        return;
+      }
+
       if (val === expected) {
         fb.style.color = "var(--emerald)";
         fb.textContent = `✅ Correto! A palavra é "${currentPill.baseSentence.blankWord}".`;
@@ -2013,7 +2626,7 @@
     }
 
     /* =====================================================================
-       8. DAILY 3-CHECK ROUTINE
+       8. DAILY 3-CHECK ROUTINE & 30-DAY HEATMAP
        ===================================================================== */
     function renderDailyRoutine() {
       const today = getTodayISO();
@@ -2022,6 +2635,7 @@
 
       ["morning", "noon", "night"].forEach(slot => {
         const btn = document.getElementById(`chk-${slot}`);
+        if (!btn) return;
         if (entry[slot]) {
           btn.classList.add("done");
           count++;
@@ -2046,6 +2660,33 @@
         saveState();
       }
       renderDailyRoutine();
+      renderHeatmap30Days();
+    }
+
+    function renderHeatmap30Days() {
+      const grid = document.getElementById("heatmap-grid");
+      const badge = document.getElementById("heatmap-active-days");
+      if (!grid) return;
+
+      let activeDays = 0;
+      const cells = [];
+      for (let offset = -29; offset <= 0; offset++) {
+        const iso = addDaysISO(offset);
+        const dayNum = iso.split("-")[2];
+        const entry = state.dailyChecks[iso];
+        let count = 0;
+        if (entry) {
+          if (entry.morning) count++;
+          if (entry.noon) count++;
+          if (entry.night) count++;
+        }
+        if (count > 0) activeDays++;
+        const lvlClass = count > 0 ? `lvl-${count}` : "";
+        cells.push(`<div class="heat-cell ${lvlClass}" title="${formatDateBR(iso)}: ${count}/3 contatos">${dayNum}</div>`);
+      }
+
+      grid.innerHTML = cells.join("");
+      if (badge) badge.textContent = `${activeDays} dia(s) ativo(s)`;
     }
 
     /* =====================================================================
@@ -2059,6 +2700,7 @@
       document.getElementById("roadmap-overall-badge").textContent = `${overallPct}% concluído`;
       document.getElementById("badges-count-badge").textContent = `${passedCount} conquistada(s)`;
 
+      renderHeatmap30Days();
       renderEarnedBadgesGallery(passedKeys);
 
       const listEl = document.getElementById("roadmap-list");
@@ -2098,6 +2740,7 @@
         showToast(`🔒 Aprove as 4 semanas do Módulo ${state.unlockedModuleId} com ≥80% primeiro.`);
         return;
       }
+      stopBusAudioLoop();
       state.activeModuleId = modId;
       state.activeWeekIndex = 0;
       state.activeDayIndex = 0;
@@ -2117,7 +2760,6 @@
       document.getElementById("exam-cert-showcase").style.display = "none";
       currentExamAnswers = {};
 
-      // Build 6 mixed questions (3 Grammar + 3 Technical NDT)
       const qList = [];
       for (let i = 0; i < 3; i++) {
         const pair = mod.basePairs[(wIdx + i) % mod.basePairs.length];
@@ -2189,6 +2831,7 @@
         q.options.forEach((o, optIdx) => {
           const btn = document.getElementById(`qopt-${idx}-${optIdx}`);
           if (!btn) return;
+          btn.classList.remove("correct", "wrong");
           if (o === q.answer) btn.classList.add("correct");
           else if (o === picked && !isRight) btn.classList.add("wrong");
         });
@@ -2199,14 +2842,16 @@
       const resBox = document.getElementById("exam-result-box");
       const mod = MODULES.find(m => m.id === state.activeModuleId) || MODULES[0];
       const todayISO = getTodayISO();
+      const weekKey = `${state.activeModuleId}-${state.activeWeekIndex}`;
 
       if (passed) {
-        state.passedWeeks[`${state.activeModuleId}-${state.activeWeekIndex}`] = {
-          scorePct: pct,
+        const alreadyPassed = Boolean(state.passedWeeks[weekKey]);
+        const bestScore = alreadyPassed ? Math.max(state.passedWeeks[weekKey].scorePct || 0, pct) : pct;
+        state.passedWeeks[weekKey] = {
+          scorePct: bestScore,
           dateISO: todayISO
         };
 
-        // Check if all 4 weeks of current module are approved to unlock next module
         let all4Passed = true;
         for (let w = 0; w < 4; w++) {
           if (!state.passedWeeks[`${state.activeModuleId}-${w}`]) all4Passed = false;
@@ -2218,17 +2863,20 @@
           unlockMsg = ` • Módulo ${state.unlockedModuleId} desbloqueado!`;
         }
 
-        awardXP(50, `Semana aprovada (${pct}%)${unlockMsg}`);
+        awardXP(alreadyPassed ? 10 : 50, alreadyPassed ? `Revisão aprovada (${pct}%)` : `Semana aprovada (${pct}%)${unlockMsg}`);
         resBox.innerHTML = `
-          <div style="padding:12px; border-radius:12px; background:var(--emerald-soft); border:1px solid var(--emerald); color:#fff;">
-            <strong>🎉 Aprovado! Nota: ${score}/6 (${pct}%)</strong><br/>
-            <span style="font-size:12px;">Semana aprovada${unlockMsg} e Insígnia Semanal emitida abaixo!</span>
+          <div style="padding:12px; border-radius:12px; background:var(--emerald-soft); border:1px solid var(--emerald); color:#fff; display:flex; flex-direction:column; gap:8px;">
+            <div>
+              <strong>🎉 Aprovado! Nota: ${score}/6 (${pct}%)</strong><br/>
+              <span style="font-size:12px;">Semana aprovada${unlockMsg} e Insígnia Semanal emitida abaixo!</span>
+            </div>
+            <button class="btn btn-amber btn-sm" onclick="advanceToNextWeek()">➡️ Avançar para Próxima Semana</button>
           </div>
         `;
         renderCertificateOnCanvas("exam-cert-canvas", {
           modId: mod.id,
           weekIdx: state.activeWeekIndex,
-          scorePct: pct,
+          scorePct: bestScore,
           dateISO: todayISO,
           isPreview: false
         });
@@ -2245,6 +2893,26 @@
       }
       saveState();
       renderRoadmapScreen();
+    }
+
+    function advanceToNextWeek() {
+      if (state.activeWeekIndex < 3) {
+        state.activeWeekIndex += 1;
+        state.activeDayIndex = 0;
+      } else if (state.activeModuleId < state.unlockedModuleId) {
+        state.activeModuleId += 1;
+        state.activeWeekIndex = 0;
+        state.activeDayIndex = 0;
+      } else {
+        showToast("Você concluiu o último módulo disponível!");
+        return;
+      }
+      saveState();
+      initSelectors();
+      renderTodayScreen();
+      renderExamScreen();
+      switchTab("today");
+      showToast(`Avançou para M${state.activeModuleId} • Semana ${state.activeWeekIndex + 1}!`);
     }
 
     /* =====================================================================
@@ -2355,7 +3023,6 @@
       const H = 628;
       ctx.clearRect(0, 0, W, H);
 
-      // 1. Industrial Dark Background Gradient
       const bgGrad = ctx.createLinearGradient(0, 0, W, H);
       bgGrad.addColorStop(0, "#070b14");
       bgGrad.addColorStop(0.55, "#0f172a");
@@ -2363,7 +3030,6 @@
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, W, H);
 
-      // Subtle Technical Blueprint Grid Lines
       ctx.strokeStyle = "rgba(56, 189, 248, 0.06)";
       ctx.lineWidth = 1;
       for (let x = 40; x < W; x += 40) {
@@ -2379,7 +3045,6 @@
         ctx.stroke();
       }
 
-      // Outer Metallic Gold/Amber Frame
       ctx.strokeStyle = "#f59e0b";
       ctx.lineWidth = 4;
       roundRectPath(ctx, 24, 24, W - 48, H - 48, 22);
@@ -2390,7 +3055,6 @@
       roundRectPath(ctx, 36, 36, W - 72, H - 72, 16);
       ctx.stroke();
 
-      // Top Brand Pill
       ctx.fillStyle = "rgba(245, 158, 11, 0.16)";
       roundRectPath(ctx, 64, 60, 420, 40, 10);
       ctx.fill();
@@ -2398,7 +3062,6 @@
       ctx.font = "bold 17px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
       ctx.fillText("NDT ENGLISH PRO • 70/30 INDUSTRIAL TRACK", 82, 86);
 
-      // CEFR + Score Pill (Top Right)
       ctx.fillStyle = "rgba(16, 185, 129, 0.16)";
       roundRectPath(ctx, 845, 60, 290, 40, 10);
       ctx.fill();
@@ -2406,24 +3069,20 @@
       ctx.font = "bold 17px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
       ctx.fillText(`CEFR ${mod.cefr}  •  NOTA ${meta.scorePct}%`, 872, 86);
 
-      // Certificate Heading
       ctx.fillStyle = "#94a3b8";
       ctx.font = "600 18px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
       ctx.fillText("MICROCERTIFICADO DE CONCLUSÃO SEMANAL", 64, 146);
 
-      // Learner Name
       ctx.fillStyle = "#ffffff";
       ctx.font = "800 46px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
       ctx.fillText(learnerName, 64, 204);
 
-      // Divider Accent
       const lineGrad = ctx.createLinearGradient(64, 226, 540, 226);
       lineGrad.addColorStop(0, "#f59e0b");
       lineGrad.addColorStop(1, "rgba(245, 158, 11, 0)");
       ctx.fillStyle = lineGrad;
       ctx.fillRect(64, 224, 480, 4);
 
-      // Achievement Subtitle
       ctx.fillStyle = "#cbd5e1";
       ctx.font = "500 21px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
       ctx.fillText(
@@ -2432,7 +3091,6 @@
         270
       );
 
-      // 70% Grammar Box
       ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
       roundRectPath(ctx, 64, 304, 740, 86, 14);
       ctx.fill();
@@ -2447,7 +3105,6 @@
       ctx.font = "700 22px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
       ctx.fillText(mod.grammarTag, 86, 366);
 
-      // 30% Technical NDT Box
       ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
       roundRectPath(ctx, 64, 406, 740, 86, 14);
       ctx.fill();
@@ -2462,7 +3119,6 @@
       ctx.font = "700 22px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
       ctx.fillText(mod.techTag, 86, 468);
 
-      // Right Side Hexagonal / Circular Verified Badge
       const cx = 985;
       const cy = 370;
       ctx.beginPath();
@@ -2493,7 +3149,6 @@
       ctx.fillText("70/30 INDUSTRIAL", cx, cy + 44);
       ctx.textAlign = "left";
 
-      // Footer Metadata
       ctx.fillStyle = "#94a3b8";
       ctx.font = "600 16px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
       ctx.fillText(`Emitido em: ${dateFormatted}   •   Código: ${certCode}`, 64, 558);
@@ -2558,15 +3213,11 @@
         `#NDT #EnsaiosNaoDestrutivos #InspecaoIndustrial #Ultrassom #AcessoPorCordas #Qualidade #InglesTecnico #DesenvolvimentoProfissional #CarreiraIndustrial`
       ].join("\n");
 
-      const ta = document.createElement("textarea");
-      ta.value = postText;
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand("copy"); } catch (e) {}
-      document.body.removeChild(ta);
-
+      copyTextSafely(postText);
       showToast("Texto copiado! Cole no LinkedIn e anexe a insígnia PNG.");
-      window.open("https://www.linkedin.com/feed/?shareActive=true", "_blank", "noopener");
+      try {
+        window.open("https://www.linkedin.com/feed/?shareActive=true", "_blank", "noopener");
+      } catch (e) {}
     }
 
     /* =====================================================================
@@ -2603,14 +3254,17 @@
         `📊 *PROGRESSO:* 🔥 ${state.streak}d | ⚡ ${state.xp} XP | 🧠 SRS: ${dueCount} pendente(s)`
       ].join("\n");
 
+      copyTextSafely(message);
       const cleanPhone = (state.settings.whatsappPhone || "").replace(/\D/g, "");
       const encoded = encodeURIComponent(message);
       const url = cleanPhone
         ? `https://api.whatsapp.com/send?phone=${cleanPhone}&text=${encoded}`
         : `https://api.whatsapp.com/send?text=${encoded}`;
 
-      window.open(url, "_blank", "noopener");
-      showToast(cleanPhone ? "Abrindo sua conversa pessoal no WhatsApp!" : "Abrindo WhatsApp! Salve seu número em ⚙️ para envio direto.");
+      try {
+        window.open(url, "_blank", "noopener");
+      } catch (e) {}
+      showToast(cleanPhone ? "Resumo copiado e abrindo seu WhatsApp!" : "Resumo copiado e abrindo WhatsApp!");
     }
 
     function buildGemContextPrompt() {
@@ -2628,24 +3282,57 @@
 
     function copyGemBridgePrompt(openGem) {
       const text = buildGemContextPrompt();
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand("copy"); } catch (e) {}
-      document.body.removeChild(ta);
+      copyTextSafely(text);
       showToast("Contexto 70/30 copiado! Cole no seu Gem.");
       if (openGem) {
-        window.open(state.settings.gemUrl || "https://gemini.google.com/app", "_blank", "noopener");
+        try {
+          window.open(state.settings.gemUrl || "https://gemini.google.com/app", "_blank", "noopener");
+        } catch (e) {}
+      }
+    }
+
+    function startChatVoiceDictation() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        showToast("Ditado por voz indisponível neste navegador.");
+        return;
+      }
+      try {
+        const recognition = new SpeechRecognition();
+        recognition.lang = "en-US";
+        recognition.interimResults = false;
+        showToast("🎙️ Ouvindo sua frase em inglês...");
+        recognition.onresult = (event) => {
+          const spoken = event.results[0][0].transcript;
+          const input = document.getElementById("chat-input");
+          if (input) {
+            input.value = spoken;
+            sendTutorChat();
+          }
+        };
+        recognition.onerror = () => {
+          showToast("Não foi possível captar a voz. Digite no campo ao lado.");
+        };
+        recognition.start();
+      } catch (e) {
+        showToast("Microfone indisponível neste ambiente.");
       }
     }
 
     function renderChatHistory() {
       const box = document.getElementById("chat-box");
+      if (!box) return;
       box.innerHTML = state.chatHistory.map(m =>
-        `<div class="chat-msg ${m.role}">${m.text}</div>`
+        `<div class="chat-msg ${m.role}">${escapeHtml(m.text)}</div>`
       ).join("");
       box.scrollTop = box.scrollHeight;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
     }
 
     async function sendTutorChat() {
@@ -2668,7 +3355,7 @@
       }
 
       try {
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(apiKey)}`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -2690,7 +3377,7 @@
     }
 
     /* =====================================================================
-       11. NAVIGATION, SETTINGS & PWA MANIFEST
+       11. NAVIGATION, SETTINGS, BACKUP IMPORT/EXPORT & PWA MANIFEST
        ===================================================================== */
     function switchTab(tabName) {
       document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
@@ -2702,12 +3389,23 @@
       const navBtn = document.querySelector(`.nav-item[data-tab="${tabName}"]`);
       if (navBtn) navBtn.classList.add("active");
 
+      if (tabName === "roadmap") renderRoadmapScreen();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function updateHeaderStats() {
-      document.getElementById("hdr-streak").textContent = state.streak;
-      document.getElementById("hdr-xp").textContent = state.xp;
+      const sEl = document.getElementById("hdr-streak");
+      const xEl = document.getElementById("hdr-xp");
+      const rEl = document.getElementById("hdr-readiness");
+      if (sEl) sEl.textContent = state.streak;
+      if (xEl) xEl.textContent = state.xp;
+      if (rEl) {
+        const totalWeeks = MODULES.length * 4;
+        const passedCount = Object.keys(state.passedWeeks).filter(k => Boolean(state.passedWeeks[k])).length;
+        const masteredCount = Object.keys(state.masteredTerms || {}).length;
+        const readinessPct = Math.min(100, Math.round((passedCount / totalWeeks) * 80 + Math.min(20, masteredCount * 0.25)));
+        rEl.textContent = readinessPct;
+      }
     }
 
     function openSettingsModal() {
@@ -2745,9 +3443,43 @@
       showToast("Backup JSON baixado!");
     }
 
+    function triggerImportBackup() {
+      const inp = document.getElementById("import-json-file");
+      if (inp) inp.click();
+    }
+
+    function handleImportBackupFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const imported = JSON.parse(e.target.result);
+          state = {
+            ...JSON.parse(JSON.stringify(defaultState)),
+            ...imported,
+            settings: { ...defaultState.settings, ...(imported.settings || {}) }
+          };
+          saveState();
+          initSelectors();
+          renderTodayScreen();
+          renderRoadmapScreen();
+          renderExamScreen();
+          renderChatHistory();
+          closeSettingsModal();
+          showToast("Backup restaurado com sucesso!");
+        } catch (err) {
+          showToast("Arquivo JSON inválido.");
+        }
+      };
+      reader.readAsText(file);
+    }
+
     function resetAllProgress() {
       stopBusAudioLoop();
       state = JSON.parse(JSON.stringify(defaultState));
+      fcDecks.morning.cards = [];
+      fcDecks.night.cards = [];
       saveState();
       initSelectors();
       renderTodayScreen();
@@ -2759,17 +3491,19 @@
     }
 
     (function registerManifest() {
-      const manifest = {
-        name: "NDT English Pro v2.3 — 70/30 Industrial + LinkedIn Badges",
-        short_name: "NDT English",
-        start_url: ".",
-        display: "standalone",
-        background_color: "#090d16",
-        theme_color: "#0f172a"
-      };
-      const blob = new Blob([JSON.stringify(manifest)], { type: "application/json" });
-      const link = document.getElementById("pwa-manifest");
-      if (link) link.href = URL.createObjectURL(blob);
+      try {
+        const manifest = {
+          name: "NDT English Pro v2.5 — 70/30 Industrial + Flashcards",
+          short_name: "NDT English",
+          start_url: ".",
+          display: "standalone",
+          background_color: "#090d16",
+          theme_color: "#0f172a"
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: "application/json" });
+        const link = document.getElementById("pwa-manifest");
+        if (link) link.href = URL.createObjectURL(blob);
+      } catch (e) {}
     })();
 
     // Boot Application
